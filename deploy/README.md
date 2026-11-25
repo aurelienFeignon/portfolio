@@ -526,10 +526,20 @@ certificat n'est donc pas cassé par ce filtrage.
 > ⛔ **Ce contrôle ne regardait que l'ENTRÉE.** La première accroche, non bornée à une interface,
 > filtrait aussi la **sortie** des conteneurs vers :80/:443 (source 172.x, hors plages Cloudflare →
 > DROP) : tout HTTPS sortant était coupé, le renouvellement ACME **de Caddy vers Let's Encrypt**
-> compris (constaté le 2026-10-25). L'accroche porte donc `-i eth0` ; le script refuse de tourner si
-> l'interface n'existe pas (renommée en `ens3` par exemple, elle n'aurait plus filtré, sans erreur),
-> et `--check` signale l'ancienne accroche si elle réapparaît. Sur un VPS dont l'interface publique
-> porte un autre nom, changer la constante `IFACE` du script.
+> compris (constaté le 2026-10-25). L'accroche a d'abord été bornée à `-i eth0`. Elle l'est
+> désormais par `-m conntrack --ctstate DNAT` : seules les connexions que Docker a traduites vers un
+> port publié, donc les connexions entrantes, sont filtrées. La sortie des conteneurs est traduite en
+> SNAT et n'est pas touchée. Ce critère ne dépend plus du nom de l'interface : renommée en `ens3`,
+> l'ancienne accroche ne filtrait plus rien, sans erreur. `--check` signale les deux anciennes
+> accroches si elles réapparaissent.
+>
+> ⚠️ Différence avec `-i eth0` : un conteneur d'un **autre** réseau Docker qui joindrait l'IP
+> publique de l'origine sur :80/:443 (*hairpin*) est lui aussi traduit, donc rejeté. Aujourd'hui,
+> rien ne le fait : les services joignent les noms publics, qui résolvent vers Cloudflare.
+
+**HTTP/3 (443/udp)** : le compose `edge` publie aussi `443:443/udp`. Avant, l'accroche ne visait que
+`-p tcp`, et ce port restait ouvert à tous. Une seconde accroche `udp/443` envoie désormais ce trafic
+dans la même chaîne `CF-ORIGIN`.
 
 Le port 22 n'est pas concerné : voir §6.1.
 

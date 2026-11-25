@@ -23,13 +23,22 @@
 #
 # Le port 22 n'est JAMAIS touché : le déploiement part des runners GitHub, dont
 # les adresses changent à chaque exécution (voir README §6.1). Ce script ne
-# filtre que 80 et 443, et uniquement pour le trafic destiné aux conteneurs.
+# filtre que 80/tcp, 443/tcp et 443/udp (HTTP/3), et uniquement pour le trafic
+# destiné aux conteneurs.
 #
-# L'accroche est bornée à l'interface publique (`-i $IFACE`), et ce n'est pas
-# facultatif : sans elle, la règle filtre aussi la SORTIE des conteneurs vers
-# :80/:443 (source 172.x, hors plages Cloudflare → DROP), ce qui coupe tout
-# HTTPS sortant, renouvellement ACME de Caddy compris (constaté le 2026-10-25).
-# Le challenge ACME entrant, lui, arrive par Cloudflare.
+# L'accroche ne vise que les connexions ENTRANTES vers un port publié, c'est-à-
+# dire celles que Docker a traduites (`-m conntrack --ctstate DNAT`), et ce
+# n'est pas facultatif : sans cette borne, la règle filtre aussi la SORTIE des
+# conteneurs vers :80/:443 (source 172.x, hors plages Cloudflare → DROP), ce qui
+# coupe tout HTTPS sortant, renouvellement ACME de Caddy compris (constaté le
+# 2026-10-25). La sortie est traduite en SNAT, jamais en DNAT : elle ne passe
+# pas. Le challenge ACME entrant, lui, arrive par Cloudflare.
+# Cette borne remplace `-i eth0` (2026-10-25 → 2026-11) : elle ne dépend plus du
+# nom de l'interface, et elle couvre aussi une seconde interface publique.
+# ⚠️ Un conteneur d'un AUTRE réseau Docker qui joindrait l'IP publique de
+# l'origine sur :80/:443 (hairpin) est lui aussi traduit en DNAT, donc rejeté ;
+# `-i eth0` le laissait passer. Les services joignent les noms publics, qui
+# résolvent vers Cloudflare, donc rien ne le fait aujourd'hui.
 #
 # Usage :
 #   sudo ./sync-cloudflare-origin-firewall.sh --apply     récupère les plages, applique, mémorise
@@ -47,16 +56,16 @@ MODE="${1:---check}"
 STATE_V4=/srv/edge/.cloudflare-ranges-v4
 STATE_V6=/srv/edge/.cloudflare-ranges-v6
 CHAIN=CF-ORIGIN
-PORTS=80,443
-IFACE=eth0   # interface publique : seule l'ENTRÉE par elle est filtrée (voir l'en-tête)
-# L'accroche, définie une fois : --apply, --restore et --check doivent viser la même règle.
-HOOK=(-i "$IFACE" -p tcp -m multiport --dports "$PORTS" -j "$CHAIN")
-OLD_HOOK=("${HOOK[@]:2}")   # la même sans -i : l'accroche fautive d'avant le 2026-10-25
+# Les accroches, définies une fois : --apply, --restore et --check doivent viser les mêmes règles.
+ENTRANT=(-m conntrack --ctstate DNAT)   # seule l'ENTRÉE vers un port publié (voir l'en-tête)
+HOOK_TCP=(-p tcp -m multiport --dports 80,443 "${ENTRANT[@]}" -j "$CHAIN")
+HOOK_UDP=(-p udp --dport 443 "${ENTRANT[@]}" -j "$CHAIN")   # HTTP/3
+# Les accroches d'avant, retirées par --apply/--restore et signalées par --check :
+OLD_HOOK_NUE=(-p tcp -m multiport --dports 80,443 -j "$CHAIN")             # avant le 2026-10-25 : coupait la sortie
+OLD_HOOK_ETH0=(-i eth0 -p tcp -m multiport --dports 80,443 -j "$CHAIN")    # 2026-10-25 → 2026-11
 
 die() { echo "ERREUR: $*" >&2; exit 2; }
 [[ $EUID -eq 0 ]] || die "à exécuter en root (sudo)"
-# Interface absente ou renommée = accroche inopérante sans erreur, 80/443 ouverts à tous.
-ip link show "$IFACE" >/dev/null 2>&1 || die "interface $IFACE absente — rien n'a été modifié"
 
 # --- Récupération et garde-fous --------------------------------------------
 fetch() {
@@ -84,9 +93,11 @@ build() {
     [[ -n "$cidr" ]] && "$ipt" -A "$CHAIN" -s "$cidr" -j RETURN
   done < "$list"
   "$ipt" -A "$CHAIN" -j DROP
-  # La bonne accroche d'abord, l'ancienne ensuite : aucune fenêtre sans filtrage.
-  "$ipt" -C DOCKER-USER "${HOOK[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${HOOK[@]}"
-  while "$ipt" -D DOCKER-USER "${OLD_HOOK[@]}" 2>/dev/null; do :; done
+  # Les bonnes accroches d'abord, les anciennes ensuite : aucune fenêtre sans filtrage.
+  "$ipt" -C DOCKER-USER "${HOOK_TCP[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${HOOK_TCP[@]}"
+  "$ipt" -C DOCKER-USER "${HOOK_UDP[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${HOOK_UDP[@]}"
+  while "$ipt" -D DOCKER-USER "${OLD_HOOK_NUE[@]}" 2>/dev/null; do :; done
+  while "$ipt" -D DOCKER-USER "${OLD_HOOK_ETH0[@]}" 2>/dev/null; do :; done
   echo "  $(basename "$ipt") : $(wc -l < "$list") plages autorisées, le reste rejeté"
 }
 
@@ -135,12 +146,20 @@ case "$MODE" in
       echo "DÉRIVE : la chaîne $CHAIN est absente ou ne se termine pas par DROP"
       drift=1
     fi
-    if ! iptables -C DOCKER-USER "${HOOK[@]}" 2>/dev/null; then
-      echo "DÉRIVE : $CHAIN n'est pas accrochée dans DOCKER-USER pour l'entrée par $IFACE"
+    if ! iptables -C DOCKER-USER "${HOOK_TCP[@]}" 2>/dev/null; then
+      echo "DÉRIVE : $CHAIN n'est pas accrochée dans DOCKER-USER pour l'entrée tcp 80/443"
       drift=1
     fi
-    if iptables -C DOCKER-USER "${OLD_HOOK[@]}" 2>/dev/null; then
-      echo "DÉRIVE : ancienne accroche non bornée à $IFACE présente — elle coupe le HTTPS sortant des conteneurs"
+    if ! iptables -C DOCKER-USER "${HOOK_UDP[@]}" 2>/dev/null; then
+      echo "DÉRIVE : $CHAIN n'est pas accrochée dans DOCKER-USER pour l'entrée udp 443 (HTTP/3 ouvert à tous)"
+      drift=1
+    fi
+    if iptables -C DOCKER-USER "${OLD_HOOK_NUE[@]}" 2>/dev/null; then
+      echo "DÉRIVE : ancienne accroche non bornée présente — elle coupe le HTTPS sortant des conteneurs"
+      drift=1
+    fi
+    if iptables -C DOCKER-USER "${OLD_HOOK_ETH0[@]}" 2>/dev/null; then
+      echo "DÉRIVE : ancienne accroche -i eth0 encore présente (à retirer par --apply)"
       drift=1
     fi
     if (( drift )); then echo "corriger avec : sudo $0 --apply"; exit 1; fi
