@@ -33,16 +33,11 @@
 # (source 172.x, hors plages Cloudflare → DROP), ce qui coupe tout HTTPS sortant,
 # renouvellement ACME de Caddy compris (constaté le 2026-10-25). Le challenge
 # ACME entrant, lui, arrive par Cloudflare.
-# Tout ce qui n'entre PAS par un pont Docker est filtré, quel que soit le nom de
-# l'interface publique (eth0, ens3, une seconde interface), et quel que soit le
-# chemin : port publié traduit (DNAT), envoi routé directement vers l'IP du
-# conteneur, ou IPv6 routé sans NAT. Cette exemption remplace l'accroche
-# `-i eth0` (2026-10-25 → 2026-11), qui dépendait du nom de l'interface.
+# Tout ce qui n'entre PAS par un pont Docker est filtré, quels que soient
+# l'interface et le chemin (README §6.3).
 # ⚠️ Un pont nommé à la main (`com.docker.network.bridge.name`) n'est pas
 # exempté : la sortie de ses conteneurs vers :80/:443 serait rejetée, ce qui se
 # voit tout de suite, au lieu d'ouvrir l'origine sans bruit.
-# Les ports filtrés sont ceux des CONTENEURS (DOCKER-USER est évalué après la
-# traduction) : Caddy publie 80:80 et 443:443, ils coïncident.
 #
 # Usage :
 #   sudo ./sync-cloudflare-origin-firewall.sh --apply     récupère les plages, applique, mémorise
@@ -63,13 +58,16 @@ CHAIN=CF-ORIGIN
 # Les accroches, définies une fois : --apply, --restore et --check doivent viser les mêmes règles.
 # Le commentaire les distingue des accroches d'avant (sans commentaire), retirées par --apply/--restore
 # et signalées par --check, quelle que soit leur forme (nue, `-i eth0`, `-i ens3`…).
-MARQUE=(-m comment --comment cf-origin)
-HOOK_TCP=(-p tcp -m multiport --dports 80,443 "${MARQUE[@]}" -j "$CHAIN")
-HOOK_UDP=(-p udp -m udp --dport 443 "${MARQUE[@]}" -j "$CHAIN")   # HTTP/3
+MARQUE=cf-origin
+HOOK_TCP=(-p tcp -m multiport --dports 80,443 -m comment --comment "$MARQUE" -j "$CHAIN")
+HOOK_UDP=(-p udp -m udp --dport 443 -m comment --comment "$MARQUE" -j "$CHAIN")   # HTTP/3
+HOOKS=(HOOK_TCP HOOK_UDP)
 
 die() { echo "ERREUR: $*" >&2; exit 2; }
 # Les accroches vers la chaîne qui ne portent pas la marque : celles d'avant.
-old_hooks() { "$1" -S DOCKER-USER 2>/dev/null | grep -E -- "-j $CHAIN\$" | grep -vF -- '--comment cf-origin' || true; }
+old_hooks() { "$1" -S DOCKER-USER 2>/dev/null | grep -E -- "-j $CHAIN\$" | grep -vF -- "--comment $MARQUE" || true; }
+# DOCKER-USER en IPv6 n'existe que si le démon gère ip6tables : --apply et --check en jugent de même.
+v6_gere() { ip6tables -L DOCKER-USER -n >/dev/null 2>&1; }
 [[ $EUID -eq 0 ]] || die "à exécuter en root (sudo)"
 
 # --- Récupération et garde-fous --------------------------------------------
@@ -102,8 +100,11 @@ build() {
   done < "$list"
   "$ipt" -A "$CHAIN" -j DROP
   # Les bonnes accroches d'abord, les anciennes ensuite : aucune fenêtre sans filtrage.
-  "$ipt" -C DOCKER-USER "${HOOK_TCP[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${HOOK_TCP[@]}"
-  "$ipt" -C DOCKER-USER "${HOOK_UDP[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${HOOK_UDP[@]}"
+  local h
+  for h in "${HOOKS[@]}"; do
+    local -n hook="$h"
+    "$ipt" -C DOCKER-USER "${hook[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${hook[@]}"
+  done
   local regle
   while read -r regle; do
     # shellcheck disable=SC2086  # une règle sans commentaire ne porte aucun espace protégé
@@ -117,7 +118,7 @@ apply_from_state() {
   build iptables "$STATE_V4"
   # DOCKER-USER en IPv6 n'existe que si le démon gère ip6tables. Si la chaîne est
   # absente, il n'y a rien à filtrer par cette voie : on le dit, on ne prétend pas.
-  if [[ -s "$STATE_V6" ]] && ip6tables -L DOCKER-USER -n >/dev/null 2>&1; then
+  if [[ -s "$STATE_V6" ]] && v6_gere; then
     build ip6tables "$STATE_V6"
   else
     echo "  ip6tables : chaîne DOCKER-USER absente — aucun filtrage IPv6 posé (voir README §6.3, IPv6)"
@@ -155,22 +156,22 @@ case "$MODE" in
     # vérifie aussi, par famille, que la chaîne existe réellement, se termine par
     # un DROP, et qu'elle est accrochée par les seules bonnes règles.
     for ipt in iptables ip6tables; do
-      if [[ $ipt == ip6tables ]] && ! ip6tables -L DOCKER-USER -n >/dev/null 2>&1; then continue; fi
+      if [[ $ipt == ip6tables ]] && ! v6_gere; then continue; fi
       if ! "$ipt" -L "$CHAIN" -n 2>/dev/null | tail -1 | grep -q DROP; then
         echo "DÉRIVE ($ipt) : la chaîne $CHAIN est absente ou ne se termine pas par DROP"
         drift=1
       fi
-      if ! "$ipt" -C DOCKER-USER "${HOOK_TCP[@]}" 2>/dev/null; then
-        echo "DÉRIVE ($ipt) : $CHAIN n'est pas accrochée dans DOCKER-USER pour tcp 80/443"
-        drift=1
-      fi
-      if ! "$ipt" -C DOCKER-USER "${HOOK_UDP[@]}" 2>/dev/null; then
-        echo "DÉRIVE ($ipt) : $CHAIN n'est pas accrochée dans DOCKER-USER pour udp 443 (HTTP/3 ouvert à tous)"
-        drift=1
-      fi
-      if [[ -n "$(old_hooks "$ipt")" ]]; then
+      for h in "${HOOKS[@]}"; do
+        declare -n hook="$h"
+        if ! "$ipt" -C DOCKER-USER "${hook[@]}" 2>/dev/null; then
+          echo "DÉRIVE ($ipt) : $CHAIN n'est pas accrochée dans DOCKER-USER par « ${hook[*]} »"
+          drift=1
+        fi
+      done
+      anciennes="$(old_hooks "$ipt")"
+      if [[ -n "$anciennes" ]]; then
         echo "DÉRIVE ($ipt) : ancienne accroche encore présente :"
-        old_hooks "$ipt" | sed 's/^/  /'
+        sed 's/^/  /' <<<"$anciennes"
         drift=1
       fi
     done
