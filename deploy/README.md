@@ -8,7 +8,7 @@ Ce dossier porte la configuration d'exécution sur le VPS (ADR-0008).
 | [`edge.compose.yml`](./edge.compose.yml) | Pile « edge » (Caddy épinglé par digest, bornes mémoire, `no-new-privileges`), copiée en `/srv/edge/docker-compose.yml` ; versionnée le 2026-11-23, elle n'existait jusque-là que sur le VPS | P1-13 |
 | [`portfolio.compose.yml`](./portfolio.compose.yml) | Pile applicative, copiée en `/srv/portfolio/docker-compose.yml` | P1-15 |
 | [`deploy.sh`](./deploy.sh) | Point d'entrée unique de la clé de déploiement de la CI | P1-15 |
-| [`sync-cloudflare-origin-firewall.sh`](./sync-cloudflare-origin-firewall.sh) | Restreint 80/443 de l'origine aux plages Cloudflare | P1-15 |
+| [`sync-cloudflare-origin-firewall.sh`](./sync-cloudflare-origin-firewall.sh) | Restreint 80/tcp, 443/tcp et 443/udp de l'origine aux plages Cloudflare (IPv4 et IPv6) | P1-15 |
 
 Cette procédure n'est **jamais rédigée à l'avance** : chaque section n'apparaît ici qu'une fois
 exécutée sur le serveur réel. Une procédure d'exploitation non exécutée est une fiction.
@@ -526,20 +526,32 @@ certificat n'est donc pas cassé par ce filtrage.
 > ⛔ **Ce contrôle ne regardait que l'ENTRÉE.** La première accroche, non bornée à une interface,
 > filtrait aussi la **sortie** des conteneurs vers :80/:443 (source 172.x, hors plages Cloudflare →
 > DROP) : tout HTTPS sortant était coupé, le renouvellement ACME **de Caddy vers Let's Encrypt**
-> compris (constaté le 2026-10-25). L'accroche a d'abord été bornée à `-i eth0`. Elle l'est
-> désormais par `-m conntrack --ctstate DNAT` : seules les connexions que Docker a traduites vers un
-> port publié, donc les connexions entrantes, sont filtrées. La sortie des conteneurs est traduite en
-> SNAT et n'est pas touchée. Ce critère ne dépend plus du nom de l'interface : renommée en `ens3`,
-> l'ancienne accroche ne filtrait plus rien, sans erreur. `--check` signale les deux anciennes
-> accroches si elles réapparaissent.
+> compris (constaté le 2026-10-25). L'accroche a d'abord été bornée à `-i eth0`, mais renommée en
+> `ens3`, l'interface ne filtrait plus rien, sans erreur. Désormais, `CF-ORIGIN` **exempte en tête
+> les ponts Docker** (`-i docker0`, `-i br-+`), c'est-à-dire la sortie des conteneurs, et filtre
+> tout le reste. Le filtrage ne dépend donc plus du nom de l'interface publique. Il couvre aussi le
+> trafic qui n'est pas traduit : un envoi routé directement vers l'IP d'un conteneur, ou l'IPv6
+> routé sans NAT.
 >
-> ⚠️ Différence avec `-i eth0` : un conteneur d'un **autre** réseau Docker qui joindrait l'IP
-> publique de l'origine sur :80/:443 (*hairpin*) est lui aussi traduit, donc rejeté. Aujourd'hui,
-> rien ne le fait : les services joignent les noms publics, qui résolvent vers Cloudflare.
+> Les accroches portent le commentaire `cf-origin`. Toute accroche vers `CF-ORIGIN` qui ne le porte
+> pas (nue, `-i eth0`, `-i ens3`…) est une ancienne : `--apply`/`--restore` la retirent et `--check`
+> la signale.
+>
+> ⚠️ Un pont nommé à la main (`com.docker.network.bridge.name`) n'est pas exempté : la sortie de
+> ses conteneurs vers :80/:443 serait rejetée. La panne se verrait tout de suite, sans ouvrir
+> l'origine.
 
 **HTTP/3 (443/udp)** : le compose `edge` publie aussi `443:443/udp`. Avant, l'accroche ne visait que
 `-p tcp`, et ce port restait ouvert à tous. Une seconde accroche `udp/443` envoie désormais ce trafic
 dans la même chaîne `CF-ORIGIN`.
+
+**IPv6** : la chaîne et les accroches sont posées à l'identique par `ip6tables` quand le démon gère
+la chaîne `DOCKER-USER` en IPv6, et `--check` les vérifie aussi dans cette famille. Sans cette
+chaîne, le script le dit et ne pose rien : Docker ne publie alors rien en IPv6 par cette voie.
+
+**Ports filtrés** : `DOCKER-USER` est évalué après la traduction, donc il filtre les ports des
+**conteneurs**. Caddy publie `80:80` et `443:443`, ils coïncident. Un autre projet qui publierait
+`8080:80` serait aussi filtré.
 
 Le port 22 n'est pas concerné : voir §6.1.
 
