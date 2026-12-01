@@ -12,9 +12,11 @@ import {
   localeFromPathname,
   parsePagePath,
   pathFor,
+  resumeDownloadPath,
   sectionPath,
   withoutTrailingSlash,
 } from '@/routing/paths'
+import { PASSTHROUGH_PATHS } from '@/routing/route-manifest'
 import { SECTIONS, SECTIONS_WITH_DETAIL, isSectionWithDetail } from '@/routing/sections'
 
 describe('chemins', () => {
@@ -270,5 +272,18 @@ describe('ce qu’un chemin désigne — l’inverse de `pathFor`', () => {
     ['la chaîne vide', ''],
   ])('ne désigne aucune page : %s', (_label, pathname) => {
     expect(parsePagePath(pathname)).toBeNull()
+  })
+})
+
+describe('resumeDownloadPath', () => {
+  it('désigne le PDF de la langue', () => {
+    expect(resumeDownloadPath('fr')).toBe('/resume/cv-fr.pdf')
+    expect(resumeDownloadPath('en')).toBe('/resume/cv-en.pdf')
+  })
+
+  // Le lien de la page de contact (P10-08) : un PDF que le proxy ne laisse pas passer serait
+  // réécrit en 404, derrière un lien bien affiché.
+  it.each(LOCALES)('est laissé passer par le proxy : %s', (locale) => {
+    expect(PASSTHROUGH_PATHS).toContain(resumeDownloadPath(locale))
   })
 })
