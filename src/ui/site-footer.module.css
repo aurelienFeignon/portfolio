@@ -59,3 +59,10 @@
 .note {
   font-size: var(--text-sm);
 }
+
+/* Le lien de confidentialité (P10-18) : une cible tactile, comme tout lien du site. */
+.link {
+  composes: tapTarget from './tap-target.module.css';
+
+  color: inherit;
+}

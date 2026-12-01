@@ -199,6 +199,8 @@ export const fr = {
     intro: 'Indiquez votre adresse : le CV vous est envoyé par e-mail, au format PDF.',
     emailLabel: 'Adresse e-mail',
     submit: 'Recevoir le CV',
+    notice:
+      'Votre adresse sert uniquement à cet envoi ; elle transite par notre prestataire d’e-mail et n’est pas conservée par ce site.',
     download: {
       prompt: 'Vous préférez le télécharger directement ?',
       label: 'CV au format PDF',
@@ -209,6 +211,29 @@ export const fr = {
       invalid: 'Cette adresse e-mail n’est pas valide. Vérifiez-la et réessayez.',
       limited: 'Trop de demandes depuis votre connexion. Réessayez un peu plus tard.',
       unavailable: 'L’envoi est momentanément indisponible. Réessayez plus tard.',
+    },
+  },
+
+  // P10-18 : la page de confidentialité. Texte validé par l'utilisateur le 2026-12-01 ; aucun
+  // prestataire n'y est nommé (le RGPD n'exige que leur catégorie).
+  privacy: {
+    title: 'Confidentialité',
+    description: 'Ce que ce site fait de vos données, et comment exercer vos droits.',
+    linkLabel: 'Confidentialité',
+    intro: 'Ce site ne dépose aucun cookie de mesure d’audience et ne suit pas votre navigation.',
+    resume: {
+      heading: 'Demande du CV par e-mail',
+      body: 'L’adresse que vous saisissez sert uniquement à vous envoyer le CV que vous demandez. Elle est transmise à notre prestataire d’envoi d’e-mails, établi dans l’Union européenne, qui la conserve dans son journal d’envoi selon sa propre politique. Ce site ne l’enregistre pas : pour limiter les abus, il n’en garde qu’une empreinte chiffrée, en mémoire, pendant 24 heures au plus.',
+    },
+    hosting: {
+      heading: 'Hébergement et sécurité',
+      body: 'Le site est hébergé en Allemagne. Le trafic passe par un service de protection et de mise en cache, qui traite votre adresse IP pour acheminer les pages et bloquer les attaques. Votre adresse IP sert aussi, pendant 24 heures au plus et en mémoire seulement, à limiter les demandes répétées.',
+    },
+    rights: {
+      heading: 'Responsable et droits',
+      controller: 'Responsable du traitement : Aurélien Feignon.',
+      request: 'Vous pouvez demander l’accès à vos données ou leur effacement en écrivant à',
+      complaint: 'Vous pouvez aussi adresser une réclamation à la CNIL :',
     },
   },
 

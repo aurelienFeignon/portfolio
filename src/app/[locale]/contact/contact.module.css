@@ -42,6 +42,12 @@
   background: var(--color-panel);
 }
 
+.notice {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
 .download {
   margin-top: var(--space-4);
   color: var(--color-text-muted);
