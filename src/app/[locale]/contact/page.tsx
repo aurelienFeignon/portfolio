@@ -20,7 +20,7 @@ import { OUTCOME_PARAM, parseResumeOutcome } from '@/features/resume/request-res
 import { HONEYPOT_FIELD, RENDERED_AT_FIELD } from '@/features/resume/schema'
 import { LOCALES } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
-import { contactPath, resumeDownloadPath } from '@/routing/paths'
+import { contactPath, privacyPath, resumeDownloadPath } from '@/routing/paths'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
@@ -51,7 +51,7 @@ export default async function ContactPage({
   readonly searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const locale = await readLocale(params)
-  const { contact } = getMessages(locale)
+  const { contact, privacy } = getMessages(locale)
   const outcome = parseResumeOutcome((await searchParams)[OUTCOME_PARAM])
 
   return (
@@ -98,6 +98,11 @@ export default async function ContactPage({
         <button className={styles.submit} type="submit">
           {contact.submit}
         </button>
+
+        {/* P10-18 (R-21) : l'adresse quitte le site, le visiteur le sait avant d'envoyer. */}
+        <p className={styles.notice}>
+          {contact.notice} <a href={privacyPath(locale)}>{privacy.linkLabel}</a>
+        </p>
       </form>
 
       {/* P10-08 : le même PDF que l'e-mail, pour qui ne veut pas donner son adresse. */}

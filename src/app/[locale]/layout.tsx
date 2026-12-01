@@ -15,6 +15,7 @@ import type { ReactNode } from 'react'
 
 import { LOCALES, type Locale } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
+import { privacyPath } from '@/routing/paths'
 import { SECTIONS } from '@/routing/sections'
 import { SceneMount } from '@/scene/components/scene-mount'
 import boardLabelsEn from '@/scene/generated/board-labels.en.json'
@@ -143,7 +144,11 @@ export default async function LocaleLayout({
         {/* Le pied de page, lui, est identique partout : il n'a besoin de rien
             savoir de la page. L'année est lue au rendu : gravée au build pour les
             pages prérendues, lue à la requête pour la page de contact (P10-06). */}
-        <SiteFooter locale={locale} year={new Date().getFullYear()} />
+        <SiteFooter
+          locale={locale}
+          year={new Date().getFullYear()}
+          privacyHref={privacyPath(locale)}
+        />
         {/* La scène 3D — la carte mère (P5-04, D14). Placée en DERNIER : `aria-hidden`, sans
             rien de focusable, montée après `idle` — jamais dans le chemin
             critique du LCP (ADR-0003). Au palier `none`, elle ne charge rien.

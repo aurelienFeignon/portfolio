@@ -55,6 +55,8 @@ const LAYOUTS: Record<CurrentPlace, () => Promise<{ default: LayoutComponent }>>
   // La page de contact (P10-06) : ni une section, ni liée par la navigation, mais servie avec le
   // chrome du site comme les autres.
   contact: () => import('@/app/[locale]/contact/layout'),
+  // La page de confidentialité (P10-18), servie sous un segment dynamique (`[legal]`).
+  privacy: () => import('@/app/[locale]/[legal]/layout'),
 }
 
 /**
@@ -75,6 +77,7 @@ const DIRECTORY_OF = {
   skills: 'skills',
   notFound: '404',
   contact: 'contact',
+  privacy: '[legal]',
 } as const satisfies Record<CurrentPlace, string>
 
 type LayoutComponent = (props: {

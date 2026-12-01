@@ -117,6 +117,28 @@ export function resumeDownloadPath(locale: Locale): string {
 }
 
 /**
+ * Le segment de la page de confidentialité (P10-18), **traduit** — le premier du site : les
+ * sections gardent le même segment dans les deux langues. Choix de l'utilisateur, 2026-12-01.
+ */
+const PRIVACY_SEGMENTS = {
+  fr: 'confidentialite',
+  en: 'privacy',
+} as const satisfies Record<Locale, string>
+
+export function privacySegment(locale: Locale): string {
+  return PRIVACY_SEGMENTS[locale]
+}
+
+/**
+ * `/fr/confidentialite`, `/en/privacy` — la page de confidentialité (P10-18), prérendue et
+ * servie par `app/[locale]/[legal]/`, qui n'énumère que le segment de chaque langue :
+ * `/fr/privacy` n'est servi nulle part.
+ */
+export function privacyPath(locale: Locale): string {
+  return `${homePath(locale)}/${privacySegment(locale)}`
+}
+
+/**
  * `/fr/opengraph-image` — l'image de partage de la langue (P4-08).
  *
  * Trois endroits doivent s'accorder au caractère près : le fichier
@@ -157,6 +179,7 @@ export type PageLocation =
   | { readonly kind: 'home' }
   | { readonly kind: 'section'; readonly section: Section }
   | { readonly kind: 'entity'; readonly section: Section; readonly slug: string }
+  | { readonly kind: 'privacy' }
 
 export function pathFor(locale: Locale, location: PageLocation): string {
   switch (location.kind) {
@@ -166,6 +189,8 @@ export function pathFor(locale: Locale, location: PageLocation): string {
       return sectionPath(locale, location.section)
     case 'entity':
       return entityPath(locale, location.section, location.slug)
+    case 'privacy':
+      return privacyPath(locale)
   }
 }
 
@@ -220,6 +245,9 @@ export function parsePagePath(pathname: string): ParsedPage | null {
   if (reste.length > 0) return null
 
   if (segment === '') return { locale, location: { kind: 'home' } }
+  if (segment === privacySegment(locale)) {
+    return slug === '' ? { locale, location: { kind: 'privacy' } } : null
+  }
 
   const section = sectionForSegment(locale, segment)
   if (section === null) return null

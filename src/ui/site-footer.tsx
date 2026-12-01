@@ -20,14 +20,26 @@ import { getMessages } from '../i18n/messages/index.ts'
 
 import styles from './site-footer.module.css'
 
-export function SiteFooter({ locale, year }: { readonly locale: Locale; readonly year: number }) {
+export function SiteFooter({
+  locale,
+  year,
+  privacyHref,
+}: {
+  readonly locale: Locale
+  readonly year: number
+  /** Construite par l'appelant : `ui` ne dépend pas de `routing` (`architecture.md` §1.2). */
+  readonly privacyHref: string
+}) {
   const messages = getMessages(locale)
 
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <small className={styles.note}>
-          © {year} {messages.site.name}
+          © {year} {messages.site.name} ·{' '}
+          <a className={styles.link} href={privacyHref}>
+            {messages.privacy.linkLabel}
+          </a>
         </small>
       </div>
     </footer>

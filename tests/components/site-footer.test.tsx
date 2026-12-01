@@ -8,7 +8,7 @@ import { SiteFooter } from '@/ui/site-footer'
 
 describe('pied de page', () => {
   it('est le point de repère d’informations complémentaires', () => {
-    render(<SiteFooter locale="fr" year={2026} />)
+    render(<SiteFooter locale="fr" year={2026} privacyHref="/fr/confidentialite" />)
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
   })
 
@@ -16,13 +16,19 @@ describe('pied de page', () => {
     // L'année est une **prop** et non un `new Date()` interne : un composant qui
     // lit l'horloge n'est pas testable sans la figer, et la valeur est de toute
     // façon gravée au build puisque tout est prérendu.
-    render(<SiteFooter locale="fr" year={2026} />)
+    render(<SiteFooter locale="fr" year={2026} privacyHref="/fr/confidentialite" />)
 
     expect(screen.getByRole('contentinfo')).toHaveTextContent('© 2026 Aurélien Feignon')
   })
 
+  it('lie la page de confidentialité qu’on lui donne (P10-18)', () => {
+    render(<SiteFooter locale="en" year={2026} privacyHref="/en/privacy" />)
+
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/en/privacy')
+  })
+
   it('ne porte pas de navigation, qui appartient à l’en-tête', () => {
-    render(<SiteFooter locale="fr" year={2026} />)
+    render(<SiteFooter locale="fr" year={2026} privacyHref="/fr/confidentialite" />)
 
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
   })

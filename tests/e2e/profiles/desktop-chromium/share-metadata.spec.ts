@@ -1,4 +1,5 @@
 import { SCHEMA_CONTEXT } from '@/seo/json-ld'
+import { CNIL_URL } from '@/app/[locale]/[legal]/privacy-links'
 import { PROFILE_URLS } from '@/seo/profiles'
 
 import { ORIGIN, detailPath, sitemapPaths } from '../../support/sitemap'
@@ -116,7 +117,7 @@ test.describe('métadonnées de partage', () => {
      * l'est en important sa source : recopier les profils ici en ferait une
      * seconde écriture, celle-là même que `src/seo/profiles.ts` supprime.
      */
-    const declared = [ORIGIN, 'http://www.w3.org', SCHEMA_CONTEXT, ...PROFILE_URLS]
+    const declared = [ORIGIN, 'http://www.w3.org', SCHEMA_CONTEXT, ...PROFILE_URLS, CNIL_URL]
     const suspicious = /https?:\/\/(?!\w)|https?:\/\/[^"'\s<>\\]+/g
     const foreign: string[] = []
 
