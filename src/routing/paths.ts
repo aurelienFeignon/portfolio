@@ -107,6 +107,16 @@ export function contactPath(locale: Locale): string {
 }
 
 /**
+ * `/resume/cv-fr.pdf` — le CV de la langue, servi tel quel depuis `public/` (P10-08).
+ *
+ * C'est le même fichier que l'e-mail joint (`features/resume`, qui le lit sur le disque et ne
+ * peut pas importer `routing`) : les deux s'accordent sur `public/resume/cv-<locale>.pdf`.
+ */
+export function resumeDownloadPath(locale: Locale): string {
+  return `/resume/cv-${locale}.pdf`
+}
+
+/**
  * `/fr/opengraph-image` — l'image de partage de la langue (P4-08).
  *
  * Trois endroits doivent s'accorder au caractère près : le fichier

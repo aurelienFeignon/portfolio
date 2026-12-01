@@ -20,7 +20,7 @@ import { OUTCOME_PARAM, parseResumeOutcome } from '@/features/resume/request-res
 import { HONEYPOT_FIELD, RENDERED_AT_FIELD } from '@/features/resume/schema'
 import { LOCALES } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
-import { contactPath } from '@/routing/paths'
+import { contactPath, resumeDownloadPath } from '@/routing/paths'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
@@ -99,6 +99,14 @@ export default async function ContactPage({
           {contact.submit}
         </button>
       </form>
+
+      {/* P10-08 : le même PDF que l'e-mail, pour qui ne veut pas donner son adresse. */}
+      <p className={styles.download}>
+        {contact.download.prompt}{' '}
+        <a href={resumeDownloadPath(locale)} type="application/pdf">
+          {contact.download.label}
+        </a>
+      </p>
 
       {/* La page existe dans chaque langue, au même segment : chaque option y mène. */}
       <LanguageSwitcher
