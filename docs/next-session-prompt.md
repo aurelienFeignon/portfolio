@@ -64,11 +64,95 @@ fait échouer la commande, donc le build), et la scène ne fait que le dessiner.
 ⚠️ **Ce qui suit sur NEXUS est historique** (en production du 2026-10-23 au 2026-10-31, #58, `854d1fe`) — D11 : le bureau 3D est
 remplacé par un noyau numérique et trois univers, avec navigation hybride et `ReadingPanel` en verre
 lumineux. Pour l'historique, `docs/nexus-prototype.md` §6 (enquête de performance). Les Phases 7 à 9 sont réorientées dans la roadmap.
-### Dernière reprise — 2026-11-25 : Phase 10 engagée, ⛔ RIEN de fusionné
+### Dernière reprise — 2026-12-01 : P10-07 en production, CV reçu en boîte de réception
 
-Session « Phase 10, envoi du CV ». **Deux PR ouvertes, CI verte, NON fusionnées** — la
-fusion déploie sur le VPS, et elle attend le **feu vert explicite du pilote K2** de la pile
-augure (voir « Environnement de cette machine ») :
+**#120 (P10-07 + P10-16) fusionnée et déployée le 2026-12-01**, sur feu vert de `mma-c06-pilote`
+(donné avec l'autorisation explicite du responsable, consigné dans
+`~/mma-nocturne/COORDINATION-JOURNAL-PLAGES.md`) : branche mise à jour avec #121 et #122, CI de la PR
+verte, fusion en squash à 10:26 UTC (`a852862`), les cinq jobs de `main` verts, déploiement terminé à
+10:37 UTC. La production sert **`a852862`** ; ligne de démarrage
+`[resume] expéditeur : mailjet ; plafond global : fichier`.
+
+⭐ **Condition posée par le pilote, à reprendre à chaque déploiement** : le VPS héberge aussi la collecte
+de secours d'Augure (projet compose `augure-secours`, `/srv/augure-secours/`). Vérifié en lecture
+le 01/12 : `deploy.sh` (identique au dépôt) ne fait que `pull web` puis `up -d web` sur le seul projet
+`portfolio`, sans `up` global, ni `down`, ni `prune`. Tout geste manuel se limite à
+`docker compose up -d --force-recreate web`.
+
+**Premier envoi réel, le 2026-12-01 vers 11:02 UTC, depuis `/fr/contact`** : reçu en boîte de
+réception Gmail, expéditeur `cv@aurelienfeignon.com`, PDF joint, texte conforme.
+`resume-data/plafond.json` existe (`1000:1000`, un envoi compté, limite 20) et survit à la recréation
+du conteneur.
+
+⛔ **Défaut trouvé par cet envoi, corrigé** : les deux liens sous la signature valaient encore les
+gabarits `https://github.com/<ton compte>` et `https://www.linkedin.com/in/<ton profil>` dans
+`/srv/portfolio/.env`. Ni le code ni le démarrage ne pouvaient le voir : ce sont des URL valides.
+Corrigés à 11:05 UTC (sauvegarde `.env.avant-signature-20261201`), puis `--force-recreate web`.
+⭐ L'adresse LinkedIn a changé : **`https://www.linkedin.com/in/aurelien-feignon/`** (donnée par
+l'utilisateur). La même PR que ce fichier corrige `src/seo/profiles.ts` (`sameAs` des données
+structurées), qui portait encore l'ancienne. Les deux sources (code et `.env`) désignent les mêmes
+profils : changer l'une impose de changer l'autre.
+
+▶️ **Reste à vérifier** :
+1. Un second envoi pour voir les liens corrigés, et le premier envoi depuis **`/en/contact`** (PDF
+   anglais). ⚠️ Limite de 2 envois par adresse sur 24 h : l'adresse du test du 01/12 a déjà servi une
+   fois.
+2. Après fusion de cette PR : `sameAs` servi avec la nouvelle adresse LinkedIn.
+
+`/[locale]/contact` est derrière Cloudflare Access (302 vers `augure.cloudflareaccess.com`) tant
+qu'elle n'est pas publiée.
+
+Reste de la Phase 10 : P10-08 (lien de téléchargement du PDF), P10-09 (garde-fou contre des
+identifiants Mailjet de production dans la suite), P10-10 (E2E du formulaire, sans JS compris),
+P10-15 (message « indésirables »), P10-17 (plafond calibré, coupure propre), P10-18 (mention du
+traitement de l'adresse par Mailjet), puis `listed: true`, l'entrée dans la navigation et la levée de
+Cloudflare Access sur la page.
+
+⭐ Pour toute PR de ce dépôt, l'utilisateur exige `/code-review`, puis `/security-review` (la
+commande elle-même : un crochet bloque l'ouverture de la PR sinon), puis `/simplify`. ⛔ Le 26/11,
+le serveur de développement n'a pas démarré (DNS du conteneur `EAI_AGAIN` vers le registre npm).
+⚠️ Toute fusion ou tout geste sur le VPS se fait sur feu vert du pilote du jour (`ListAgents`), consigné
+au journal des plages.
+
+### Reprise du 2026-11-26 : P10-06 en production, P10-07 préparée (#120, fusionnée le 01/12)
+
+**Fusionné et déployé le 2026-11-26**, les cinq jobs de `main` verts à chaque fois, sur feu vert du
+pilote K2 `augure-dev-40` : #116 (ce fichier), #117, #118, puis **#119 — P10-06** ; la production
+sert **`91e00df`** :
+
+- `/[locale]/contact` : formulaire **sans JavaScript**, Server Action en Post-Redirect-Get (303,
+  seule l'issue `?envoi=` voyage dans l'URL) ; hors navigation, hors sitemap, `noindex`.
+- **Seule page rendue à la demande**, exception **nommée** dans `src/routing/on-demand.ts`
+  (`listed: false` ⇒ hors sitemap ; P10-07 validée, passer à `true`) et confrontée au build dans
+  les deux sens par `check-static-rendering`. Zone ESLint : la page et les layouts qu'elle traverse
+  ne lisent jamais `src/content` ; noms de la carte mère gravés par `make board`
+  (`board-labels.<locale>.json`). ⛔ Correction : `content/` **est** dans l'image (traceur de Next,
+  `phase-4-log.md` §20.8) — l'invariant tient par le gate et la zone, pas par son absence.
+- Parcours `requestResume` : IP (3/h, 5/24 h, IPv6 par /64) → plafond global (20/j) → adresse
+  (2/24 h) → envoi ; robot et adresse limitée répondus comme un succès.
+- En production aujourd'hui, le formulaire répond **« indisponible »** : pas d'expéditeur avant #120.
+
+**#120 — P10-07 + P10-16** (fusionnée le 2026-12-01, voir ci-dessus) :
+
+- `MailjetResumeSender` (Send v3.1, `fetch` natif, délai d'expiration, `success` explicite exigé).
+  Sujet et corps dans les dictionnaires (`resumeEmail`, **texte validé par l'utilisateur le
+  2026-11-26**), PDF de la locale joint, liens GitHub et LinkedIn sous la signature.
+- ⭐ **Décision de l'utilisateur : TOUTE la configuration passe par le `.env`**, rien en dur, rien
+  dans l'image : `MAILJET_API_KEY`, `MAILJET_SECRET_KEY` (sous-compte `portfolio`),
+  `RESUME_SENDER_EMAIL`, `RESUME_SENDER_NAME`, `RESUME_SEND_TIMEOUT_MS`,
+  `RESUME_SIGNATURE_GITHUB_URL`, `RESUME_SIGNATURE_LINKEDIN_URL` (les sept obligatoires), et
+  `RESUME_DAILY_CAP_FILE`. Le sujet et le corps restent dans le code, dans les dictionnaires.
+- `planResume(env)` décide ; au démarrage, `src/instrumentation.ts` écrit **une** ligne :
+  `[resume] expéditeur : mailjet|console|aucun (en défaut : …) ; plafond global : fichier|mémoire|aucun`.
+- `RateLimiter.release` : refus **certain** (`ResumeRefusedError`) ⇒ créneaux de l'adresse et du
+  plafond rendus ; panne ambiguë (délai dépassé) ⇒ gardés.
+- `deploy/portfolio.compose.yml` gagne le volume `./resume-data:/data/resume` (uid 1000).
+
+Geste VPS fait par l'utilisateur le 2026-11-26 (`.env`, compose, `resume-data/`), sauvegardes
+`.env.avant-p10-07` et `docker-compose.yml.avant-p10-07` sur le VPS (retour arrière : les restaurer
+puis `--force-recreate web`, et/ou `SSH_ORIGINAL_COMMAND="rollback" /srv/portfolio/deploy.sh`).
+
+### Reprise du 2026-11-25 : Phase 10 engagée — tout fusionné le 2026-11-26
 
 - **#117** — P10-11, P10-13, P10-14 (documentation) :
   - P10-11 : `make check-dns` vert ; domaine `Active`, SPF/DKIM OK chez Mailjet ; offre
@@ -91,10 +175,8 @@ augure (voir « Environnement de cette machine ») :
     nommer et tester ; ADR-0006 et `architecture.md` à amender), **hors navigation et hors
     sitemap** jusqu'à P10-07 et la réception réelle du CV.
 
-⛔ **Pilote K2 `augure-dev-f6 [8ee6bf]`, le 2026-11-25 à 17:50 UTC : aucune fusion et aucun geste sur le
-VPS avant le vendredi 27/11 à 07:30 UTC**, puis seulement sur son feu vert explicite (plus tôt si la
-campagne du 26 est annulée). **Si la fusion est autorisée** : fusionner **#116, puis #117, puis #118** (#116 porte ce
-fichier, mis à jour en fin de session) ; vérifier les cinq jobs de `main` à chaque fois.
+Le 2026-11-25, le pilote K2 de l'époque (`augure-dev-f6`) avait gelé toute fusion jusqu'au 27/11 ;
+le pilote du 26 (`augure-dev-40`) a donné une exception le 26 au matin pour #116 à #119.
 
 **Tout ce qui suit est fusionné sur `main` et déployé**, les cinq jobs verts à chaque fois —
 publication GHCR et déploiement VPS compris.

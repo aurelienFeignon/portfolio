@@ -28,21 +28,22 @@
  * contenu « personne » se rouvre pour de bon. Deux consommateurs ne la justifient
  * pas.
  *
- * Fournies par l'utilisateur le 2026-08-16. **Ne pas les deviner** : l'adresse de
- * dépôt d'un projet donne le nom de compte GitHub, jamais celle de LinkedIn, et
- * une inférence juste sur l'une aurait autorisé une inférence fausse sur l'autre.
+ * Fournies par l'utilisateur le 2026-08-16 ; adresse LinkedIn remplacée par
+ * l'utilisateur le 2026-12-01 (l'ancienne, `aur%C3%A9lien-feignon-19a01820b`,
+ * n'était plus la bonne). **Ne pas les deviner** : l'adresse de dépôt d'un projet
+ * donne le nom de compte GitHub, jamais celle de LinkedIn, et une inférence juste
+ * sur l'une aurait autorisé une inférence fausse sur l'autre.
+ *
+ * ⚠️ Les liens sous la signature de l'email du CV (P10-07) désignent les mêmes
+ * profils mais viennent du `.env` du VPS (`RESUME_SIGNATURE_*_URL`, décision de
+ * l'utilisateur) : changer une adresse ici impose de la changer là-bas aussi.
  */
 
 /**
  * L'ordre est stable et sans signification : il est celui du HTML servi, et deux
  * builds ne doivent pas produire deux documents différents.
- *
- * ⚠️ L'adresse LinkedIn est **percent-encodée** (`aur%C3%A9lien`) parce que
- * LinkedIn la sert ainsi. C'est la forme canonique de cette URL ; la décoder
- * produirait une seconde écriture de la même adresse, donc exactement ce que ce
- * fichier existe pour empêcher.
  */
 export const PROFILE_URLS: readonly string[] = [
   'https://github.com/aurelienFeignon',
-  'https://www.linkedin.com/in/aur%C3%A9lien-feignon-19a01820b/',
+  'https://www.linkedin.com/in/aurelien-feignon/',
 ]
