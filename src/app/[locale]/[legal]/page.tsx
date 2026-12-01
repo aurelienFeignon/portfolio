@@ -24,6 +24,7 @@ import page from '@/ui/page.module.css'
 import { ReadingPanel } from '@/ui/reading-panel'
 
 import { languageOptions } from '../language-options'
+import { readLocale } from '../locale-param'
 
 const LOCATION: PageLocation = { kind: 'privacy' }
 
@@ -42,8 +43,8 @@ export function generateStaticParams({ params }: { params: { locale: string } })
 
 /** La locale, si le segment est bien celui de sa langue ; un 404 sinon. */
 async function readLegalLocale(params: LegalParams['params']): Promise<Locale> {
-  const { locale, legal } = await params
-  if (!isLocale(locale) || legal !== privacySegment(locale)) notFound()
+  const locale = await readLocale(params)
+  if ((await params).legal !== privacySegment(locale)) notFound()
   return locale
 }
 
