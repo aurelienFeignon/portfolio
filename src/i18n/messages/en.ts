@@ -114,9 +114,13 @@ export const en: Messages = {
     intro: 'Enter your address: the résumé is sent to you by email, as a PDF.',
     emailLabel: 'Email address',
     submit: 'Send me the résumé',
+    download: {
+      prompt: 'Prefer to download it directly?',
+      label: 'Résumé as a PDF',
+    },
     honeypotLabel: 'Leave this field empty',
     outcomes: {
-      sent: 'Request received: if the address is valid, the résumé is on its way.',
+      sent: 'Got it: the résumé will arrive within a few minutes. Nothing yet? Check your spam folder.',
       invalid: 'This email address is not valid. Please check it and try again.',
       limited: 'Too many requests from your connection. Please try again a little later.',
       unavailable: 'Sending is temporarily unavailable. Please try again later.',

@@ -42,6 +42,11 @@
   background: var(--color-panel);
 }
 
+.download {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+}
+
 .outcome {
   padding: var(--space-3);
   border-left: 3px solid var(--color-accent);

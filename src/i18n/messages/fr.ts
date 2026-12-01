@@ -199,9 +199,13 @@ export const fr = {
     intro: 'Indiquez votre adresse : le CV vous est envoyé par e-mail, au format PDF.',
     emailLabel: 'Adresse e-mail',
     submit: 'Recevoir le CV',
+    download: {
+      prompt: 'Vous préférez le télécharger directement ?',
+      label: 'CV au format PDF',
+    },
     honeypotLabel: 'Ne remplissez pas ce champ',
     outcomes: {
-      sent: 'Demande reçue : si l’adresse est valide, le CV est en route.',
+      sent: 'C’est noté : le CV arrive d’ici quelques minutes. Rien en vue ? Jetez un œil aux indésirables.',
       invalid: 'Cette adresse e-mail n’est pas valide. Vérifiez-la et réessayez.',
       limited: 'Trop de demandes depuis votre connexion. Réessayez un peu plus tard.',
       unavailable: 'L’envoi est momentanément indisponible. Réessayez plus tard.',
