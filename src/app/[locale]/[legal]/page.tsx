@@ -18,6 +18,7 @@ import { getMessages } from '@/i18n/messages'
 import { homePath, privacySegment, type PageLocation } from '@/routing/paths'
 import { pageMetadata } from '@/seo/metadata'
 import accentLink from '@/ui/accent-link.module.css'
+import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
@@ -25,13 +26,11 @@ import { ReadingPanel } from '@/ui/reading-panel'
 
 import { languageOptions } from '../language-options'
 import { readLocale } from '../locale-param'
+import { privacyStructuredData } from '../structured-data'
+
+import { CNIL_URL, PRIVACY_CONTACT } from './privacy-links'
 
 const LOCATION: PageLocation = { kind: 'privacy' }
-
-/** L'adresse où exercer ses droits — choisie par l'utilisateur le 2026-12-01. */
-const PRIVACY_CONTACT = 'cv@aurelienfeignon.com'
-
-const CNIL_URL = 'https://www.cnil.fr/'
 
 interface LegalParams {
   readonly params: Promise<{ locale: string; legal: string }>
@@ -69,6 +68,7 @@ export default async function PrivacyPage({ params }: LegalParams) {
 
   return (
     <ReadingPanel variant="aside" back={{ href: homePath(locale), label: messages.overview }}>
+      <JsonLd data={privacyStructuredData(locale)} />
       <h1 className={page.title}>{privacy.title}</h1>
       <p className={lead.lead}>{privacy.intro}</p>
 

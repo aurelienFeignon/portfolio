@@ -36,7 +36,10 @@ export function SiteFooter({
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <small className={styles.note}>
-          © {year} {messages.site.name} · <a href={privacyHref}>{messages.privacy.linkLabel}</a>
+          © {year} {messages.site.name} ·{' '}
+          <a className={styles.link} href={privacyHref}>
+            {messages.privacy.linkLabel}
+          </a>
         </small>
       </div>
     </footer>
