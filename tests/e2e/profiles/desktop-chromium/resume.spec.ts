@@ -9,9 +9,13 @@
  * endroit où l'on constate ce que le serveur envoie réellement, plutôt que ce que
  * la configuration prétend.
  */
+import { LOCALES } from '@/i18n/locales'
+import { resumeDownloadPath } from '@/routing/paths'
+
 import { expect, test } from '../../support/test'
 
-const RESUMES = ['/resume/cv-fr.pdf', '/resume/cv-en.pdf']
+// Les adresses que la page de contact lie (P10-08) : une seule construction.
+const RESUMES = LOCALES.map(resumeDownloadPath)
 
 test.describe('CV', () => {
   for (const path of RESUMES) {
