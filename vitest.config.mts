@@ -10,6 +10,8 @@ const alias = { '@': path.resolve(import.meta.dirname, 'src') }
 //   - `jsdom` : composants React via Testing Library.
 export default defineConfig({
   test: {
+    // P10-09 : la suite refuse de démarrer si des identifiants Mailjet sont dans l'environnement.
+    globalSetup: ['./tests/setup/no-production-mailjet.ts'],
     projects: [
       {
         resolve: { alias },

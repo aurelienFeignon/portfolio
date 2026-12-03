@@ -9,6 +9,8 @@ const baseURL = process.env['PLAYWRIGHT_BASE_URL'] ?? 'http://web:3000'
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // P10-09 : même garde-fou que vitest — aucun e-mail réel depuis la suite.
+  globalSetup: './tests/setup/no-production-mailjet.ts',
   // Artefacts dans des dossiers ignorés par Git (P1-08).
   outputDir: './test-results',
   fullyParallel: true,
