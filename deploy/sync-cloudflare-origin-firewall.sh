@@ -71,20 +71,24 @@ HOOK_UDP=(-p udp -m udp --dport 443 -m comment --comment "$MARQUE" -j "$CHAIN") 
 HOOKS=(HOOK_TCP HOOK_UDP)
 
 die() { echo "ERREUR: $*" >&2; exit 2; }
-# Les accroches vers la chaîne qui ne portent pas la marque : celles d'avant.
-old_hooks() { "$1" -S DOCKER-USER 2>/dev/null | grep -E -- "-j $CHAIN\$" | grep -vF -- "--comment $MARQUE" || true; }
+# Les accroches vers la chaîne qui ne portent pas la marque : celles d'avant. Une ligne
+# « numéro:règle » chacune, le numéro étant sa position dans DOCKER-USER : --check affiche
+# ces lignes, build retire ces positions.
+old_hooks() { "$1" -S DOCKER-USER | grep -- '^-A ' | grep -nE -- "-j $CHAIN\$" | grep -vF -- "--comment $MARQUE" || true; }
 # DOCKER-USER en IPv6 n'existe que si le démon gère ip6tables : --apply et --check en jugent de même.
 v6_gere() { ip6tables -L DOCKER-USER -n >/dev/null 2>&1; }
 # Les interfaces `br-*` qui ne sont PAS des ponts Docker (`br-` + 12 hexadécimaux) : l'exemption
 # `-i br-+` les couvrirait. Lu sur le noyau, pas sur le démon : juste au démarrage aussi.
 ponts_etrangers() {
-  local nom
-  for nom in /sys/class/net/br-*; do
-    nom="${nom##*/}"
-    [[ $nom == 'br-*' ]] && continue
+  local chemin nom
+  for chemin in /sys/class/net/br-*; do
+    [[ -e $chemin ]] || continue
+    nom="${chemin##*/}"
     [[ $nom =~ ^br-[0-9a-f]{12}$ ]] || echo "$nom"
   done
 }
+# La règle qui rejette un pont étranger : posée par build, cherchée par --check.
+regle_pont() { echo -i "$1" -j DROP; }
 [[ $EUID -eq 0 ]] || die "à exécuter en root (sudo)"
 
 # --- Récupération et garde-fous --------------------------------------------
@@ -115,9 +119,10 @@ build() {
     [[ -n "$cidr" ]] && "$ipt" -A "$CHAIN" -s "$cidr" -j RETURN
   done < "$list"
   local pont
-  while read -r pont; do
-    [[ -n "$pont" ]] && "$ipt" -A "$CHAIN" -i "$pont" -j DROP
-  done < <(ponts_etrangers)
+  for pont in $(ponts_etrangers); do
+    # shellcheck disable=SC2046  # un nom d'interface ne porte pas d'espace
+    "$ipt" -A "$CHAIN" $(regle_pont "$pont")
+  done
   "$ipt" -A "$CHAIN" -i docker0 -j RETURN
   "$ipt" -A "$CHAIN" -i br-+ -j RETURN
   "$ipt" -A "$CHAIN" -j DROP
@@ -127,14 +132,11 @@ build() {
     local -n hook="$h"
     "$ipt" -C DOCKER-USER "${hook[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${hook[@]}"
   done
-  # Retrait par numéro de ligne, du bas vers le haut : une ancienne accroche peut porter un
-  # autre commentaire, avec des espaces, que la reprise du texte de la règle casserait.
-  local regles i
-  mapfile -t regles < <("$ipt" -S DOCKER-USER | grep -- '^-A ')
-  for (( i = ${#regles[@]} - 1; i >= 0; i-- )); do
-    if [[ ${regles[i]} == *"-j $CHAIN" && ${regles[i]} != *"--comment $MARQUE"* ]]; then
-      "$ipt" -D DOCKER-USER $(( i + 1 ))
-    fi
+  # Retrait par position, du bas vers le haut : une ancienne accroche peut porter un autre
+  # commentaire, avec des espaces, que la reprise du texte de la règle casserait.
+  local n
+  for n in $(old_hooks "$ipt" | cut -d: -f1 | sort -rn); do
+    "$ipt" -D DOCKER-USER "$n"
   done
   echo "  $(basename "$ipt") : $(wc -l < "$list") plages autorisées, le reste rejeté"
 }
@@ -184,7 +186,7 @@ case "$MODE" in
     # vérifie aussi, par famille, que la chaîne existe réellement, se termine par
     # un DROP, et qu'elle est accrochée par les seules bonnes règles.
     for ipt in iptables ip6tables; do
-      if [[ $ipt == ip6tables ]] && ! v6_gere; then continue; fi
+      [[ $ipt == ip6tables ]] && ! v6_gere && continue
       if ! "$ipt" -L "$CHAIN" -n 2>/dev/null | tail -1 | grep -q DROP; then
         echo "DÉRIVE ($ipt) : la chaîne $CHAIN est absente ou ne se termine pas par DROP"
         drift=1
@@ -196,12 +198,13 @@ case "$MODE" in
           drift=1
         fi
       done
-      while read -r pont; do
-        if [[ -n "$pont" ]] && ! "$ipt" -C "$CHAIN" -i "$pont" -j DROP 2>/dev/null; then
+      for pont in $(ponts_etrangers); do
+        # shellcheck disable=SC2046  # un nom d'interface ne porte pas d'espace
+        if ! "$ipt" -C "$CHAIN" $(regle_pont "$pont") 2>/dev/null; then
           echo "DÉRIVE ($ipt) : le pont $pont n'est pas de Docker et l'exemption br-+ le couvre"
           drift=1
         fi
-      done < <(ponts_etrangers)
+      done
       anciennes="$(old_hooks "$ipt")"
       if [[ -n "$anciennes" ]]; then
         echo "DÉRIVE ($ipt) : ancienne accroche encore présente :"
