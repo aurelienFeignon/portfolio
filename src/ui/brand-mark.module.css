@@ -1,0 +1,43 @@
+/*
+ * Le logo « terminal » (D15, P8-17). Hauteur en `em` : il suit la taille du
+ * texte de la marque, zoom compris.
+ */
+
+.mark {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 1.5em;
+}
+
+.prompt {
+  stroke: var(--color-accent);
+}
+
+.letters {
+  stroke: var(--color-text);
+}
+
+.cursor {
+  fill: var(--color-accent);
+  animation: blink 1.1s linear infinite;
+}
+
+@keyframes blink {
+  0%,
+  62% {
+    opacity: 1;
+  }
+
+  63%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Aucun mouvement : le curseur reste allumé. */
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}

@@ -53,11 +53,16 @@ export const SERVED_PATHS: readonly string[] = [
  */
 export const PASSTHROUGH_PATHS: readonly string[] = [
   '/README.md',
+  '/apple-touch-icon.png',
   '/en/opengraph-image',
+  '/favicon.ico',
+  '/favicon.svg',
   '/fr/opengraph-image',
-  '/icon',
+  '/icon-192.png',
+  '/icon-512.png',
   '/resume/cv-en.pdf',
   '/resume/cv-fr.pdf',
   '/robots.txt',
+  '/site.webmanifest',
   '/sitemap.xml',
 ]

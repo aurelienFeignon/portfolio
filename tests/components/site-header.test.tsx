@@ -27,11 +27,10 @@ function renderHeader(props: Partial<Parameters<typeof SiteHeader>[0]> = {}) {
 }
 
 /**
- * Le nom accessible de la marque COMMENCE par le nom : sous jsdom, sans feuille de style, il
- * porte aussi le monogramme (« Aurélien Feignon AF »), que le CSS ne montre que sous 30rem et
- * qui doit alors figurer dans le nom (WCAG 2.5.3, P8-05).
+ * Le nom accessible de la marque est le nom, et rien d'autre : le logo « terminal » (D15)
+ * est décoratif, il n'y ajoute rien. Le monogramme « AF », qui s'y ajoutait, est retiré.
  */
-const MARQUE = /^Aurélien Feignon(?: AF)?$/
+const MARQUE = /^Aurélien Feignon$/
 
 describe('en-tête du site', () => {
   it('est le point de repère de bannière, et contient la navigation', () => {
@@ -50,6 +49,14 @@ describe('en-tête du site', () => {
     // Le texte visible EST le nom accessible : pas d'`aria-label` qui le
     // remplacerait, ce que WCAG 2.5.3 (« label in name ») interdit.
     expect(screen.getByRole('link', { name: MARQUE })).toHaveAttribute('href', '/fr')
+  })
+
+  it('porte le logo comme décoration, hors de l’arbre d’accessibilité', () => {
+    renderHeader()
+
+    const logo = screen.getByRole('link', { name: MARQUE }).querySelector('svg')
+    expect(logo).not.toBeNull()
+    expect(logo).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('suit la locale sans traduire la marque, qui est un nom propre', () => {
