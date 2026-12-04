@@ -22,8 +22,14 @@
 .inner {
   composes: container from './container.module.css';
 
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
   padding-block: var(--space-6);
   color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 /*
@@ -56,8 +62,12 @@
   }
 }
 
-.note {
-  font-size: var(--text-sm);
+.links {
+  composes: bareList from './bare-list.module.css';
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
 }
 
 /* Le lien de confidentialité (P10-18) : une cible tactile, comme tout lien du site. */

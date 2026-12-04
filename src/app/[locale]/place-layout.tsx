@@ -29,7 +29,7 @@
  */
 import type { ReactNode } from 'react'
 
-import { homePath } from '@/routing/paths'
+import { contactPath, homePath } from '@/routing/paths'
 import { SiteHeader, type CurrentPlace } from '@/ui/site-header'
 
 import { readLocale, type LocaleParams } from './locale-param'
@@ -50,6 +50,7 @@ export async function PlaceLayout({
       <SiteHeader
         locale={locale}
         homeHref={homePath(locale)}
+        resumeHref={contactPath(locale)}
         links={sectionLinks(locale)}
         current={current}
       />

@@ -44,11 +44,14 @@ export type CurrentPlace = SectionName | 'home' | 'notFound' | 'contact' | 'priv
 export function SiteHeader({
   locale,
   homeHref,
+  resumeHref,
   links,
   current,
 }: {
   readonly locale: Locale
   readonly homeHref: string
+  /** La page de contact, qui envoie le CV (D15). Construite par l'appelant : `ui → routing` est interdit. */
+  readonly resumeHref: string
   readonly links: readonly SectionLink[]
   readonly current: CurrentPlace
 }) {
@@ -83,6 +86,13 @@ export function SiteHeader({
             ? {}
             : { current })}
         />
+        <a
+          className={styles.resume}
+          href={resumeHref}
+          {...(current === 'contact' ? { 'aria-current': 'page' as const } : {})}
+        >
+          {messages.nav.resume}
+        </a>
       </div>
     </header>
   )

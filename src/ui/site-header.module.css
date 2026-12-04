@@ -100,3 +100,29 @@
     font-size: var(--text-sm);
   }
 }
+
+/*
+ * Le bouton « Télécharger le CV » (D15) : l'appel à l'action de l'en-tête, plein cyan. Texte
+ * sombre sur cyan : 11,5:1. Il passe à la ligne avec la navigation sur un écran étroit.
+ */
+.resume {
+  composes: tapTarget from './tap-target.module.css';
+
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-background);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.resume:hover {
+  text-decoration: underline;
+}
+
+.resume:focus-visible {
+  outline-offset: 3px;
+}

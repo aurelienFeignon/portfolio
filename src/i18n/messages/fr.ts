@@ -34,6 +34,8 @@ export const fr = {
 
   nav: {
     label: 'Navigation principale',
+    /** Le bouton de l'en-tête (D15) : il mène à la page de contact, qui envoie le CV. */
+    resume: 'Télécharger le CV',
   },
 
   language: {

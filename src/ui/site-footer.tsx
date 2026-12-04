@@ -24,11 +24,14 @@ export function SiteFooter({
   locale,
   year,
   privacyHref,
+  profiles,
 }: {
   readonly locale: Locale
   readonly year: number
   /** Construite par l'appelant : `ui` ne dépend pas de `routing` (`architecture.md` §1.2). */
   readonly privacyHref: string
+  /** Les profils publics (D15) ; leurs adresses vivent dans `src/seo/profiles.ts`. */
+  readonly profiles: { readonly github: string; readonly linkedin: string }
 }) {
   const messages = getMessages(locale)
 
@@ -36,11 +39,27 @@ export function SiteFooter({
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <small className={styles.note}>
-          © {year} {messages.site.name} ·{' '}
-          <a className={styles.link} href={privacyHref}>
-            {messages.privacy.linkLabel}
-          </a>
+          © {year} {messages.site.name}
         </small>
+        {/* LinkedIn et GitHub sont des noms propres, identiques dans les deux langues.
+            `rel="me"` : ces profils sont ceux de l'auteur du site (D15). */}
+        <ul className={styles.links} role="list">
+          <li>
+            <a className={styles.link} href={profiles.linkedin} rel="me">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a className={styles.link} href={profiles.github} rel="me">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a className={styles.link} href={privacyHref}>
+              {messages.privacy.linkLabel}
+            </a>
+          </li>
+        </ul>
       </div>
     </footer>
   )

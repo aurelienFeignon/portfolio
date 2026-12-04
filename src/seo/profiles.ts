@@ -43,7 +43,10 @@
  * L'ordre est stable et sans signification : il est celui du HTML servi, et deux
  * builds ne doivent pas produire deux documents différents.
  */
-export const PROFILE_URLS: readonly string[] = [
-  'https://github.com/aurelienFeignon',
-  'https://www.linkedin.com/in/aurelien-feignon/',
-]
+export const PROFILES = {
+  github: 'https://github.com/aurelienFeignon',
+  linkedin: 'https://www.linkedin.com/in/aurelien-feignon/',
+} as const
+
+/** Les mêmes, en liste : le `sameAs` des données structurées. */
+export const PROFILE_URLS: readonly string[] = [PROFILES.github, PROFILES.linkedin]
