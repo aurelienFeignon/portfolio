@@ -22,6 +22,7 @@ import boardLabelsEn from '@/scene/generated/board-labels.en.json'
 import boardLabelsFr from '@/scene/generated/board-labels.fr.json'
 import type { BoardContentLabels, BoardLabels } from '@/scene/state/board-render/labels'
 import { getSiteUrl } from '@/seo/site-url'
+import { fontVariables } from '@/ui/fonts'
 import { SiteFooter } from '@/ui/site-footer'
 
 import styles from './layout.module.css'
@@ -127,7 +128,7 @@ export default async function LocaleLayout({
   const messages = getMessages(locale)
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={fontVariables}>
       <body>
         {/* Premier élément focusable de la page : il permet de sauter la
             navigation. Visible dès qu'il reçoit le focus (globals.css). */}

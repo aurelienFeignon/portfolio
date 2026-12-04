@@ -24,21 +24,22 @@
    * posé sur la scène — ses étiquettes, sur leur propre vitre — se juge à part,
    * sur le pire cas (P8-08, `scene-labels-keep-their-contrast.test.ts`).
    */
-  --color-background: #080d18;
-  --color-panel: #111c30;
-  --color-surface: #182742;
+  /* ⭐⭐ D15 (2026-12-04) : valeurs des maquettes Claude Design. `panel` est leur « surface ». */
+  --color-background: #070c17;
+  --color-panel: #0b1222;
+  --color-surface: #0f1a30;
   /*
    * ⚠️ Un token de couleur n'a pas *un* contraste : il en a un par fond. Les
    * deux fonds du site sont notés, faute de quoi la valeur mesurée sur
    * `--color-background` serait recopiée là où c'est `--color-surface` qui
    * s'applique — le pied de page, par exemple.
    */
-  --color-text: #f1f5fb; /* 17,8:1 sur background · 15,6:1 sur panel · 13,6:1 sur surface */
-  --color-text-muted: #a3afc4; /* 8,8:1 · 7,7:1 · 6,7:1 */
-  --color-accent: #28d9f5; /* cyan — 11,4:1 · 10,0:1 · 8,8:1 */
-  /* Violet : décoratif seulement (4,1:1 sur surface). Pour du texte : `--color-violet-text`. */
-  --color-violet: #8973f5;
-  --color-violet-text: #a796ff; /* 7,8:1 · 6,9:1 · 6,0:1 */
+  --color-text: #f1f5fb; /* 17,9:1 sur background · 17,1:1 sur panel · 15,9:1 sur surface */
+  --color-text-muted: #a3afc4; /* 8,8:1 · 8,4:1 · 7,8:1 */
+  --color-accent: #28d9f5; /* cyan, Expériences — 11,5:1 · 11,0:1 · 10,2:1 */
+  /* Violet, Projets (D15) : 7,2:1 · 6,9:1 · 6,4:1. Texte sur fond violet : `--color-violet-text`. */
+  --color-violet: #a78bfa;
+  --color-violet-text: #c4b5fd; /* 10,6:1 · 10,1:1 · 9,4:1 */
   /* Bleu ciel : la teinte des compétences, décorative seulement. */
   --color-sky: #38bdf8;
   /*
@@ -47,10 +48,10 @@
    * ne les porte aujourd'hui — elles peignent les puces de la scène, et les étiquettes posées
    * dessus sont jugées sur le pire cas, le blanc (`scene-labels-keep-their-contrast.test.ts`).
    */
-  --color-amber: #f5b342; /* 10,6:1 · 9,3:1 · 8,1:1 */
-  --color-teal: #2dd4bf; /* 10,4:1 · 9,2:1 · 8,0:1 */
-  --color-border: #22314d; /* trait de séparation, décoratif */
-  --color-border-strong: #2c3f63;
+  --color-amber: #f5b83d; /* ambre, Compétences (D15) — 11,0:1 · 10,5:1 · 9,8:1 */
+  --color-teal: #2dd4bf; /* 10,5:1 · 10,0:1 · 9,3:1 */
+  --color-border: #1c2a44; /* trait de séparation, décoratif */
+  --color-border-strong: #2e4366;
 
   /*
    * ⭐ Le verre lumineux (étape 2 de NEXUS). Opacité 0,88 : calculée pour que
@@ -59,7 +60,7 @@
    * lit pas. P8-05 l'a assombri et porté à 0,92-0,94 (panneau sombre de la carte
    * mère) : plus opaque et plus sombre, le pire cas ne peut que s'améliorer.
    */
-  --color-panel-glass: linear-gradient(160deg, rgb(15 24 42 / 0.92), rgb(8 13 24 / 0.94));
+  --color-panel-glass: linear-gradient(160deg, rgb(11 18 34 / 0.92), rgb(7 12 23 / 0.94));
   --glass-border: rgb(40 217 245 / 0.45);
   --glass-corner: rgb(40 217 245 / 0.95);
   --glow-edge: 0 0 0 1px rgb(40 217 245 / 0.06), 0 0 20px rgb(40 217 245 / 0.1);
@@ -70,10 +71,10 @@
   --glow-horizon: 0 1px 18px rgb(40 217 245 / 0.08);
   --shadow-panel: 0 1.5rem 4rem rgb(2 4 10 / 0.6), inset 0 1px 0 rgb(241 245 251 / 0.04);
   --shadow-sheet: 0 -1.5rem 3rem rgb(4 7 14 / 0.55);
-  --color-header-glass: rgb(8 13 24 / 0.82);
+  --color-header-glass: rgb(7 12 23 / 0.82);
   /* Le halo du fond : ce que montre la bande de scène sans WebGL, et sous le canvas. */
   --glow-cyan: rgb(40 217 245 / 0.16);
-  --glow-violet: rgb(137 115 245 / 0.14);
+  --glow-violet: rgb(167 139 250 / 0.14);
 
   /*
    * Espacements : une seule échelle, en rem, pour que le zoom la suive.
@@ -95,9 +96,16 @@
   --space-8: 2rem;
 
   /* Typographie. */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Badges et monogramme (P8-05) : la voix « composant électronique » de la carte mère. */
-  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+  /*
+   * D15 : Inter et JetBrains Mono, hébergées par le site (`src/ui/fonts.ts`). Les variables
+   * `--font-inter` et `--font-jetbrains-mono` sont posées sur `<html>` par `next/font` ; le repli
+   * de `var()` garde une pile système si une enveloppe oubliait de les poser.
+   */
+  --font-sans: var(--font-inter, system-ui), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Étiquettes, badges et chiffres : la voix « composant électronique » de la carte mère. */
+  --font-mono:
+    var(--font-jetbrains-mono, ui-monospace), ui-monospace, 'SFMono-Regular', 'Cascadia Mono',
+    Menlo, Consolas, monospace;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;

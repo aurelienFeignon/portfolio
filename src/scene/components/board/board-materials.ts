@@ -22,6 +22,8 @@ import {
   UniformsUtils,
 } from 'three'
 
+import { PALETTE } from '@/scene/state/layout'
+
 /** Ce que la scène fait avancer à chaque image. */
 export interface BoardUniforms {
   readonly uTime: IUniform<number>
@@ -267,7 +269,7 @@ export function lidMaterial(): MeshStandardMaterial & { userData: { glow: IUnifo
   material.userData['glow'] = glow
   withLocalFrame(
     material,
-    { uGlow: glow, uGlowColor: { value: new Color('#8973F5') } },
+    { uGlow: glow, uGlowColor: { value: new Color(PALETTE.violet) } },
     /* glsl */ `${LOCAL_FRAME}
     float groove = top * (1.0 - smoothstep(0.004, 0.016, abs(edge - 0.11)));
     diffuseColor.rgb *= 1.0 - groove * 0.65;
