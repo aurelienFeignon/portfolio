@@ -537,9 +537,20 @@ certificat n'est donc pas cassé par ce filtrage.
 > pas (nue, `-i eth0`, `-i ens3`…) est une ancienne : `--apply`/`--restore` la retirent et `--check`
 > la signale.
 >
+> ⛔ `-i br-+` couvre **toute** interface dont le nom commence par `br-`. Un pont qui n'est pas de
+> Docker (`br-ext`, `br-public` d'un netplan) serait exempté et l'origine ouverte, sans erreur. Les
+> ponts de Docker se nomment `br-` suivi de 12 caractères hexadécimaux : tout autre `br-*` présent
+> au moment de l'application est rejeté avant l'exemption (sauf Cloudflare), et `--check` signale
+> celui qui apparaîtrait ensuite.
+>
 > ⚠️ Un pont nommé à la main (`com.docker.network.bridge.name`) n'est pas exempté : la sortie de
 > ses conteneurs vers :80/:443 serait rejetée. La panne se verrait tout de suite, sans ouvrir
 > l'origine.
+>
+> ⚠️ Sans borne d'interface, les accroches filtrent **tout le trafic routé** vers :80/:443 qui
+> n'entre pas par un pont Docker, pas seulement celui des conteneurs : un VPN de sortie (WireGuard,
+> Tailscale) ou des VM routées par l'hôte perdraient leur HTTP(S) sortant. Le VPS n'en route aucun
+> aujourd'hui ; en ajouter un demande d'exempter son interface dans `build`.
 
 **HTTP/3 (443/udp)** : le compose `edge` publie aussi `443:443/udp`. Avant, l'accroche ne visait que
 `-p tcp`, et ce port restait ouvert à tous. Une seconde accroche `udp/443` envoie désormais ce trafic
@@ -547,7 +558,14 @@ dans la même chaîne `CF-ORIGIN`.
 
 **IPv6** : la chaîne et les accroches sont posées à l'identique par `ip6tables` quand le démon gère
 la chaîne `DOCKER-USER` en IPv6, et `--check` les vérifie aussi dans cette famille. Sans cette
-chaîne, le script le dit et ne pose rien : Docker ne publie alors rien en IPv6 par cette voie.
+chaîne, le script le dit et ne pose rien. Si la chaîne existe mais qu'aucune liste IPv6 n'est
+mémorisée, il s'arrête en erreur plutôt que de laisser l'IPv6 sans filtre.
+
+> ⛔ **Non vérifié sur le VPS : `docker-proxy` en IPv6.** Quand le réseau d'un conteneur n'a pas
+> d'IPv6, Docker peut publier `[::]:80` et `[::]:443` par son proxy en espace utilisateur. Ce
+> trafic passe par `INPUT`, jamais par `DOCKER-USER` : `CF-ORIGIN` ne le voit pas et `--check`
+> reste vert. À contrôler en lecture sur le VPS (`ss -lntup | grep docker-proxy`) et, si l'hôte a
+> une IPv6 publique, par un `curl -6` direct depuis l'extérieur.
 
 **Ports filtrés** : `DOCKER-USER` est évalué après la traduction, donc il filtre les ports des
 **conteneurs**. Caddy publie `80:80` et `443:443`, ils coïncident. Un autre projet qui publierait
