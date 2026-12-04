@@ -56,9 +56,9 @@ silencieusement.
 | 5 | Fondation Three.js | **DONE** *(2026-08-25)* — 10/10, P5-10 close le 2026-10-23 avec #58 | Scène primitive : le bureau réel, éclairé, budget tenu, isolation gardée |
 | 6 | Navigation spatiale | **CLOSE** *(2026-08-26 → 2026-10-27)* — 12/12 |  Route ↔ scène, testé sans WebGL |
 | 7 | Interfaces de lecture *(réorientée par D11)* | **CLOSE** *(2026-10-23 → 2026-10-29)* — 6 livrées, P7-01/02 abandonnées ; critère CWV tenu par arbitrage D13 (`performance-budget.md` §6.4), écart de LCP mobile instruit par P11-11 : absent sous un bridage réel | Contenu dans un panneau HTML non projeté, instance unique |
-| 8 | Direction artistique NEXUS *(réorientée par D11, puis par D14 : la carte mère)* | **IN_PROGRESS** — prototype NEXUS (P8-09) retiré, **carte mère en production depuis le 2026-10-31** (P8-13 #84, P8-14 #85, P8-15 #86) ; restent P8-05, P8-10 (à confirmer par la mesure GPU), P8-11 ; P8-08 DONE le 2026-11-02 | Scène crédible, budgets mesurés à chaque ajout |
+| 8 | Direction artistique NEXUS *(réorientée par D11, puis par D14 : la carte mère)* | **IN_PROGRESS** — prototype NEXUS (P8-09) retiré, **carte mère en production depuis le 2026-10-31** (P8-13 #84, P8-14 #85, P8-15 #86) ; restent P8-05, P8-10 (à confirmer par la mesure GPU), P8-11 ; P8-08 DONE le 2026-11-02 ; **refonte du design D15** (P8-16 à P8-24) | Scène crédible, budgets mesurés à chaque ajout |
 | 9 | Interactions secondaires | TODO — **objets à réévaluer** (D11 : plus de bureau) | CV, GitHub, LinkedIn, contact, à propos |
-| 10 | Envoi du CV | TODO | Server Action + fournisseur abstrait + anti-abus |
+| 10 | Envoi du CV | **IN_PROGRESS** — en production depuis le 2026-12-01 (#120) ; restent P10-10, P10-17, puis `listed: true` | Server Action + fournisseur abstrait + anti-abus |
 | 11 | Performance | TODO | Audit Avant/Après/Gain, budgets en CI |
 | 12 | SEO et accessibilité | TODO | Audit complet, 0 violation serious/critical |
 | 13 | Responsive et appareils limités | TODO | Paliers validés sur matériel réel |
@@ -1627,6 +1627,10 @@ chiffrée, P11-11 — soldée le jour même : artefact de Lantern (`performance-
 
 ## PHASE 8 — Direction artistique NEXUS *(réorientée par D11)*
 
+> ⭐⭐ **D15 (2026-12-04) — refonte du design d'après les maquettes Claude Design** : la scène 3D
+> reste et adopte le nouveau langage visuel (`phase-0-questions.md` D15, `carte-mere.md` §13) ;
+> tâches P8-16 à P8-24.
+>
 > ⭐ D11 remplace le bureau par NEXUS. Les modèles du bureau sont sans objet ; la scène est
 > procédurale, et des assets importés ne viendront que si un gain les justifie (P8-01 reste valable).
 
@@ -1647,6 +1651,15 @@ chiffrée, P11-11 — soldée le jour même : artefact de Lantern (`performance-
 | P8-13 | Contenu de la carte mère : champs `primary` et `experience` du projet, contrôles du gate, fiches projet Augure et Askor (`docs/plans/2026-10-29-carte-mere-1-contenu.md`) — **DONE** *(2026-10-29, #84)* | — |
 | P8-14 | Module pur du plan de carte : placement, expansion (lacet, voies parallèles), pistes, cadrages calculés (`carte-mere.md` §5, §7 ; plan `docs/plans/2026-10-30-carte-mere-2-plan-de-carte.md`, branche `design/p8-14-plan-de-carte`) — **DONE** *(2026-10-30)*, #85 | P8-13 |
 | P8-15 | Rendu et interactions de la carte mère : instanciation (≤ 60 appels), étiquettes HTML par vue, survol des relations, amendement d'ADR-0004 (`carte-mere.md` §8, §9) — **DONE** *(2026-10-31)*, #86 : `make board` régénère le plan depuis le contenu, la carte remplace NEXUS | P8-14 |
+| P8-16 | **Refonte (D15) — fondations** : jetons des maquettes (fond, surface, bordure, accent par section), Inter et JetBrains Mono hébergées par le site, échelle typographique ; « Senior » retiré (`jobTitle`, `intro`) — **TODO** | — |
+| P8-17 | Refonte — logo « terminal » et favicons (`.ico`, SVG, PNG, manifest, `theme-color`), logo dans l'en-tête avec curseur, figé sous mouvement réduit — **TODO** | P8-16 |
+| P8-18 | Refonte — en-tête (langue FR/EN dans l'en-tête, bouton « Télécharger le CV » vers `/[locale]/contact`) et pied de page (LinkedIn, GitHub, Confidentialité) ; résout P9-02 à P9-04 par des liens DOM — **TODO** | P8-16 |
+| P8-19 | Refonte — accueil : surtitre, accroche, boutons, quatre chiffres clés (confirmés par l'utilisateur, portés au contenu FR/EN avant d'être affichés), cartes de section colorées — **TODO** | P8-18 |
+| P8-20 | Refonte — la scène prend les couleurs par section et le survol croisé carte ↔ zone (`carte-mere.md` §13) — **TODO** | P8-19 |
+| P8-21 | Refonte — animations 2 à 5 (démarrage, déchiffrage, compteurs, halo), chacune avec sa variante sans mouvement — **TODO** | P8-20 |
+| P8-22 | Refonte — fiches sur le modèle « Augure » : champs **facultatifs** (chiffres, parcours, réalisations par thème), texte FR/EN validé par l'utilisateur, colonne latérale — **TODO** | P8-16 |
+| P8-23 | Refonte — mobile (390 px) et `@view-transition` entre une carte et le titre de sa page — **TODO** | P8-21, P8-22 |
+| P8-24 | Refonte — mesures (bundle, polices, CWV, GPU) et documentation (`performance-budget.md`, ce fichier, prompt de reprise) — **TODO** | P8-23 |
 
 **Critères de sortie** — Budgets de `performance-budget.md` §5 tenus ; journal de mesures complet ;
 aucun objet ajouté sans justification d'usage ; contrastes conformes.

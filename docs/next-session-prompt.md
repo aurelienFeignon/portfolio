@@ -64,7 +64,16 @@ fait échouer la commande, donc le build), et la scène ne fait que le dessiner.
 ⚠️ **Ce qui suit sur NEXUS est historique** (en production du 2026-10-23 au 2026-10-31, #58, `854d1fe`) — D11 : le bureau 3D est
 remplacé par un noyau numérique et trois univers, avec navigation hybride et `ReadingPanel` en verre
 lumineux. Pour l'historique, `docs/nexus-prototype.md` §6 (enquête de performance). Les Phases 7 à 9 sont réorientées dans la roadmap.
-### Dernière reprise — 2026-12-01 : P10-07 en production, CV reçu en boîte de réception
+### ⭐⭐ Reprise du 2026-12-04 : refonte du design, D15
+
+**D15 (2026-12-04)** : la refonte suit les maquettes Claude Design (dossier de passation hors dépôt,
+`~/portfolio-passation-claude-code/`). **La scène 3D reste** et adopte le nouveau langage visuel
+(option b) : `phase-0-questions.md` D15, `carte-mere.md` §13, ADR-0010 amendé. Tâches **P8-16 à
+P8-24** de la roadmap, une PR par tâche. « Senior » sort du site ; les chiffres clés (5 ans, +1 000
+utilisateurs Askor, 27 outils, ~3 000 tests) sont confirmés par l'utilisateur ; le bouton CV mène à
+`/[locale]/contact`.
+
+### Reprise du 2026-12-01 : P10-07 en production, CV reçu en boîte de réception
 
 **#120 (P10-07 + P10-16) fusionnée et déployée le 2026-12-01**, sur feu vert de `mma-c06-pilote`
 (donné avec l'autorisation explicite du responsable, consigné dans
@@ -306,6 +315,7 @@ ADR-0007  Environnement de développement 100 % dockerisé
 ADR-0008  Auto-hébergement VPS — **amendé le 2026-08-14** : `SITE_URL` est un argument de build
 ADR-0009  Compilation MDX par @mdx-js/mdx appelé directement (next-mdx-remote = repli désigné)
 ADR-0010  CSS Modules + tokens en variables CSS (P4-01) — décidé sur une exécution
+          **amendé le 2026-12-04 (D15)** : tokens des maquettes, accent par section, polices hébergées
 ADR-0016  `three` + React Three Fiber + drei, **drei importé composant par composant** (P5-02)
 
 ⭐ Le saut de 0010 à 0016 est délibéré : 0011 à 0015 sont **réservés** à des décisions déjà

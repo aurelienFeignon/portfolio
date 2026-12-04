@@ -596,3 +596,40 @@ sur place, sans transition (`retarget`) ; seule la route en déclenche une.
 appels et triangles ne changent pas par construction (la géométrie est la même), mais la caméra
 plus proche change ce qui est à l'écran. Le relevé téléphone de P8-11 se fait **après** la
 validation visuelle par l'utilisateur, sur le rendu déployé.
+
+## 13. Refonte du design : la scène reste et prend le langage des maquettes (D15, 2026-12-04)
+
+Les maquettes Claude Design de la refonte (dossier de passation hors dépôt, `Main-anime`,
+`Mobile`, `Augure`) dessinent une carte mère **SVG 2D**, faite à la main, avec trois zones fixes.
+**L'utilisateur a choisi de garder la scène 3D** (D15, option b, `phase-0-questions.md`). Ce qui suit
+fixe ce que la maquette change à la carte, et ce qu'elle ne change pas.
+
+**Ne change pas** : la composition de D14, le plan calculé par `make board` (aucun placement à la
+main ; le SVG de la maquette n'est pas recopié, il contredirait « une puce par compétence, un
+processeur par projet »), les paliers de l'ADR-0003, la route comme seule source de vérité, le
+`ReadingPanel` et le clic qui navigue (§8, déjà conforme à la maquette).
+
+**Change** (tâches P8-16 à P8-24 de la roadmap) :
+
+- **Couleurs par section**, et non plus par famille : Compétences en ambre `#F5B83D`, Projets en
+  violet `#A78BFA`, Expériences en cyan `#28D9F5`. ⚠️ **Hypothèse du constructeur, à valider sur
+  rendu** : les cinq familles de compétences gardent une nuance distincte dans la gamme ambre, pour
+  rester lisibles entre elles.
+- **Survol croisé** (animation 1) : survoler ou focaliser une carte de section, ou un lien du menu,
+  allume la zone correspondante de la scène, ses pistes et une impulsion qui la parcourt ; survoler
+  une zone de la scène met la carte correspondante en avant. C'est le prolongement du survol des
+  relations de §8, piloté depuis le DOM.
+- **Démarrage** (animation 2) : une seule fois par visite, ~1,2 s, contour puis pistes, processeurs
+  et zones. Il ne bloque jamais le contenu, qui est rendu avant la scène.
+- **Étiquettes déchiffrées** (animation 3) : les étiquettes HTML de la vue d'ensemble apparaissent
+  en se déchiffrant ; leur texte lisible reste dans le DOM (elles sont déjà `aria-hidden`, le sens
+  est porté par les cartes de navigation).
+- **Halo qui suit la souris** (animation 5) : un calque DOM au-dessus du canevas, sans coût GPU.
+- **Mouvement réduit** : aucune de ces animations ; la carte s'affiche allumée, les textes
+  directement dans leur forme finale (palier `reduced`, déjà déclenché par `prefers-reduced-motion`).
+- **Fiches** : la colonne latérale du modèle « Augure » porte une mini-carte. ⚠️ Hypothèse du
+  constructeur : un dessin SVG statique, décoratif et `aria-hidden`, tiré du même plan, plutôt
+  qu'un second canevas WebGL sur une page qui n'en monte pas.
+
+Les relevés GPU de §12.5 précèdent ces changements. Les couleurs ne changent ni les appels ni les
+triangles, mais le démarrage et l'impulsion de survol sont à remesurer (P8-07).
