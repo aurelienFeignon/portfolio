@@ -29,7 +29,7 @@
 # l'hôte routerait d'une autre interface (VPN, VM) vers ces ports. Ce trafic-là
 # serait filtré lui aussi, ce qui se verrait aussitôt ; le VPS n'en route aucun.
 #
-# La SORTIE des conteneurs est exemptée en tête de chaîne (`-i docker0`,
+# La SORTIE des conteneurs est exemptée, juste avant le DROP final (`-i docker0`,
 # `-i br-+` : les ponts Docker), et ce n'est pas facultatif. Sans cette
 # exemption, la règle filtre aussi les connexions des conteneurs vers :80/:443
 # (source 172.x, hors plages Cloudflare → DROP), ce qui coupe tout HTTPS sortant,
@@ -90,6 +90,10 @@ ponts_etrangers() {
 # La règle qui rejette un pont étranger : posée par build, cherchée par --check.
 regle_pont() { echo -i "$1" -j DROP; }
 [[ $EUID -eq 0 ]] || die "à exécuter en root (sudo)"
+# Une exécution à la fois : le minuteur du lundi (--apply) et un redémarrage de Docker
+# (--restore) peuvent se croiser, et build retire les anciennes accroches par position.
+exec 9>/run/cf-origin-firewall.lock
+flock -w 60 9 || die "une autre exécution tient le verrou depuis 60 s — rien n'a été modifié"
 
 # --- Récupération et garde-fous --------------------------------------------
 fetch() {

@@ -527,9 +527,9 @@ certificat n'est donc pas cassé par ce filtrage.
 > filtrait aussi la **sortie** des conteneurs vers :80/:443 (source 172.x, hors plages Cloudflare →
 > DROP) : tout HTTPS sortant était coupé, le renouvellement ACME **de Caddy vers Let's Encrypt**
 > compris (constaté le 2026-10-25). L'accroche a d'abord été bornée à `-i eth0`, mais renommée en
-> `ens3`, l'interface ne filtrait plus rien, sans erreur. Désormais, `CF-ORIGIN` **exempte en tête
-> les ponts Docker** (`-i docker0`, `-i br-+`), c'est-à-dire la sortie des conteneurs, et filtre
-> tout le reste. Le filtrage ne dépend donc plus du nom de l'interface publique. Il couvre aussi le
+> `ens3`, l'interface ne filtrait plus rien, sans erreur. Désormais, `CF-ORIGIN` laisse passer
+> Cloudflare, rejette les ponts étrangers (ci-dessous), **exempte les ponts Docker** (`-i docker0`,
+> `-i br-+`), c'est-à-dire la sortie des conteneurs, et rejette tout le reste. Le filtrage ne dépend donc plus du nom de l'interface publique. Il couvre aussi le
 > trafic qui n'est pas traduit : un envoi routé directement vers l'IP d'un conteneur, ou l'IPv6
 > routé sans NAT.
 >
@@ -541,7 +541,9 @@ certificat n'est donc pas cassé par ce filtrage.
 > Docker (`br-ext`, `br-public` d'un netplan) serait exempté et l'origine ouverte, sans erreur. Les
 > ponts de Docker se nomment `br-` suivi de 12 caractères hexadécimaux : tout autre `br-*` présent
 > au moment de l'application est rejeté avant l'exemption (sauf Cloudflare), et `--check` signale
-> celui qui apparaîtrait ensuite.
+> celui qui apparaîtrait ensuite. **Limite connue** : ce relevé est une photo. Un pont étranger créé
+> après coup reste exempté jusqu'à la prochaine application (redémarrage de Docker, ou `--apply` du
+> lundi), et `--check` ne tourne pas tout seul.
 >
 > ⚠️ Un pont nommé à la main (`com.docker.network.bridge.name`) n'est pas exempté : la sortie de
 > ses conteneurs vers :80/:443 serait rejetée. La panne se verrait tout de suite, sans ouvrir
