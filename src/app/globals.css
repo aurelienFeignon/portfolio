@@ -37,10 +37,13 @@
   --color-text: #f1f5fb; /* 17,9:1 sur background · 17,1:1 sur panel · 15,9:1 sur surface */
   --color-text-muted: #a3afc4; /* 8,8:1 · 8,4:1 · 7,8:1 */
   --color-accent: #28d9f5; /* cyan, Expériences — 11,5:1 · 11,0:1 · 10,2:1 */
-  /* Violet, Projets (D15) : 7,2:1 · 6,9:1 · 6,4:1. Texte sur fond violet : `--color-violet-text`. */
+  /*
+   * Violet, Projets (D15) : 7,2:1 · 6,9:1 · 6,4:1. Texte violet sur les fonds sombres :
+   * `--color-violet-text`. Texte posé SUR un aplat violet : `--color-background` (7,2:1).
+   */
   --color-violet: #a78bfa;
   --color-violet-text: #c4b5fd; /* 10,6:1 · 10,1:1 · 9,4:1 */
-  /* Bleu ciel : la teinte des compétences, décorative seulement. */
+  /* Bleu ciel : la teinte des compétences aujourd'hui, décorative seulement ; l'ambre la remplace à P8-20 (D15). */
   --color-sky: #38bdf8;
   /*
    * Ambre et vert d'eau : les deux teintes que la carte mère ajoute à la palette (`PALETTE`,
@@ -48,7 +51,7 @@
    * ne les porte aujourd'hui — elles peignent les puces de la scène, et les étiquettes posées
    * dessus sont jugées sur le pire cas, le blanc (`scene-labels-keep-their-contrast.test.ts`).
    */
-  --color-amber: #f5b83d; /* ambre, Compétences (D15) — 11,0:1 · 10,5:1 · 9,8:1 */
+  --color-amber: #f5b83d; /* ambre, Compétences à partir de P8-20 (D15) — 11,0:1 · 10,5:1 · 9,8:1 */
   --color-teal: #2dd4bf; /* 10,5:1 · 10,0:1 · 9,3:1 */
   --color-border: #1c2a44; /* trait de séparation, décoratif */
   --color-border-strong: #2e4366;

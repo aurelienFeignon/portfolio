@@ -16,8 +16,9 @@ import { getMessages } from '@/i18n/messages'
 
 const FORBIDDEN: readonly RegExp[] = [
   /\bsenior\b/i,
-  /(?<!in)disponib/i,
-  /\bavailable (?:for|to)\b|\bavailability\b|\bopen to (?:work|opportunities)\b/i,
+  // « haute disponibilité » et « high availability » sont du vocabulaire technique, pas une annonce.
+  /(?<!in)(?<!haute )disponib/i,
+  /\bavailable for\b|(?<!high )\bavailability\b|\b(?:open to|seeking) (?:new )?(?:work|opportunit|roles?\b)/i,
 ]
 
 function everyText(value: unknown, path: string): Array<readonly [string, string]> {
@@ -43,6 +44,9 @@ describe('affirmations interdites (D15)', () => {
       'L’envoi est momentanément indisponible.',
       'This page is not available in this language.',
       'Sending is temporarily unavailable.',
+      'Architectures haute disponibilité',
+      'High availability architectures',
+      'The PDF is available to download.',
     ]
     for (const text of otherSenses) {
       expect(
@@ -59,6 +63,9 @@ describe('affirmations interdites (D15)', () => {
       'Disponible dès janvier',
       'Available for new opportunities',
       'Open to work',
+      'Open to new opportunities',
+      'Seeking new roles',
+      'Ma disponibilité : immédiate',
     ]
     for (const text of claims) {
       expect(

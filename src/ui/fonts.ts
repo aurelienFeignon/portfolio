@@ -36,6 +36,10 @@ export const jetbrainsMono = localFont({
   display: 'swap',
   variable: '--font-jetbrains-mono',
   preload: false,
+  // Pas de repli ajusté : Next ne sait l'aligner que sur Arial ou Times, deux polices à chasse
+  // variable, dont les métriques iraient plus mal à une police à chasse fixe que le repli
+  // `ui-monospace` de `--font-mono`. Les badges qui la portent sont courts : le décalage au
+  // chargement reste de quelques pixels en largeur, sans changer la hauteur de ligne.
   adjustFontFallback: false,
 })
 

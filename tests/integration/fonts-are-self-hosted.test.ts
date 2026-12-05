@@ -21,7 +21,7 @@ describe('polices hébergées par le site', () => {
   it('aucun fichier de `src/` ne charge une police depuis un tiers', async () => {
     const entries = await readdir(SOURCE_DIR, { recursive: true, withFileTypes: true })
     const files = entries.filter(
-      (entry) => entry.isFile() && /\.(?:tsx?|css|mts)$/.test(entry.name),
+      (entry) => entry.isFile() && /\.(?:[cm]?[jt]sx?|css)$/.test(entry.name),
     )
     expect(files.length, 'aucun fichier lu').toBeGreaterThan(50)
 
