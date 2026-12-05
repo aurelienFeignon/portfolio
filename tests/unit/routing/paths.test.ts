@@ -12,9 +12,12 @@ import {
   localeFromPathname,
   parsePagePath,
   pathFor,
+  privacyPath,
+  resumeDownloadPath,
   sectionPath,
   withoutTrailingSlash,
 } from '@/routing/paths'
+import { PASSTHROUGH_PATHS, SERVED_PATHS } from '@/routing/route-manifest'
 import { SECTIONS, SECTIONS_WITH_DETAIL, isSectionWithDetail } from '@/routing/sections'
 
 describe('chemins', () => {
@@ -47,6 +50,7 @@ describe('chemins', () => {
       ...LOCALES.flatMap((locale) =>
         SECTIONS.map((section) => entityPath(locale, section, 'augure')),
       ),
+      ...LOCALES.map(privacyPath),
     ]
 
     it.each(everyPath)('« %s » commence par un slash unique', (path) => {
@@ -270,5 +274,42 @@ describe('ce qu’un chemin désigne — l’inverse de `pathFor`', () => {
     ['la chaîne vide', ''],
   ])('ne désigne aucune page : %s', (_label, pathname) => {
     expect(parsePagePath(pathname)).toBeNull()
+  })
+})
+
+describe('resumeDownloadPath', () => {
+  it('désigne le PDF de la langue', () => {
+    expect(resumeDownloadPath('fr')).toBe('/resume/cv-fr.pdf')
+    expect(resumeDownloadPath('en')).toBe('/resume/cv-en.pdf')
+  })
+
+  // Le lien de la page de contact (P10-08) : un PDF que le proxy ne laisse pas passer serait
+  // réécrit en 404, derrière un lien bien affiché.
+  it.each(LOCALES)('est laissé passer par le proxy : %s', (locale) => {
+    expect(PASSTHROUGH_PATHS).toContain(resumeDownloadPath(locale))
+  })
+})
+
+describe('page de confidentialité (P10-18)', () => {
+  it('a un segment traduit par langue', () => {
+    expect(privacyPath('fr')).toBe('/fr/confidentialite')
+    expect(privacyPath('en')).toBe('/en/privacy')
+  })
+
+  it.each(LOCALES)('aller-retour chemin ↔ emplacement : %s', (locale) => {
+    expect(parsePagePath(privacyPath(locale))).toEqual({ locale, location: { kind: 'privacy' } })
+    expect(pathFor(locale, { kind: 'privacy' })).toBe(privacyPath(locale))
+  })
+
+  it.each([
+    ['le segment d’une autre langue', '/fr/privacy'],
+    ['le segment d’une autre langue', '/en/confidentialite'],
+    ['un chemin plus profond', '/fr/confidentialite/x'],
+  ])('ne désigne aucune page : %s (%s)', (_label, pathname) => {
+    expect(parsePagePath(pathname)).toBeNull()
+  })
+
+  it.each(LOCALES)('est servie par le proxy : %s', (locale) => {
+    expect(SERVED_PATHS).toContain(privacyPath(locale))
   })
 })

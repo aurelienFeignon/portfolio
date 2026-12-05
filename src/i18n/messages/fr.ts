@@ -169,6 +169,75 @@ export const fr = {
   },
 
   /**
+   * Le message qui porte le CV (P10-07). **Entièrement fixe** : rien de la saisie n'y entre, seul le
+   * destinataire varie (ADR-0006, anti-relais). Envoyé dans la langue de la page de la demande.
+   */
+  resumeEmail: {
+    subject: 'Le CV d’Aurélien Feignon',
+    text: [
+      'Bonjour,',
+      '',
+      'Vous trouverez ci-joint mon CV, au format PDF, comme demandé depuis mon portfolio.',
+      '',
+      'Si vous n’êtes pas à l’origine de cette demande, ignorez simplement ce message : aucune autre ne suivra.',
+      '',
+      'Aurélien Feignon',
+    ].join('\n'),
+    attachmentName: 'CV-Aurelien-Feignon.pdf',
+  },
+
+  /**
+   * Demande du CV par e-mail (P10-06). Page rendue à la demande, ni liée ni au sitemap tant que
+   * l'envoi réel n'est pas validé (P10-07).
+   *
+   * ⛔ Les issues taisent ce qui révélerait un tiers : une adresse qui a déjà reçu le CV reçoit
+   * le même message qu'un premier envoi (`architecture.md` §6).
+   */
+  contact: {
+    title: 'Recevoir mon CV',
+    description: 'Recevoir le CV d’Aurélien Feignon par e-mail.',
+    intro: 'Indiquez votre adresse : le CV vous est envoyé par e-mail, au format PDF.',
+    emailLabel: 'Adresse e-mail',
+    submit: 'Recevoir le CV',
+    notice:
+      'Votre adresse sert uniquement à cet envoi ; elle transite par notre prestataire d’e-mail et n’est pas conservée par ce site.',
+    download: {
+      prompt: 'Vous préférez le télécharger directement ?',
+      label: 'CV au format PDF',
+    },
+    honeypotLabel: 'Ne remplissez pas ce champ',
+    outcomes: {
+      sent: 'C’est noté : le CV arrive d’ici quelques minutes. Rien en vue ? Jetez un œil aux indésirables.',
+      invalid: 'Cette adresse e-mail n’est pas valide. Vérifiez-la et réessayez.',
+      limited: 'Trop de demandes depuis votre connexion. Réessayez un peu plus tard.',
+      unavailable: 'L’envoi est momentanément indisponible. Réessayez plus tard.',
+    },
+  },
+
+  // P10-18 : la page de confidentialité. Texte validé par l'utilisateur le 2026-12-01 ; aucun
+  // prestataire n'y est nommé (le RGPD n'exige que leur catégorie).
+  privacy: {
+    title: 'Confidentialité',
+    description: 'Ce que ce site fait de vos données, et comment exercer vos droits.',
+    linkLabel: 'Confidentialité',
+    intro: 'Ce site ne dépose aucun cookie de mesure d’audience et ne suit pas votre navigation.',
+    resume: {
+      heading: 'Demande du CV par e-mail',
+      body: 'L’adresse que vous saisissez sert uniquement à vous envoyer le CV que vous demandez. Elle est transmise à notre prestataire d’envoi d’e-mails, établi dans l’Union européenne, qui la conserve dans son journal d’envoi selon sa propre politique. Ce site ne l’enregistre pas : pour limiter les abus, il n’en garde qu’une empreinte chiffrée, en mémoire, pendant 24 heures au plus.',
+    },
+    hosting: {
+      heading: 'Hébergement et sécurité',
+      body: 'Le site est hébergé en Allemagne. Le trafic passe par un service de protection et de mise en cache, qui traite votre adresse IP pour acheminer les pages et bloquer les attaques. Votre adresse IP sert aussi, pendant 24 heures au plus et en mémoire seulement, à limiter les demandes répétées.',
+    },
+    rights: {
+      heading: 'Responsable et droits',
+      controller: 'Responsable du traitement : Aurélien Feignon.',
+      request: 'Vous pouvez demander l’accès à vos données ou leur effacement en écrivant à',
+      complaint: 'Vous pouvez aussi adresser une réclamation à la CNIL :',
+    },
+  },
+
+  /**
    * Frontières d'erreur (P4-07).
    *
    * ⛔ **Aucun détail de la panne n'est affiché**, et c'est une décision, pas un

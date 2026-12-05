@@ -94,6 +94,63 @@ export const en: Messages = {
     elsewhere: 'Or start from a section:',
   },
 
+  resumeEmail: {
+    subject: 'Aurélien Feignon’s résumé',
+    text: [
+      'Hello,',
+      '',
+      'Please find my résumé attached as a PDF, as requested from my portfolio.',
+      '',
+      'If you did not make this request, simply ignore this message: no other will follow.',
+      '',
+      'Aurélien Feignon',
+    ].join('\n'),
+    attachmentName: 'Resume-Aurelien-Feignon.pdf',
+  },
+
+  contact: {
+    title: 'Get my résumé',
+    description: 'Receive Aurélien Feignon’s résumé by email.',
+    intro: 'Enter your address: the résumé is sent to you by email, as a PDF.',
+    emailLabel: 'Email address',
+    submit: 'Send me the résumé',
+    notice:
+      'Your address is used only for this email; it passes through our email provider and is not stored by this site.',
+    download: {
+      prompt: 'Prefer to download it directly?',
+      label: 'Résumé as a PDF',
+    },
+    honeypotLabel: 'Leave this field empty',
+    outcomes: {
+      sent: 'Got it: the résumé will arrive within a few minutes. Nothing yet? Check your spam folder.',
+      invalid: 'This email address is not valid. Please check it and try again.',
+      limited: 'Too many requests from your connection. Please try again a little later.',
+      unavailable: 'Sending is temporarily unavailable. Please try again later.',
+    },
+  },
+
+  privacy: {
+    title: 'Privacy',
+    description: 'What this site does with your data, and how to exercise your rights.',
+    linkLabel: 'Privacy',
+    intro: 'This site sets no analytics cookies and does not track your browsing.',
+    resume: {
+      heading: 'Requesting the résumé by email',
+      body: 'The address you enter is used only to send you the résumé you ask for. It is passed to our email delivery provider, based in the European Union, which keeps it in its delivery log under its own policy. This site does not store it: to prevent abuse, it keeps only a hashed fingerprint of it, in memory, for 24 hours at most.',
+    },
+    hosting: {
+      heading: 'Hosting and security',
+      body: 'The site is hosted in Germany. Traffic goes through a protection and caching service, which processes your IP address to deliver pages and block attacks. Your IP address is also used, for 24 hours at most and in memory only, to limit repeated requests.',
+    },
+    rights: {
+      heading: 'Data controller and your rights',
+      controller: 'Data controller: Aurélien Feignon.',
+      request: 'You can ask to access or erase your data by writing to',
+      complaint:
+        'You can also lodge a complaint with the CNIL, the French data protection authority:',
+    },
+  },
+
   error: {
     title: 'Something went wrong',
     message:

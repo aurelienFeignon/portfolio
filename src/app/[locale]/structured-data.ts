@@ -147,6 +147,20 @@ export function breadcrumbStructuredData(
 }
 
 /**
+ * La page de confidentialité (P10-18) : son fil d'Ariane, de l'accueil à elle. Le dernier nom
+ * est le titre que la page affiche, comme pour toute feuille.
+ */
+export function privacyStructuredData(locale: Locale): JsonLdDocument {
+  const messages = getMessages(locale)
+  return jsonLdDocument([
+    breadcrumbNode(getSiteUrl(), locale, [
+      { name: messages.site.name, location: { kind: 'home' } },
+      { name: messages.privacy.title, location: { kind: 'privacy' } },
+    ]),
+  ])
+}
+
+/**
  * Une fiche de projet : l'œuvre, et son fil d'Ariane.
  *
  * @param keywords Les libellés de technologies **résolus**, tels que la page les

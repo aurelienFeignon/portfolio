@@ -13,9 +13,11 @@
 /** Les **pages** du site. Toute autre URL est réécrite vers la page introuvable. */
 export const SERVED_PATHS: readonly string[] = [
   '/en',
+  '/en/contact',
   '/en/experiences',
   '/en/experiences/askor',
   '/en/experiences/augure',
+  '/en/privacy',
   '/en/projects',
   '/en/projects/askor',
   '/en/projects/augure',
@@ -25,6 +27,8 @@ export const SERVED_PATHS: readonly string[] = [
   '/en/projects/portfolio',
   '/en/skills',
   '/fr',
+  '/fr/confidentialite',
+  '/fr/contact',
   '/fr/experiences',
   '/fr/experiences/askor',
   '/fr/experiences/augure',

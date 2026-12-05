@@ -98,6 +98,7 @@ export function resolveSceneState(pathname: string): SceneState {
   const { location } = page
   switch (location.kind) {
     case 'home':
+    case 'privacy':
       return OVERVIEW
     case 'section':
       return { focus: location.section, detail: null }

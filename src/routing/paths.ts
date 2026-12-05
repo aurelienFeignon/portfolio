@@ -95,6 +95,50 @@ export function notFoundPath(locale: Locale): string {
 }
 
 /**
+ * `/fr/contact` — la page de demande du CV (P10-06), **seule page rendue à la demande**.
+ *
+ * Trois endroits doivent s'accorder au caractère près : l'arborescence
+ * `app/[locale]/contact/`, le manifeste qui autorise le proxy à la servir, et le gate de rendu
+ * statique qui exige qu'elle **ne** soit **pas** prérendue (`on-demand.ts`). Le segment est le
+ * même dans les deux langues, et la page n'est liée par rien tant que P10-07 n'est pas validée.
+ */
+export function contactPath(locale: Locale): string {
+  return `${homePath(locale)}/contact`
+}
+
+/**
+ * `/resume/cv-fr.pdf` — le CV de la langue, servi tel quel depuis `public/` (P10-08).
+ *
+ * C'est le même fichier que l'e-mail joint (`features/resume`, qui le lit sur le disque et ne
+ * peut pas importer `routing`) : les deux s'accordent sur `public/resume/cv-<locale>.pdf`.
+ */
+export function resumeDownloadPath(locale: Locale): string {
+  return `/resume/cv-${locale}.pdf`
+}
+
+/**
+ * Le segment de la page de confidentialité (P10-18), **traduit** — le premier du site : les
+ * sections gardent le même segment dans les deux langues. Choix de l'utilisateur, 2026-12-01.
+ */
+const PRIVACY_SEGMENTS = {
+  fr: 'confidentialite',
+  en: 'privacy',
+} as const satisfies Record<Locale, string>
+
+export function privacySegment(locale: Locale): string {
+  return PRIVACY_SEGMENTS[locale]
+}
+
+/**
+ * `/fr/confidentialite`, `/en/privacy` — la page de confidentialité (P10-18), prérendue et
+ * servie par `app/[locale]/[legal]/`, qui n'énumère que le segment de chaque langue :
+ * `/fr/privacy` n'est servi nulle part.
+ */
+export function privacyPath(locale: Locale): string {
+  return `${homePath(locale)}/${privacySegment(locale)}`
+}
+
+/**
  * `/fr/opengraph-image` — l'image de partage de la langue (P4-08).
  *
  * Trois endroits doivent s'accorder au caractère près : le fichier
@@ -135,6 +179,7 @@ export type PageLocation =
   | { readonly kind: 'home' }
   | { readonly kind: 'section'; readonly section: Section }
   | { readonly kind: 'entity'; readonly section: Section; readonly slug: string }
+  | { readonly kind: 'privacy' }
 
 export function pathFor(locale: Locale, location: PageLocation): string {
   switch (location.kind) {
@@ -144,6 +189,8 @@ export function pathFor(locale: Locale, location: PageLocation): string {
       return sectionPath(locale, location.section)
     case 'entity':
       return entityPath(locale, location.section, location.slug)
+    case 'privacy':
+      return privacyPath(locale)
   }
 }
 
@@ -198,6 +245,9 @@ export function parsePagePath(pathname: string): ParsedPage | null {
   if (reste.length > 0) return null
 
   if (segment === '') return { locale, location: { kind: 'home' } }
+  if (segment === privacySegment(locale)) {
+    return slug === '' ? { locale, location: { kind: 'privacy' } } : null
+  }
 
   const section = sectionForSegment(locale, segment)
   if (section === null) return null

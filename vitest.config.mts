@@ -10,6 +10,8 @@ const alias = { '@': path.resolve(import.meta.dirname, 'src') }
 //   - `jsdom` : composants React via Testing Library.
 export default defineConfig({
   test: {
+    // P10-09 : la suite refuse de démarrer si des identifiants Mailjet sont dans l'environnement.
+    globalSetup: ['./tests/setup/no-production-mailjet.ts'],
     projects: [
       {
         resolve: { alias },
@@ -86,6 +88,10 @@ export default defineConfig({
         // qui vérifient que l'adresse annoncée répond réellement une image — ce
         // qu'un rendu jsdom ne ferait pas.
         'src/app/**/opengraph-image.tsx',
+        // Server Actions (P10-06) : même règle — lire les en-têtes, assembler, rediriger. Le
+        // parcours entier, et toutes ses branches, est `requestResume` (`src/features/resume`,
+        // seuil de 95 %) ; l'action est exercée par les parcours E2E sans JavaScript (P10-10).
+        'src/app/**/actions.ts',
         'src/app/icon.tsx',
         // Types purs et déclarations : rien à exécuter.
         'src/**/*.d.ts',
