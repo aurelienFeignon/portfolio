@@ -40,4 +40,16 @@ test.describe('CV', () => {
 
     expect(response.headers()['x-robots-tag']).toBeUndefined()
   })
+
+  test('le bouton de l’en-tête se LIT « Recevoir le CV » à l’écran, espace compris', async ({
+    page,
+  }) => {
+    // ⛔ Le nom accessible était juste et l'écran affichait « Recevoir leCV » : dans un lien
+    // flex, l'espace entre deux éléments n'est pas dessiné. `innerText` lit le rendu.
+    await page.goto('/fr')
+    const bouton = page.locator('header').getByRole('link', { name: 'Recevoir le CV' })
+    expect(await bouton.evaluate((lien) => (lien as HTMLElement).innerText.trim())).toBe(
+      'Recevoir le CV',
+    )
+  })
 })
