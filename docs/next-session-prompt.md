@@ -111,9 +111,8 @@ profils : changer l'une impose de changer l'autre.
 `/[locale]/contact` est derrière Cloudflare Access (302 vers `augure.cloudflareaccess.com`) tant
 qu'elle n'est pas publiée.
 
-Reste de la Phase 10 (P10-08, P10-09, P10-15 et P10-18 sont faits) : P10-10 (E2E du formulaire,
-sans JS compris), P10-17 (plafond calibré, coupure propre), puis `listed: true`, l'entrée dans la
-navigation et la levée de Cloudflare Access sur la page.
+Reste de la Phase 10 : voir `roadmap.md`, ligne de la Phase 10 et tableau de ses tâches (la seule
+liste tenue à jour).
 
 ⭐ Pour toute PR de ce dépôt, l'utilisateur exige `/code-review`, puis `/security-review` (la
 commande elle-même : un crochet bloque l'ouverture de la PR sinon), puis `/simplify`. ⛔ Le 26/11,
