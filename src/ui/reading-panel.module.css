@@ -108,6 +108,11 @@
 
 /* ------------------------------------------------------------------- home */
 
+/* Le cadre de la scène (`SceneFrame`) : invisible sur mobile, où la scène garde sa bande en haut. */
+.frame {
+  display: none;
+}
+
 /*
  * L'accueil (D15, P8-25). Sur mobile, la feuille d'`aside`, à l'identique (le mobile est repris à
  * part). Sur ordinateur, la maquette : la présentation posée librement à gauche, sans verre, sur
@@ -136,14 +141,7 @@
     box-shadow: none;
     backdrop-filter: none;
   }
-}
 
-/* Le cadre de la scène : invisible sur mobile, où la scène garde sa bande en haut. */
-.frame {
-  display: none;
-}
-
-@media (min-width: 60rem) {
   .frame {
     position: fixed;
     inset: var(--scene-frame-top) var(--scene-frame-right) var(--scene-frame-bottom)
