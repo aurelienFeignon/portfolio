@@ -34,10 +34,9 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { gzipSync } from 'node:zlib'
 
 import { sourcesModulePlanPur, sourcesPlanGenere } from './scene-isolation-rules.mts'
-import { NEXT_DIR, firstVisitScripts, onDisk } from './first-visit-scripts.mts'
+import { NEXT_DIR, firstVisitScripts, gzipKilobytes, onDisk } from './first-visit-scripts.mts'
 
 const CHUNKS_DIR = join(NEXT_DIR, 'static', 'chunks')
 
@@ -125,8 +124,7 @@ const CHUNK_3D_CIBLE_KO = 300
 const CHUNK_3D_BLOQUANT_KO = 350
 let chunk3dKo = 0
 for (const porteur of porteurs) {
-  const ko =
-    gzipSync(readFileSync(join(CHUNKS_DIR, porteur.script)), { level: 9 }).byteLength / 1024
+  const ko = gzipKilobytes(join(CHUNKS_DIR, porteur.script))
   chunk3dKo += ko
   console.log(
     `  ${porteur.script} — ${porteur.modules.length} module(s) 3D — ${ko.toFixed(1)} Ko gzip`,
