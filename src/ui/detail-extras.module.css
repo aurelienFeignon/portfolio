@@ -119,3 +119,61 @@
   padding-left: var(--space-4);
   font-size: var(--text-sm);
 }
+
+/* La colonne latérale (P8-22) : les faits en grille de deux, puis le lien suivant. */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+
+.fact {
+  min-width: 0;
+}
+
+.factLabel {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.factValue {
+  margin: var(--space-1) 0 0;
+}
+
+/* `DateRange` rend un paragraphe : pas de marge dans une cellule. */
+.factValue > p {
+  margin: 0;
+}
+
+.next {
+  composes: tapTarget from './tap-target.module.css';
+
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.next:hover {
+  border-color: var(--color-accent);
+}
+
+.nextTitle {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

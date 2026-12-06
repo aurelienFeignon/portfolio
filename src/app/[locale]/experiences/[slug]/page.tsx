@@ -14,10 +14,10 @@ import { notFound } from 'next/navigation'
 
 import { contentRepository } from '@/content/repository'
 import { getMessages } from '@/i18n/messages'
-import { sectionPath, type PageLocation } from '@/routing/paths'
+import { entityPath, sectionPath, type PageLocation } from '@/routing/paths'
 import { CompanyLine } from '@/ui/company-line'
 import { DateRange } from '@/ui/date-range'
-import { DetailAchievements, DetailFigures, DetailJourney } from '@/ui/detail-extras'
+import { DetailAchievements, DetailFacts, DetailFigures, DetailJourney } from '@/ui/detail-extras'
 import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import { TechnologySection } from '@/ui/technology-section'
@@ -64,11 +64,15 @@ export default async function ExperiencePage({ params }: EntityParams) {
 
   if (experience === null) notFound()
 
-  const [available, technologies] = await Promise.all([
+  const [available, technologies, all] = await Promise.all([
     contentRepository.getContentLocales('experiences', slug),
     contentRepository.getTechnologyLabels(locale, experience),
+    contentRepository.getAllExperiences(locale),
   ])
   const messages = getMessages(locale)
+  const facts = messages.experience.facts
+  // L'expérience suivante, dans l'ordre de la page Expériences ; aucune après la dernière.
+  const following = all[all.findIndex((entry) => entry.slug === slug) + 1]
 
   return (
     <ReadingPanel
@@ -113,6 +117,36 @@ export default async function ExperiencePage({ params }: EntityParams) {
           ))}
         </ul>
       )}
+
+      <DetailFacts
+        label={facts.label}
+        facts={[
+          { label: facts.role, value: experience.role },
+          {
+            label: facts.period,
+            value: (
+              <DateRange
+                locale={locale}
+                startedAt={experience.startedAt}
+                endedAt={experience.endedAt}
+              />
+            ),
+          },
+          ...(experience.setting ? [{ label: facts.setting, value: experience.setting }] : []),
+          ...(experience.codeAccess
+            ? [{ label: facts.codeAccess, value: experience.codeAccess }]
+            : []),
+        ]}
+        next={
+          following
+            ? {
+                href: entityPath(locale, 'experiences', following.slug),
+                label: facts.next,
+                title: `${following.role} — ${following.company}`,
+              }
+            : null
+        }
+      />
 
       <TechnologySection locale={locale} labels={technologies} />
 

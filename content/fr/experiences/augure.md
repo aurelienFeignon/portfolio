@@ -47,6 +47,8 @@ highlights:
   - "Fiabilité et exploitation : moteur de backtest et indicateurs glissants, chaîne de sauvegarde et de restauration éprouvée, observabilité Grafana."
   - Intégration continue sur runner auto-hébergé, porte de tests unifiée Vitest et pytest, 214 migrations versionnées.
 tagline: Porteur du projet · plateforme prédictive temps réel
+setting: Projet personnel
+codeAccess: Dépôt privé
 figures:
   - value: '~30'
     label: workers RabbitMQ
