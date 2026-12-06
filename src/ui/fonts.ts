@@ -22,7 +22,7 @@
  */
 import localFont from 'next/font/local'
 
-export const inter = localFont({
+const inter = localFont({
   src: './fonts/inter-latin-wght.woff2',
   weight: '100 900',
   display: 'swap',
@@ -30,7 +30,7 @@ export const inter = localFont({
   preload: true,
 })
 
-export const jetbrainsMono = localFont({
+const jetbrainsMono = localFont({
   src: './fonts/jetbrains-mono-latin-wght.woff2',
   weight: '100 800',
   display: 'swap',
