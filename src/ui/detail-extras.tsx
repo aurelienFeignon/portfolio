@@ -56,8 +56,8 @@ export function DetailJourney({
       </h2>
       <p className={styles.summary}>{journey.summary}</p>
       <ol className={styles.steps} role="list">
-        {journey.steps.map((step) => (
-          <li key={step} className={styles.step}>
+        {journey.steps.map((step, index) => (
+          <li key={`${index}-${step}`} className={styles.step}>
             {step}
           </li>
         ))}
@@ -79,8 +79,8 @@ export function DetailAchievements({ themes }: { readonly themes: readonly Achie
         <div key={theme} className={styles.theme}>
           <h3 className={styles.themeTitle}>{theme}</h3>
           <ul className={styles.themeItems}>
-            {items.map((item) => (
-              <li key={item}>{item}</li>
+            {items.map((item, index) => (
+              <li key={`${index}-${item}`}>{item}</li>
             ))}
           </ul>
         </div>
