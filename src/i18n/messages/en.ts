@@ -29,7 +29,7 @@ export const en: Messages = {
     description: 'Full-Stack developer portfolio: professional experience, projects and skills.',
     /** Le profil du CV anglais, mot pour mot — décision D7, voir `fr.ts`. */
     intro:
-      'Full Stack Developer specialised in real-time architectures and distributed systems, with hands-on experience deploying ML pipelines (Python/TensorFlow) and agentic LLM features (tool-calling, multi-provider). I work from architectural design to operations, with a strong focus on reliability, traceability and performance.',
+      'Full Stack Developer focused on applied AI, 5 years of experience. I ship LLMs to production with the guardrails they need: tool-calling, multi-provider, evaluation, budgets and human approval. At EVEA Conseil since 2021 (Symfony, React, fully remote) and lead of Augure, a multi-agent predictive platform.',
     /**
      * Voir `fr.ts` : ce n'est pas une affirmation neuve — elle est déjà publiée
      * dans `description` ci-dessus. ⛔ Jamais « Senior » (D15, 2026-12-04).
@@ -43,6 +43,16 @@ export const en: Messages = {
      * comme la règle de P4-04 §9.3 le demande.
      */
     titleTemplate: '%s | Aurélien Feignon',
+  },
+
+  home: {
+    eyebrow: 'Full Stack Developer · LLM agents',
+    figures: {
+      years: { label: 'in production', template: '{n} years' },
+      askorUsers: { label: 'Askor users', template: '{n}+' },
+      agentTools: { label: 'agentic tools' },
+      tests: { label: 'automated tests' },
+    },
   },
 
   sections: {

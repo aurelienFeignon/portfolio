@@ -20,9 +20,10 @@
 
 .cursor {
   fill: var(--color-accent);
-  /* Quatre clignements (4,4 s), puis allumé : un clignement de plus de 5 s exigerait un
-     bouton pour l'arrêter (WCAG 2.2.2). */
-  animation: blink 1.1s linear 4 forwards;
+  /* Clignement continu, comme la maquette : décision de l'utilisateur (2026-12-06), qui
+     l'a préféré aux quatre clignements de P8-17 en connaissant l'écart à WCAG 2.2.2 (un
+     clignement de plus de 5 s sans moyen de l'arrêter). Immobile sous mouvement réduit. */
+  animation: blink 1.1s linear infinite;
 }
 
 @keyframes blink {

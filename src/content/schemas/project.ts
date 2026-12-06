@@ -10,6 +10,7 @@ import { z } from 'zod'
 
 import {
   PERIOD_ORDER_ERROR,
+  detailExtrasShape,
   isPeriodOrdered,
   isoDateSchema,
   nonEmptyTextSchema,
@@ -55,6 +56,7 @@ export const projectFrontmatterSchema = z
      */
     experience: slugSchema.optional(),
     technologies: technologiesSchema,
+    ...detailExtrasShape,
     startedAt: isoDateSchema,
     /** Absent ⇒ projet toujours en cours (dérivation en P2-06). */
     endedAt: isoDateSchema.optional(),
