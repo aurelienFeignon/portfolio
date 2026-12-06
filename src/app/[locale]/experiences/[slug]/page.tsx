@@ -17,6 +17,7 @@ import { getMessages } from '@/i18n/messages'
 import { sectionPath, type PageLocation } from '@/routing/paths'
 import { CompanyLine } from '@/ui/company-line'
 import { DateRange } from '@/ui/date-range'
+import { DetailAchievements, DetailFigures, DetailJourney } from '@/ui/detail-extras'
 import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import { TechnologySection } from '@/ui/technology-section'
@@ -26,6 +27,7 @@ import { readEntityParams, staticSlugParams, type EntityParams } from '../../loc
 import { entityMetadata } from '../../page-metadata'
 import { breadcrumbStructuredData } from '../../structured-data'
 
+import extras from '@/ui/detail-extras.module.css'
 import page from '@/ui/page.module.css'
 import { ReadingPanel } from '@/ui/reading-panel'
 
@@ -86,7 +88,12 @@ export default async function ExperiencePage({ params }: EntityParams) {
         location={experience.location}
         className={styles.where}
       />
+      {experience.tagline && <p className={extras.tagline}>{experience.tagline}</p>}
       <DateRange locale={locale} startedAt={experience.startedAt} endedAt={experience.endedAt} />
+
+      {/* Les blocs facultatifs de la refonte (D15, P8-22) : rien n'est rendu sans le champ. */}
+      <DetailFigures figures={experience.figures} />
+      <DetailJourney journey={experience.journey} id="journey" />
 
       {/* `aria-labelledby` rattache chaque liste à son titre : un lecteur
           d'écran qui parcourt les listes annonce alors « Réalisations, liste de
@@ -96,11 +103,16 @@ export default async function ExperiencePage({ params }: EntityParams) {
       <h2 className={styles.heading} id="highlights">
         {messages.experience.highlights}
       </h2>
-      <ul className={styles.highlights} aria-labelledby="highlights">
-        {experience.highlights.map((highlight) => (
-          <li key={highlight}>{highlight}</li>
-        ))}
-      </ul>
+      {/* Par thème quand la fiche les regroupe (P8-22), sinon la liste d'origine. */}
+      {experience.achievements ? (
+        <DetailAchievements themes={experience.achievements} />
+      ) : (
+        <ul className={styles.highlights} aria-labelledby="highlights">
+          {experience.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      )}
 
       <TechnologySection locale={locale} labels={technologies} />
 

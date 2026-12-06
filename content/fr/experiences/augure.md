@@ -46,6 +46,44 @@ highlights:
   - "Sécurité et multi-tenant : séparation des rôles PostgreSQL au moindre privilège, JWT et Argon2, HMAC inter-services, visibilité des ressources par organisation et par rôle."
   - "Fiabilité et exploitation : moteur de backtest et indicateurs glissants, chaîne de sauvegarde et de restauration éprouvée, observabilité Grafana."
   - Intégration continue sur runner auto-hébergé, porte de tests unifiée Vitest et pytest, 214 migrations versionnées.
+tagline: Porteur du projet · plateforme prédictive temps réel
+figures:
+  - value: '~30'
+    label: workers RabbitMQ
+  - value: '27'
+    label: outils de l'assistant
+  - value: '169'
+    label: décisions d'architecture
+  - value: '~3 000'
+    label: tests automatisés
+journey:
+  title: Le parcours d'une hypothèse
+  summary: "Des agents proposent de nouvelles features, horizons ou architectures. Chaque idée passe par un contradicteur, un budget GPU et une évaluation, puis un humain décide de sa mise en paper trading."
+  steps:
+    - Agent Hypothèse
+    - Avocat du diable
+    - Budget GPU
+    - Entraînement
+    - Agent Évaluation
+    - Validation humaine
+    - Paper trading
+achievements:
+  - theme: IA & agents
+    items:
+      - "Assistant agentique intégré : tool-calling sur 27 outils, streaming ; chaque outil applique les droits de l'utilisateur"
+      - "Multi-fournisseurs, modèle défini dynamiquement : Anthropic, OpenAI, Gemini, Ollama ou bonsai auto-hébergé"
+  - theme: Architecture
+    items:
+      - "Event-driven : ~30 workers RabbitMQ, files de rebut, reprises idempotentes, suivi en direct par WebSocket"
+      - "RFC d'architecture (169 décisions tracées), contrats typés Prisma → Pydantic vérifiés en CI"
+  - theme: ML & données
+    items:
+      - "TensorFlow/Keras, XGBoost, inférence NVIDIA Triton ; KPI glissants prédiction vs réel (4 fenêtres × 14 métriques)"
+      - "Ingestion RSS : embeddings dans pgvector, résumé des seuls nouveaux articles ; Gemini 3 Flash comparé à bonsai"
+  - theme: Qualité & sécurité
+    items:
+      - "~3 000 tests (Vitest + Pytest), environnements isolés, mutation testing"
+      - "Clés chiffrées, protection SSRF, JWT + Argon2, rôles PostgreSQL au moindre privilège"
 ---
 
 Augure est une plateforme prédictive temps réel : un monorepo TypeScript et Python de
