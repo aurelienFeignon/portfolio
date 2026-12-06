@@ -38,6 +38,27 @@ test.describe('responsive — moteur mobile réel', () => {
     expect(faults).toEqual([])
   })
 
+  test('à 390 px, l’en-tête tient sur UNE ligne, lien de langue compris (P8-05, P8-23)', async ({
+    page,
+  }) => {
+    for (const path of ['/fr', '/en', '/fr/experiences']) {
+      await page.goto(path)
+      const langue = page.locator('header a[hreflang]')
+      await expect(langue, path).toBeVisible()
+      // Une ligne : chaque enfant visible de la rangée commence à la même hauteur.
+      const hauts = await page.locator('header > div > *').evaluateAll((nodes) =>
+        nodes
+          .map((node) => node.getBoundingClientRect())
+          .filter((box) => box.width > 0 && box.height > 0)
+          .map((box) => Math.round(box.top + box.height / 2)),
+      )
+      expect(
+        Math.max(...hauts) - Math.min(...hauts),
+        `${path} : ${hauts.join(', ')}`,
+      ).toBeLessThanOrEqual(4)
+    }
+  })
+
   test('les cibles tactiles tiennent le seuil, mesurées par ce moteur', async ({ page }) => {
     /*
      * ⛔ **Deux défauts réels ont été trouvés ici par la mesure**, tous deux en

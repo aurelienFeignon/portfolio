@@ -37,7 +37,9 @@ export default async function ProjectsPage({ params }: LocaleParams) {
   return (
     <ReadingPanel variant="aside" back={{ href: homePath(locale), label: messages.overview }}>
       <JsonLd data={breadcrumbStructuredData(locale, SECTION)} />
-      <h1 className={page.title}>{messages.sections[SECTION].name}</h1>
+      <h1 className={page.title} data-transition-title={SECTION}>
+        {messages.sections[SECTION].name}
+      </h1>
       <EntityList
         locale={locale}
         items={projects.map((project) => ({

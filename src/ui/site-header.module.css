@@ -76,7 +76,7 @@
  */
 @media (max-width: 33.999rem) {
   .inner {
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding-block: var(--space-1);
   }
 
@@ -94,9 +94,13 @@
     transform: translateY(-150%);
   }
 
-  /* Plus spécifique que `.link` de `site-nav.module.css` : c'est l'en-tête qui la compacte. */
+  /*
+   * Plus spécifique que `.link` de `site-nav.module.css` : c'est l'en-tête qui la compacte.
+   * P8-23 : un quart d'espace de chaque côté, pour que « EN » tienne sur la ligne à 390 px
+   * (maquette Mobile) ; la hauteur des cibles, elle, ne bouge pas.
+   */
   .inner nav a {
-    padding-inline: var(--space-2);
+    padding-inline: var(--space-1);
     font-size: var(--text-sm);
   }
 }
@@ -104,8 +108,8 @@
 /*
  * Le lien vers l'autre langue (D15, P8-18) : discret, en contour, à côté du bouton du CV.
  * Son nom complet (« English ») est lu, jamais affiché : hors écran, comme `.name`.
- * ⚠️ Sous 34rem, il disparaît comme le bouton du CV : la ligne unique de l'en-tête (P8-05) ne
- * le tient pas, et le sélecteur du bas de page reste là (P8-23 reverra le mobile).
+ * Sous 34rem, il reste (maquette Mobile, P8-23) : la navigation se resserre pour lui faire
+ * place, et `responsive.spec.ts` (mobile-safari, 390 px) garde la ligne unique de P8-05.
  */
 .language {
   composes: tapTarget from './tap-target.module.css';
@@ -176,8 +180,7 @@
 }
 
 @media (max-width: 33.999rem) {
-  .resume,
-  .language {
+  .resume {
     display: none;
   }
 }

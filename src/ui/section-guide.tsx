@@ -57,7 +57,8 @@ export function SectionGuide({
             {/* Le carré de couleur de la section (D15) : décoratif, la couleur ne porte aucune
                 information que le titre ne dise déjà. */}
             <span className={styles.marker} aria-hidden="true" />
-            <a className={styles.link} href={href}>
+            {/* `data-transition-title` : le titre glisse vers celui de la page (P8-23). */}
+            <a className={styles.link} href={href} data-transition-title={section}>
               {messages.sections[section].name}
             </a>
           </h2>
