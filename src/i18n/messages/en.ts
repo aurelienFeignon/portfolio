@@ -58,17 +58,17 @@ export const en: Messages = {
   sections: {
     experiences: {
       name: 'Experience',
-      description: 'Professional background: roles, assignments and achievements.',
+      description: 'EVEA Conseil, Augure: roles and achievements.',
       tagline: 'Roles and assignments',
     },
     projects: {
       name: 'Projects',
-      description: 'Personal, professional and open-source projects.',
+      description: 'Augure, Dedale, open-source tools.',
       tagline: 'Apps and open source',
     },
     skills: {
       name: 'Skills',
-      description: 'Languages, frameworks, tooling, infrastructure and practices.',
+      description: 'Stack, AI, infrastructure, practices.',
       tagline: 'Stack and architecture',
     },
   },

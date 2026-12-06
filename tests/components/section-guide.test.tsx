@@ -46,10 +46,10 @@ describe('accès aux sections', () => {
     render(<SectionGuide locale="fr" links={LINKS} />)
 
     expect(
-      screen.getByText('Parcours professionnel : postes, missions et réalisations.'),
+      screen.getByText('EVEA Conseil, Augure : postes et réalisations.'),
     ).toBeInTheDocument()
     expect(
-      screen.getByText('Projets personnels, professionnels et open source.'),
+      screen.getByText('Augure, Dedale, outils open source.'),
     ).toBeInTheDocument()
   })
 

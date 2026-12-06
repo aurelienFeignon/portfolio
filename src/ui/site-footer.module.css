@@ -67,6 +67,18 @@
 }
 
 /*
+ * L'accueil sur ordinateur (D15, P8-25) : une barre pleine largeur, comme la maquette, alignée
+ * sur l'en-tête. ⚠️ Sa hauteur tient dans `--footer-h`, que le cadre de la scène réserve en bas.
+ */
+@media (min-width: 60rem) {
+  :global(body:has([data-reading-panel='home'])) .inner {
+    max-width: none;
+    padding-block: var(--space-3);
+    padding-inline: var(--home-gutter);
+  }
+}
+
+/*
  * ⚠️ Socle du panneau : sa hauteur doit tenir dans `--footer-h`, que le panneau réserve. Le
  * panneau le plus étroit (24rem) met la mention et les liens sur deux lignes ; à la souris,
  * des liens à la hauteur du texte (la cible tactile n'a pas lieu d'être) les y font tenir.

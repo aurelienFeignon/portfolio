@@ -100,6 +100,7 @@ function auRepos(callback: () => void): () => void {
  * DOM, jamais recopiée de la feuille de style : un panneau élargi en CSS déplace
  * le cadrage sans qu'aucun nombre soit à tenir à jour ici.
  *
+ * - **cadre de scène** affiché (accueil sur ordinateur, D15, P8-25) : l'intérieur du cadre ;
  * - panneau **fixe** (ordinateur) : tout ce qui est à sa droite, sous l'en-tête ;
  * - panneau **dans le flux** (mobile) : la bande entre l'en-tête et son bord haut.
  */
@@ -107,6 +108,11 @@ const hauteurEntete = (): number =>
   document.querySelector('header')?.getBoundingClientRect().height ?? 0
 
 function zoneLibre(): Rect | null {
+  const cadreScene = document.querySelector<HTMLElement>('[data-scene-frame]')
+  if (cadreScene !== null && getComputedStyle(cadreScene).display !== 'none') {
+    const { x, y, width, height } = cadreScene.getBoundingClientRect()
+    return { x, y, width, height }
+  }
   const panneau = document.querySelector<HTMLElement>('[data-reading-panel]')
   if (panneau === null) return null
   const entete = hauteurEntete()
