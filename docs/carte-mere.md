@@ -644,5 +644,14 @@ plus précis l'emporte.
   constructeur : un dessin SVG statique, décoratif et `aria-hidden`, tiré du même plan, plutôt
   qu'un second canevas WebGL sur une page qui n'en monte pas.
 
+**Accueil sur ordinateur (P8-25, 2026-12-06)** : comme la maquette, la présentation se pose
+librement à gauche, sur le fond de la page, et la scène est **découpée à un cadre** à droite
+(`SceneFrame`, variables `--scene-frame-*` de `globals.css`). La découpe (`clip-path`) vaut aussi
+pour le pointeur : hors du cadre, ni survol ni clic. La caméra et les étiquettes se cadrent dans
+le cadre, mesuré dans le DOM comme le panneau (`zoneLibre`, `scene-mount.tsx`). Les sections, les
+fiches et le mobile ne changent pas. La composition de D14 non plus : l'utilisateur a choisi de la
+garder (2026-12-06) plutôt que de recopier les trois blocs de la maquette ; les projets passent
+franchement au violet (capots, arêtes, halos) et les étiquettes de compétences à l'ambre.
+
 Les relevés GPU de §12.5 précèdent ces changements. Les couleurs ne changent ni les appels ni les
 triangles, mais le démarrage et l'impulsion de survol sont à remesurer (P8-07).
