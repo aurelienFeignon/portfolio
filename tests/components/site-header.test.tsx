@@ -28,6 +28,7 @@ function renderHeader(props: Partial<Parameters<typeof SiteHeader>[0]> = {}) {
       resumeHref="/fr/contact"
       links={LINKS}
       current="projects"
+      language={{ locale: 'en', href: '/en/projects' }}
       {...props}
     />,
   )
@@ -62,6 +63,15 @@ describe('en-tête du site', () => {
     expect(within(link).getByRole('img', { name: 'af' })).toBeInTheDocument()
   })
 
+  it('mène à l’autre langue, nommée en entier et annoncée dans sa langue (P8-18)', () => {
+    renderHeader()
+
+    const link = screen.getByRole('link', { name: 'EN English' })
+    expect(link).toHaveAttribute('href', '/en/projects')
+    expect(link).toHaveAttribute('lang', 'en')
+    expect(link).toHaveAttribute('hreflang', 'en')
+  })
+
   it('suit la locale sans traduire la marque, qui est un nom propre', () => {
     render(
       <SiteHeader
@@ -70,6 +80,7 @@ describe('en-tête du site', () => {
         resumeHref="/en/contact"
         links={makeSectionLinks('en')}
         current="home"
+        language={{ locale: 'fr', href: '/fr' }}
       />,
     )
 

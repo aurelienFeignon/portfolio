@@ -102,6 +102,40 @@
 }
 
 /*
+ * Le lien vers l'autre langue (D15, P8-18) : discret, en contour, à côté du bouton du CV.
+ * Son nom complet (« English ») est lu, jamais affiché : hors écran, comme `.name`.
+ * ⚠️ Sous 34rem, il disparaît comme le bouton du CV : la ligne unique de l'en-tête (P8-05) ne
+ * le tient pas, et le sélecteur du bas de page reste là (P8-23 reverra le mobile).
+ */
+.language {
+  composes: tapTarget from './tap-target.module.css';
+
+  justify-content: center;
+  min-width: var(--tap-target-min);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.language:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.languageName {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  transform: translateY(-150%);
+}
+
+/*
  * Le bouton « Recevoir le CV » (D15) : l'appel à l'action de l'en-tête, plein cyan. Texte
  * sombre sur cyan : 11,5:1.
  * ⚠️ L'en-tête tient sur UNE ligne (P8-05). Sous 60rem, le bouton se réduit à « CV » (le
@@ -142,7 +176,8 @@
 }
 
 @media (max-width: 33.999rem) {
-  .resume {
+  .resume,
+  .language {
     display: none;
   }
 }
