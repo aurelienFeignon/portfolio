@@ -1,6 +1,6 @@
 # ADR-0010 — Stratégie de style : CSS Modules et tokens en variables CSS
 
-- **Statut** : ACCEPTÉ (Phase 4, 2026-08-15)
+- **Statut** : ACCEPTÉ (Phase 4, 2026-08-15) — **amendé le 2026-12-04** (D15, refonte du design)
 - **Décide** : comment le portfolio documentaire est mis en forme — portée des règles, provenance
   des valeurs (couleurs, espacements, typographie), et ce qui arrive au navigateur
 - **Lié à** : CT-08 (aucune dépendance structurante sans justification), ADR-0003 (la 3D est un
@@ -105,3 +105,25 @@ dépendance à justifier au titre de CT-08, parce qu'il n'y a pas de dépendance
 Direction artistique dense en Phase 8, ou apparition d'un besoin de style dépendant de l'état
 d'exécution (thème choisi par l'utilisateur et persisté, par exemple) : le premier rouvre le choix
 de Tailwind, le second impose de décider d'un composant client et de mesurer ce qu'il coûte.
+
+## Amendement du 2026-12-04 — refonte du design (D15)
+
+Le déclencheur de réexamen ci-dessus est atteint : D15 amène une direction artistique complète
+(maquettes Claude Design). **La décision est maintenue** : CSS Modules et tokens. La refonte change
+des valeurs, pas la manière de les porter, et Tailwind n'apporterait rien que les tokens ne donnent
+déjà, pour une dépendance de plus.
+
+Ce que l'amendement ajoute :
+
+1. **Les tokens prennent les valeurs des maquettes** (fond `#070C17` → `--color-background`,
+   panneau `#0B1222` → `--color-panel`, bordure `#1C2A44` → `--color-border`, texte `#F1F5FB` et
+   `#A3AFC4` ; `--color-surface` reste le niveau au-dessus du panneau, `#0F1A30`) et gagnent **un accent par section** : Expériences cyan
+   `#28D9F5`, Projets violet `#A78BFA`, Compétences ambre `#F5B83D`. Chaque contraste reste vérifié
+   par test (AA).
+2. **Polices web, hébergées par le site** : Inter (texte) et JetBrains Mono (étiquettes, chiffres),
+   en fichiers `woff2` versionnés dans le dépôt et servis par `next/font/local`, sous licence OFL
+   (licences versionnées à côté des fichiers). **Aucune requête vers un service tiers** : les
+   maquettes chargent Google Fonts, le site non. Une telle requête transmettrait l'adresse IP des
+   visiteurs, à déclarer en page de confidentialité. Les polices sont un **nouveau poste** du budget
+   (`performance-budget.md`), mesuré par P8-24 ; `font-display: swap` et des métriques de repli
+   ajustées tiennent le CLS.
