@@ -24,6 +24,8 @@
  * permet rend le texte insélectionnable et déporte l'indicateur de focus. Le
  * raisonnement complet est dans `section-guide.module.css`.
  *
+ * Chaque carte porte la couleur de sa section (D15, P8-19) : cyan, violet, ambre.
+ *
  * Il reçoit ses liens tout faits, comme `SiteNav` — `src/ui` ne peut pas importer
  * `src/routing` (`architecture.md` §1.2).
  */
@@ -46,8 +48,11 @@ export function SectionGuide({
   return (
     <ul className={styles.list} role="list">
       {links.map(({ section, href }) => (
-        <li key={section} className={styles.card}>
+        <li key={section} className={`${styles.card} ${styles[section]}`}>
           <h2 className={styles.title}>
+            {/* Le carré de couleur de la section (D15) : décoratif, la couleur ne porte aucune
+                information que le titre ne dise déjà. */}
+            <span className={styles.marker} aria-hidden="true" />
             <a className={styles.link} href={href}>
               {messages.sections[section].name}
             </a>
