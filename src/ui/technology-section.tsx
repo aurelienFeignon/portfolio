@@ -28,7 +28,7 @@ export function TechnologySection({
   readonly labels: readonly string[]
 }) {
   return (
-    <section>
+    <section className={styles.root}>
       <h2 className={styles.heading} id={HEADING_ID}>
         {getMessages(locale).technologies}
       </h2>

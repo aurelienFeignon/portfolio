@@ -97,6 +97,32 @@ test.describe('montage de la scène', () => {
     await expect(page.locator(`${RACINE} canvas[data-temoin="meme-canvas"]`)).toBeAttached()
   })
 
+  test('⭐ la fiche d’une expérience montre la carte DANS son cadre, et seulement là (P8-25)', async ({
+    page,
+  }) => {
+    await page.goto('/fr/experiences/augure')
+    await expect(page.locator(`${RACINE} canvas`)).toBeAttached({ timeout: 10_000 })
+    await expect(page.locator(RACINE)).toHaveAttribute('data-scene-visible', 'true')
+    await expect(page.locator(RACINE)).toHaveAttribute('data-scene-focus', 'experiences')
+
+    // La découpe suit le cadre MESURÉ : au centre du cadre, la scène ; sur le titre, la fiche.
+    const touche = await page.evaluate(() => {
+      const cadre = document.querySelector('[data-scene-frame]')!.getBoundingClientRect()
+      const titre = document.querySelector('main h1')!.getBoundingClientRect()
+      const auCadre = document.elementFromPoint(
+        cadre.x + cadre.width / 2,
+        cadre.y + cadre.height / 2,
+      )
+      const ailleurs = document.elementFromPoint(titre.x + 4, titre.y + titre.height / 2)
+      return {
+        cadreVisible: cadre.width > 0 && cadre.height > 0,
+        sceneAuCadre: auCadre?.closest('[data-scene-root]') !== null && auCadre !== null,
+        sceneAilleurs: ailleurs?.closest('[data-scene-root]') !== null && ailleurs !== null,
+      }
+    })
+    expect(touche).toEqual({ cadreVisible: true, sceneAuCadre: true, sceneAilleurs: false })
+  })
+
   test('une fiche se lit sans scène : la couche reste montée, mais cachée', async ({ page }) => {
     await page.goto('/fr/projects')
     await expect(page.locator(`${RACINE} canvas`)).toBeAttached({ timeout: 10_000 })

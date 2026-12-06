@@ -5,3 +5,14 @@
 .heading {
   composes: sectionHeading from './page.module.css';
 }
+
+/*
+ * La stack d'une fiche, comme la maquette `Augure` (D15, P8-25) : des pastilles pleines en chasse
+ * fixe, sans trait. `--color-text` sur `--color-surface` : 15,9:1.
+ */
+.root li {
+  border-color: transparent;
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
