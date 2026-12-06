@@ -120,8 +120,9 @@
   --tone: var(--color-violet);
 }
 
+/* D15 (P8-25) : Compétences en ambre, comme sa zone et sa carte de navigation. */
 .etiquette[data-section='skills'] {
-  --tone: var(--color-sky);
+  --tone: var(--color-amber);
 }
 
 /*
@@ -140,7 +141,7 @@
 
 .etiquette[data-board-label^='family:'],
 .etiquette[data-board-label^='skill:'] {
-  --tone: var(--color-sky);
+  --tone: var(--color-amber);
 }
 
 .etiquette[data-board-label^='project:'] {
