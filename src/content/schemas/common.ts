@@ -108,6 +108,8 @@ export const nonEmptyTextSchema = z.string().trim().min(1, 'ne peut pas être vi
  * texte est celui de l'utilisateur (son CV, ou validé par lui).
  *
  * - `tagline` : la ligne sous le titre (« Porteur du projet · plateforme prédictive… »).
+ * - `setting` et `codeAccess` : le « Cadre » et le « Code » de la colonne latérale
+ *   (« Projet personnel », « Dépôt privé »).
  * - `figures` : jusqu'à quatre chiffres, valeur et libellé déjà écrits dans la langue du fichier.
  * - `journey` : un parcours en étapes ordonnées, avec son titre et un paragraphe.
  * - `achievements` : les réalisations regroupées par thème ; elles remplacent alors
@@ -115,6 +117,8 @@ export const nonEmptyTextSchema = z.string().trim().min(1, 'ne peut pas être vi
  */
 export const detailExtrasShape = {
   tagline: nonEmptyTextSchema.optional(),
+  setting: nonEmptyTextSchema.optional(),
+  codeAccess: nonEmptyTextSchema.optional(),
   figures: z
     .array(z.strictObject({ value: nonEmptyTextSchema, label: nonEmptyTextSchema }))
     .min(1)

@@ -6,6 +6,8 @@
  * Les titres de section viennent de l'appelant ou du contenu : `ui` ne lit pas le contenu, il
  * reçoit des valeurs déjà validées par le schéma.
  */
+import type { ReactNode } from 'react'
+
 import styles from './detail-extras.module.css'
 
 export interface DetailFigure {
@@ -86,5 +88,48 @@ export function DetailAchievements({ themes }: { readonly themes: readonly Achie
         </div>
       ))}
     </div>
+  )
+}
+
+export interface DetailFact {
+  readonly label: string
+  readonly value: ReactNode
+}
+
+/**
+ * La colonne latérale d'une fiche (P8-22) : les faits en bref, puis le lien vers l'entité
+ * suivante. Un `aside` nommé, pour qu'un lecteur d'écran l'annonce comme un complément.
+ * ⚠️ La mini-carte SVG de la maquette n'est pas reprise : elle doublerait la scène (hypothèse
+ * de `carte-mere.md` §13, à décider avec l'utilisateur).
+ */
+export function DetailFacts({
+  label,
+  facts,
+  next,
+}: {
+  readonly label: string
+  readonly facts: readonly DetailFact[]
+  readonly next: { readonly href: string; readonly label: string; readonly title: string } | null
+}) {
+  return (
+    <aside className={styles.aside} aria-label={label}>
+      <dl className={styles.facts}>
+        {facts.map(({ label: factLabel, value }) => (
+          <div key={factLabel} className={styles.fact}>
+            <dt className={styles.factLabel}>{factLabel}</dt>
+            <dd className={styles.factValue}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {next && (
+        <a className={styles.next} href={next.href}>
+          <span>
+            {next.label}
+            <span className={styles.nextTitle}>{next.title}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </aside>
   )
 }

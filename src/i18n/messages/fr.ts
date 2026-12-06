@@ -166,6 +166,15 @@ export const fr = {
   /** Titres des blocs d'une fiche d'expérience (P4-04). */
   experience: {
     highlights: 'Réalisations',
+    /** La colonne latérale d'une fiche (D15, P8-22), sur le modèle de la maquette « Augure ». */
+    facts: {
+      label: 'En bref',
+      role: 'Rôle',
+      period: 'Période',
+      setting: 'Cadre',
+      codeAccess: 'Code',
+      next: 'Expérience suivante',
+    },
   },
 
   /** Titres des groupes de la page Compétences (P4-06). */
