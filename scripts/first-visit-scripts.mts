@@ -16,6 +16,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 
 export const NEXT_DIR = '.next'
 const APP_DIR = join(NEXT_DIR, 'server', 'app')
@@ -97,4 +98,9 @@ export function firstVisitScripts(): RouteScripts[] {
 /** Chemin sur disque d'un script référencé par le HTML (`/_next/…`). */
 export function onDisk(staticPath: string): string {
   return join(NEXT_DIR, staticPath.replace(/^\/_next\//, ''))
+}
+
+/** Poids d'un fichier sur disque en `gzip -9`, en Ko — la mesure des deux gardes (budget, chunk 3D). */
+export function gzipKilobytes(path: string): number {
+  return gzipSync(readFileSync(path), { level: 9 }).byteLength / 1024
 }
