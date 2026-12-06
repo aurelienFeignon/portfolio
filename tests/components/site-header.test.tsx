@@ -26,10 +26,7 @@ function renderHeader(props: Partial<Parameters<typeof SiteHeader>[0]> = {}) {
   )
 }
 
-/**
- * Le nom accessible de la marque : le logo « terminal » (D15), une image du texte « af »,
- * puis le nom (l’espace entre les deux dépend du moteur qui calcule le nom). Tout ce qui se voit est dans le nom, logo compris (WCAG 2.5.3).
- */
+/** Le logo « af » puis le nom (voir `BrandMark`) ; l'espace dépend du moteur qui calcule le nom. */
 const MARQUE = /^af ?Aurélien Feignon$/
 
 describe('en-tête du site', () => {

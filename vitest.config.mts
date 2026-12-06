@@ -84,8 +84,7 @@ export default defineConfig({
         // Route de **métadonnée** de l'App Router (P4-08) : `opengraph-image.tsx`
         // ne rend pas du HTML mais une image, et son corps est de la composition.
         // C'est la même règle que pour les pages, appliquée telle qu'elle est
-        // écrite. (`icon.tsx`, son pendant, a cédé la place aux fichiers statiques
-        // du logo, P8-17.)
+        // écrite.
         //
         // Elles sont exercées par les parcours E2E contre l'image de production,
         // qui vérifient que l'adresse annoncée répond réellement une image — ce

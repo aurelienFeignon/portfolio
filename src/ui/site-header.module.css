@@ -67,9 +67,9 @@
 /*
  * P8-05 — sur un téléphone, nom et navigation sur UNE ligne : sur deux, l'en-tête prenait
  * 128 px sur 852 (Xiaomi 14T Pro, 2026-11-17), autant de moins pour la scène et le contenu.
- * Le nom complet, précédé du logo (≈ 4rem de plus), ne tient pas à côté des trois liens sous
- * 34rem (30rem avant le logo, P8-05) : le logo seul le remplace
- * à l'œil (D15), et le nom reste lu par les lecteurs d'écran (hors écran, pas `display: none`).
+ * Le nom complet, précédé du logo, ne tient pas à côté des trois liens sous 34rem : le logo
+ * seul le remplace à l'œil (D15), et le nom reste lu par les lecteurs d'écran (hors écran,
+ * pas `display: none`).
  * ⚠️ Un écran plus étroit que la ligne (≈ 330 px) retombe sur deux lignes : `flex-wrap`.
  * La navigation s'y compacte aussi, ICI et non dans `site-nav.module.css` : un seul seuil
  * tient la ligne, et la navigation n'a pas d'autre hôte que l'en-tête.
