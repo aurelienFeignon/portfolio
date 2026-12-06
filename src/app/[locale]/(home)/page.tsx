@@ -81,7 +81,7 @@ export default async function HomePage({ params }: LocaleParams) {
       {/* Les liens principaux (D15) : le CV, que la page de contact envoie, puis les profils. */}
       <ul className={home.actions} role="list">
         <li>
-          <a className={home.primary} href={contactPath(locale)}>
+          <a className={`${home.action} ${home.primary}`} href={contactPath(locale)}>
             {messages.nav.resume.lead} {messages.nav.resume.short}
           </a>
         </li>

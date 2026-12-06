@@ -38,9 +38,12 @@
   color: var(--color-accent);
 }
 
+/*
+ * Posée AVEC `.action` dans le JSX, pas par `composes: action` : la composition n'est pas
+ * transitive au build, et le `tapTarget` qu'`action` compose se perdait (cible de 2,75 rem
+ * manquée, e2e « responsive » de #135).
+ */
 .primary {
-  composes: action;
-
   border-color: var(--color-accent);
   background: var(--color-accent);
   color: var(--color-background);
