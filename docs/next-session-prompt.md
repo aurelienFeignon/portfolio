@@ -74,9 +74,11 @@ utilisateurs Askor, 27 outils, ~3 000 tests) sont confirmés par l'utilisateur ;
 `/[locale]/contact`.
 
 **État au 2026-12-06** : P8-16 à P8-23 en production (#135 à #142, une PR par tâche). P8-24 :
-bundle et polices relevés (`performance-budget.md` §4.6), le chunk 3D relevé par la CI. ⚠️ Restent
-**à faire par l'utilisateur** ou dans une fenêtre où le homeserver le permet : Core Web Vitals et
-Lighthouse (production derrière Cloudflare Access), GPU sur un vrai appareil (`?debug=scene`).
+bundle, polices et Lighthouse de la CI relevés (`performance-budget.md` §4.6 : performance de
+labo inchangée par la refonte), le chunk 3D relevé par la CI. ⚠️ Restent **à faire par
+l'utilisateur** : Core Web Vitals du site réel (production derrière Cloudflare Access), GPU sur un
+vrai appareil (`?debug=scene`). ⚠️ Une comparaison avec les maquettes (captures CI du 2026-12-06,
+branche `chore/comparaison-maquettes`) a montré des écarts nets : voir la roadmap.
 **Hypothèses de la refonte à valider** (roadmap, lignes P8-18 à P8-23) : nuances ambre des familles
 de compétences sur rendu réel ; textes anglais de la colonne latérale ; mini-carte SVG non reprise ;
 le lien de langue de l'en-tête mène au même endroit, pas à la même page ; démarrage par allumage

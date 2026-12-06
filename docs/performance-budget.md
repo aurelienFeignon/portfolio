@@ -291,12 +291,22 @@ l'en-tête, la colonne latérale et la transition de P8-23 sont du HTML et du CS
 | `inter-latin-wght.woff2` | **47,1 Ko** | oui (texte courant, élément LCP) |
 | `jetbrains-mono-latin-wght.woff2` | **39,5 Ko** | non — mais la refonte l'affiche dès l'en-tête (« EN », étiquettes), donc chargée à la première visite |
 
-⚠️ **Non mesuré par P8-24, et pourquoi** : les Core Web Vitals et Lighthouse du site réel (la
-production est derrière Cloudflare Access : toute mesure externe se heurte à la redirection) ; le
-banc local `make lighthouse` (un build et Chromium : un calcul lourd, que la coordination du
-homeserver interdit pendant cette fenêtre) ; le GPU (draw calls, triangles) après les couleurs par
-section et le halo, qui se lit sur un vrai appareil via `?debug=scene` (`carte-mere.md` §12.5). Les
-trois restent à relever, avec le protocole de §6.3.
+**Lighthouse de la CI** (contre l'image de production, `check-lighthouse.mts`, §3.1) — relevé
+avant la refonte (#135, run `47641173059`) et après (#142, run `47674279532`) :
+
+| Page | Performance mobile | Performance desktop | Accessibilité · SEO |
+|---|---|---|---|
+| `/fr` | 71 → **70–71** | 69 → **69** | 100 · 100 |
+| `/fr/experiences/askor` | 89 → **91–92** | 100 → **100** | 100 · 100 |
+
+La refonte (survol croisé, quatre animations, halo) ne déplace pas la performance de labo. ⚠️ Le
+69–71 de l'accueil n'est pas nouveau : c'est celui de la scène sur le runner partagé, relevé sans
+être bloquant (§3.1).
+
+⚠️ **Non mesuré par P8-24, et pourquoi** : les Core Web Vitals **du site réel** (la production est
+derrière Cloudflare Access : toute mesure externe se heurte à la redirection) ; le GPU (draw calls,
+triangles) après les couleurs par section et le halo, qui se lit sur un vrai appareil via
+`?debug=scene` (`carte-mere.md` §12.5). Les deux restent à relever, avec le protocole de §6.3.
 
 ## 5. Budget des assets 3D
 
