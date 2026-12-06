@@ -152,7 +152,7 @@ const BACKDROPS: Record<string, string> = {
 
 describe('P8-08 — contraste des étiquettes de la carte sur la scène', () => {
   it('témoin : la formule retrouve les rapports notés dans globals.css', () => {
-    expect(contrast(token('text'), token('background')).toFixed(1)).toBe('17.8')
+    expect(contrast(token('text'), token('background')).toFixed(1)).toBe('17.9')
     expect(contrast(token('text-muted'), token('background')).toFixed(1)).toBe('8.8')
   })
 

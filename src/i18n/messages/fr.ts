@@ -80,7 +80,7 @@ export const fr = {
      * `content/`, et le type manquant devra exister.
      */
     intro:
-      'Senior Full Stack Developer spécialisé dans les architectures temps réel et les systèmes distribués, avec une pratique de la mise en production de pipelines ML (Python/TensorFlow) et de fonctionnalités agentiques LLM (tool-calling, multi-fournisseurs). J’interviens de la conception architecturale à l’exploitation, avec un fort focus fiabilité, traçabilité et performance.',
+      'Développeur Full Stack spécialisé dans les architectures temps réel et les systèmes distribués, avec une pratique de la mise en production de pipelines ML (Python/TensorFlow) et de fonctionnalités agentiques LLM (tool-calling, multi-fournisseurs). J’interviens de la conception architecturale à l’exploitation, avec un fort focus fiabilité, traçabilité et performance.',
     /**
      * Intitulé de poste, émis par le `Person` des données structurées (P4-09).
      *
@@ -93,12 +93,12 @@ export const fr = {
      * Un intitulé de poste déduit du contenu aurait été le mauvais chemin : deux
      * expériences sont en cours, et rien ne dit laquelle décrit le métier.
      *
-     * ⚠️ **Aligné sur le CV le 2026-08-16** — il porte « Senior », que cette clé
-     * omettait. Les deux documents sont publiés par le même site : les laisser
-     * s'intituler différemment était un écart entre deux canaux qui parlent de la
-     * même personne, et c'est le CV qui fait foi.
+     * ⛔ **Jamais « Senior »** (D15, 2026-12-04, décision de l'utilisateur) : le
+     * mot est retiré de cette clé et de `intro`, et le CV mis à jour par
+     * l'utilisateur ne le porte plus. L'alignement sur le CV (2026-08-16) tient
+     * toujours : c'est le CV qui a changé.
      */
-    jobTitle: 'Développeur Full Stack senior',
+    jobTitle: 'Développeur Full Stack',
     /**
      * Gabarit de titre (P4-08). `%s` est l'emplacement que Next remplit avec le
      * titre de la page — la convention vient de lui, pas de nous.

@@ -1,7 +1,11 @@
 import path from 'node:path'
 import { defineConfig } from 'vitest/config'
 
-const alias = { '@': path.resolve(import.meta.dirname, 'src') }
+const alias = {
+  '@': path.resolve(import.meta.dirname, 'src'),
+  // `next/font/local` n'existe qu'à travers le compilateur de Next : voir la doublure.
+  'next/font/local': path.resolve(import.meta.dirname, 'tests/setup/next-font-local.ts'),
+}
 
 // Deux environnements, pas un seul (testing-strategy.md §2) :
 //   - `node`  : parsing, schémas, i18n, routing, état de scène, rate limit.

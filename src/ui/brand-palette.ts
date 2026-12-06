@@ -19,7 +19,7 @@ export const BRAND = {
   /** `--color-accent` */
   accent: '#28d9f5',
   /** `--color-background` */
-  background: '#080d18',
+  background: '#070c17',
   /** `--color-text` */
   text: '#f1f5fb',
   /** `--color-text-muted` */

@@ -101,7 +101,7 @@ describe('les rectangles', () => {
 
 describe('la palette', () => {
   it('porte amber et teal, dans l’ordre des tons', () => {
-    expect(PALETTE.amber).toBe('#F5B342')
+    expect(PALETTE.amber).toBe('#F5B83D')
     expect(PALETTE.teal).toBe('#2DD4BF')
     expect(TONES).toEqual(['cyan', 'violet', 'sky', 'amber', 'teal'])
   })

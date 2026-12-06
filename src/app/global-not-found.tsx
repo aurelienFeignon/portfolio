@@ -31,6 +31,7 @@
 import { DEFAULT_LOCALE } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
 import { homePath } from '@/routing/paths'
+import { fontVariables } from '@/ui/fonts'
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
 
@@ -46,7 +47,7 @@ export const metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang={DEFAULT_LOCALE}>
+    <html lang={DEFAULT_LOCALE} className={fontVariables}>
       <body>
         <main id="main" className={page.page}>
           <h1 className={page.title}>{messages.notFound.title}</h1>

@@ -82,4 +82,16 @@ describe('enveloppes racines', () => {
 
     expect(silent, 'un document sans « lang » est une violation WCAG 3.1.1').toEqual([])
   })
+
+  it('posent toutes les variables des polices hébergées (D15)', async () => {
+    /*
+     * Sans elles, `--font-sans` retombe sur sa pile système : la page s'affiche,
+     * mais dans une autre police que le reste du site, et rien ne le signale.
+     */
+    const bare = (await rootEnvelopes()).filter(
+      ({ tag }) => !tag.includes('className={fontVariables}'),
+    )
+
+    expect(bare, 'enveloppe sans les polices du site (`src/ui/fonts.ts`)').toEqual([])
+  })
 })
