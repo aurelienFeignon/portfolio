@@ -119,7 +119,7 @@ const zones = [
 
 export default tseslint.config(
   {
-    ignores: ['.next/**', 'node_modules/**', 'coverage/**', 'next-env.d.ts'],
+    ignores: ['.next/**', 'node_modules/**', 'coverage/**', 'next-env.d.ts', '.worktrees/**'],
   },
 
   js.configs.recommended,
