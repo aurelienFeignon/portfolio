@@ -141,8 +141,11 @@ function cadreDeScene(): Rect | null {
  * CSS : sur une fiche, le cadre suit une colonne collante, qu'aucune variable ne décrit.
  */
 function decoupe(cadre: Rect): string {
-  const droite = window.innerWidth - cadre.x - cadre.width
-  const bas = window.innerHeight - cadre.y - cadre.height
+  // La couche est en `inset: 0` fixe : bornée par la fenêtre SANS ses barres de défilement,
+  // que `innerWidth` compterait (≈ 15 px de trop à droite avec une barre classique).
+  const { clientWidth, clientHeight } = document.documentElement
+  const droite = clientWidth - cadre.x - cadre.width
+  const bas = clientHeight - cadre.y - cadre.height
   return `inset(${cadre.y}px ${droite}px ${bas}px ${cadre.x}px round var(--radius-lg))`
 }
 
