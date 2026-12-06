@@ -27,6 +27,12 @@ const SCRAMBLE: Readonly<Record<Section, { delay: number; duration: number }>> =
   projects: { delay: 950, duration: 500 },
   experiences: { delay: 1100, duration: 500 },
 }
+/** Le dernier tic utile : démarrage, compteurs et déchiffrages terminés. */
+const END_MS = Math.max(
+  BOOT_MS,
+  300 + COUNT_MS,
+  ...Object.values(SCRAMBLE).map(({ delay, duration }) => delay + duration),
+)
 
 export interface VisitMotion {
   readonly booting: boolean
@@ -77,8 +83,7 @@ export function useVisitMotion(
       }
       // Posé au premier tic, pas dans le corps de l'effet (rendu en cascade, `react-hooks`).
       setBooting(elapsed < BOOT_MS)
-      const done = elapsed >= Math.max(BOOT_MS, COUNT_MS + 300, 1100 + 500)
-      if (done) window.clearInterval(timer)
+      if (elapsed >= END_MS) window.clearInterval(timer)
     }, FRAME_MS)
 
     return () => {
