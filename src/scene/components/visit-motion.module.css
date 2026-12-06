@@ -6,8 +6,11 @@
  */
 
 /*
- * Le démarrage (D15, P8-21, animation 2) : une fois par visite, la scène se révèle du centre
- * vers les bords en ~1,2 s, par-dessus son fondu. La classe n'est posée que si la personne
+ * Le démarrage (D15, P8-21, animation 2) : une fois par visite, la scène s'allume en ~1,2 s
+ * (flou et luminosité qui reviennent), par-dessus son fondu.
+ * ⛔ Pas de `clip-path` : il découpe aussi la zone de clic, et la scène ne recevait plus le
+ * pointeur sur ses bords pendant le démarrage (`scene-mount.spec.ts`, e2e de #140). Un filtre ne
+ * touche pas au test de clic. La classe n'est posée que si la personne
  * accepte le mouvement (`use-visit-motion.ts`) ; la règle ci-dessous la neutralise quand même.
  */
 .demarrage {
@@ -16,11 +19,11 @@
 
 @keyframes demarrage {
   from {
-    clip-path: inset(48% 48% 48% 48% round 12px);
+    filter: blur(6px) brightness(0.4) saturate(0);
   }
 
   to {
-    clip-path: inset(0 0 0 0 round 0);
+    filter: none;
   }
 }
 
@@ -53,4 +56,23 @@
   .halo {
     display: none;
   }
+}
+
+/*
+ * Le déchiffrage (animation 3) : le texte RÉEL reste dans le DOM, rendu transparent ; les signes
+ * tirés au hasard sont dessinés par-dessus (`::after`, `data-scramble`). Ce qu'on lit dans la page
+ * — banc E2E, extension, copier-coller — est toujours le nom final. La couleur passe par
+ * `-webkit-text-fill-color`, pas par `color` : la teinte de l'étiquette reste la sienne.
+ */
+.brouille {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+
+.brouille::after {
+  content: attr(data-scramble);
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  -webkit-text-fill-color: currentcolor;
 }

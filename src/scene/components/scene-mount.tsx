@@ -515,8 +515,13 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
               data-eclipsed={eclipsee}
               className={styles.etiquette}
             >
-              <span className={styles.nom}>
-                {scrambled[section] ?? labels.sections[section].name}
+              <span
+                className={
+                  scrambled[section] === undefined ? styles.nom : `${styles.nom} ${visit.brouille}`
+                }
+                data-scramble={scrambled[section]}
+              >
+                {labels.sections[section].name}
               </span>
               <span className={styles.accroche}>{labels.sections[section].tagline}</span>
             </p>
