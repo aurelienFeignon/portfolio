@@ -27,7 +27,7 @@ const ENTITY: PageLocation = { kind: 'entity', section: 'projects', slug: 'portf
 
 const PERSON = {
   name: 'Aurélien Feignon',
-  jobTitle: 'Développeur Full Stack senior',
+  jobTitle: 'Développeur Full Stack',
   description: 'Accroche de l’accueil, reprise du CV.',
   sameAs: ['https://github.com/exemple'],
   knowsAbout: ['TypeScript', 'PostgreSQL'],
@@ -60,7 +60,7 @@ describe('Person', () => {
 
     expect(person['@type']).toBe('Person')
     expect(person['name']).toBe('Aurélien Feignon')
-    expect(person['jobTitle']).toBe('Développeur Full Stack senior')
+    expect(person['jobTitle']).toBe('Développeur Full Stack')
     expect(person['description']).toBe('Accroche de l’accueil, reprise du CV.')
   })
 

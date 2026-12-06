@@ -28,6 +28,7 @@ import { usePathname } from 'next/navigation'
 import { getMessages } from '@/i18n/messages'
 import { displayedLocale, homePath } from '@/routing/paths'
 import { ErrorNotice } from '@/ui/error-notice'
+import { fontVariables } from '@/ui/fonts'
 
 import './globals.css'
 
@@ -35,7 +36,7 @@ export default function GlobalError({ reset }: { readonly reset: () => void }) {
   const locale = displayedLocale(usePathname())
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={fontVariables}>
       <body>
         <ErrorNotice messages={getMessages(locale)} homeHref={homePath(locale)} onRetry={reset} />
       </body>

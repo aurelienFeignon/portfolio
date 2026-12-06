@@ -21,13 +21,13 @@ export type Vec3 = readonly [number, number, number]
  * contraste sur la scène finale reste celui de P8-08.
  */
 export const PALETTE = {
-  background: '#080D18',
-  surface: '#111C30',
+  background: '#070C17',
+  surface: '#0B1222',
   cyan: '#28D9F5',
-  violet: '#8973F5',
+  violet: '#A78BFA',
   /** Bleu ciel : entre le cyan et le violet. */
   sky: '#38BDF8',
-  amber: '#F5B342',
+  amber: '#F5B83D',
   teal: '#2DD4BF',
   text: '#F1F5FB',
 } as const
