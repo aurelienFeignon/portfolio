@@ -15,9 +15,14 @@ import { notFound } from 'next/navigation'
 import { contentRepository } from '@/content/repository'
 import { getMessages } from '@/i18n/messages'
 import { entityPath, sectionPath, type PageLocation } from '@/routing/paths'
-import { CompanyLine } from '@/ui/company-line'
 import { DateRange } from '@/ui/date-range'
-import { DetailAchievements, DetailFacts, DetailFigures, DetailJourney } from '@/ui/detail-extras'
+import {
+  DetailAchievements,
+  DetailFacts,
+  DetailFigures,
+  DetailJourney,
+  DetailPills,
+} from '@/ui/detail-extras'
 import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import { TechnologySection } from '@/ui/technology-section'
@@ -75,26 +80,56 @@ export default async function ExperiencePage({ params }: EntityParams) {
   const index = all.findIndex((entry) => entry.slug === slug)
   const following = index === -1 ? undefined : all[index + 1]
 
+  const period = (
+    <DateRange locale={locale} startedAt={experience.startedAt} endedAt={experience.endedAt} />
+  )
+
   return (
     <ReadingPanel
       variant="reading"
       back={{ href: sectionPath(locale, 'experiences'), label: messages.sections.experiences.name }}
+      side={
+        <DetailFacts
+          label={facts.label}
+          facts={[
+            { label: facts.role, value: experience.role },
+            { label: facts.period, value: period },
+            ...(experience.setting ? [{ label: facts.setting, value: experience.setting }] : []),
+            ...(experience.codeAccess
+              ? [{ label: facts.codeAccess, value: experience.codeAccess }]
+              : []),
+          ]}
+          next={
+            following
+              ? {
+                  href: entityPath(locale, 'experiences', following.slug),
+                  label: facts.next,
+                  title: `${following.role} — ${following.company}`,
+                }
+              : null
+          }
+        />
+      }
     >
       {/* Le fil d'Ariane seul (P4-09) : il n'existe pas de type schema.org
           honnête pour « un poste occupé ». Le nom du dernier niveau est le `h1`
           ci-dessous — la page ne peut pas s'intituler autrement qu'elle ne se
           nomme dans son propre fil. */}
       <JsonLd
-        data={breadcrumbStructuredData(locale, 'experiences', { slug, name: experience.role })}
+        data={breadcrumbStructuredData(locale, 'experiences', { slug, name: experience.company })}
       />
-      <h1 className={page.title}>{experience.role}</h1>
-      <CompanyLine
-        company={experience.company}
-        location={experience.location}
-        className={styles.where}
-      />
+      {/* D15 (P8-25, maquette `Augure`) : la fiche porte le nom de l'endroit — l'entreprise ou
+          le projet —, le poste passe dans « En bref ». */}
+      <h1 className={page.title}>{experience.company}</h1>
       {experience.tagline && <p className={extras.tagline}>{experience.tagline}</p>}
-      <DateRange locale={locale} startedAt={experience.startedAt} endedAt={experience.endedAt} />
+      {/* Période, cadre (ou lieu), et les deux premières technologies : la stack en un coup d'œil. */}
+      <DetailPills
+        pills={[
+          period,
+          experience.setting ?? experience.location,
+          technologies.slice(0, 2).join(' · '),
+        ]}
+      />
 
       {/* Les blocs facultatifs de la refonte (D15, P8-22) : rien n'est rendu sans le champ. */}
       <DetailFigures figures={experience.figures} />
@@ -118,36 +153,6 @@ export default async function ExperiencePage({ params }: EntityParams) {
           ))}
         </ul>
       )}
-
-      <DetailFacts
-        label={facts.label}
-        facts={[
-          { label: facts.role, value: experience.role },
-          {
-            label: facts.period,
-            value: (
-              <DateRange
-                locale={locale}
-                startedAt={experience.startedAt}
-                endedAt={experience.endedAt}
-              />
-            ),
-          },
-          ...(experience.setting ? [{ label: facts.setting, value: experience.setting }] : []),
-          ...(experience.codeAccess
-            ? [{ label: facts.codeAccess, value: experience.codeAccess }]
-            : []),
-        ]}
-        next={
-          following
-            ? {
-                href: entityPath(locale, 'experiences', following.slug),
-                label: facts.next,
-                title: `${following.role} — ${following.company}`,
-              }
-            : null
-        }
-      />
 
       <TechnologySection locale={locale} labels={technologies} />
 

@@ -179,6 +179,55 @@
   }
 }
 
+/*
+ * La fiche sur ordinateur, d'après la maquette `Augure` (D15, P8-25) : plus de verre, la page
+ * elle-même — le contenu à gauche, la colonne latérale (« En bref », expérience suivante) à droite,
+ * qui reste en vue au défilement. La scène est cachée sur une fiche : le texte garde le fond de
+ * la page, sur lequel les contrastes sont calculés.
+ */
+@media (min-width: 64rem) {
+  .reading {
+    max-width: 80rem;
+    margin-block: 0;
+    padding: var(--space-8) calc(var(--space-6) * 2) calc(var(--space-6) * 2);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  /* Le nom de la fiche à la taille de la maquette. */
+  .reading h1 {
+    font-size: clamp(2.25rem, 3.5vw, 3rem);
+  }
+
+  /* Sans colonne latérale (fiche projet), une seule colonne de lecture, à la mesure du texte. */
+  .reading:not(.withSide) {
+    max-width: 56rem;
+  }
+
+  .withSide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+    align-items: start;
+    column-gap: calc(var(--space-6) * 2);
+  }
+
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+}
+
+/* Le contenu et la colonne gardent le rythme vertical du panneau. */
+.body,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
 /* ------------------------------------------------------------------- retour */
 
 .back {

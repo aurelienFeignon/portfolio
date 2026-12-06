@@ -28,21 +28,44 @@ import styles from './reading-panel.module.css'
 export function ReadingPanel({
   variant,
   back,
+  side,
   children,
 }: {
   readonly variant: 'aside' | 'home' | 'reading'
   /** Le lien de retour vers la vue d'ensemble, absent sur l'accueil. */
   readonly back?: { readonly href: string; readonly label: string }
+  /**
+   * La colonne latérale d'une fiche (D15, P8-25, maquette `Augure`) : à droite sur ordinateur,
+   * après le contenu sur mobile. Sans elle, la fiche garde une seule colonne.
+   */
+  readonly side?: ReactNode
   readonly children: ReactNode
 }) {
-  return (
-    <main id="main" data-reading-panel={variant} className={styles[variant]}>
+  const content = (
+    <>
       {back ? (
         <a className={styles.back} href={back.href}>
           <span aria-hidden="true">←</span> {back.label}
         </a>
       ) : null}
       {children}
+    </>
+  )
+
+  return (
+    <main
+      id="main"
+      data-reading-panel={variant}
+      className={side ? `${styles[variant]} ${styles.withSide}` : styles[variant]}
+    >
+      {side ? (
+        <>
+          <div className={styles.body}>{content}</div>
+          <div className={styles.side}>{side}</div>
+        </>
+      ) : (
+        content
+      )}
     </main>
   )
 }

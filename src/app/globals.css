@@ -53,6 +53,8 @@
    */
   --color-amber: #f5b83d; /* ambre, Compétences à partir de P8-20 (D15) — 11,0:1 · 10,5:1 · 9,8:1 */
   --color-teal: #2dd4bf; /* 10,5:1 · 10,0:1 · 9,3:1 */
+  /* Vert, quatrième thème des réalisations d'une fiche (maquette `Augure`, P8-25), en texte. */
+  --color-green: #4ade80; /* 11,2:1 · 10,7:1 · 10,0:1 */
   --color-border: #1c2a44; /* trait de séparation, décoratif */
   --color-border-strong: #2e4366;
 
