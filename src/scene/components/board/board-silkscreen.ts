@@ -17,7 +17,7 @@ import {
   silkscreenItems,
 } from '@/scene/state/board-render/silkscreen'
 import type { Rect, Vec2 } from '@/scene/state/plane'
-import { type DensityTier, PALETTE } from '@/scene/state/layout'
+import { type DensityTier, PALETTE, SECTION_HEX, SKILL_TONE_HEX } from '@/scene/state/layout'
 
 /** Résolution par palier, en pixels par unité de scène : un téléphone n'a pas la mémoire d'un poste. */
 const PX_PER_UNIT: Readonly<Record<DensityTier, number>> = { full: 112, reduced: 80, lite: 64 }
@@ -98,7 +98,7 @@ export function paintSilkscreen(
         break
       }
       case 'zone': {
-        const tone = PALETTE[frame.tone ?? 'cyan']
+        const tone = frame.tone ? SKILL_TONE_HEX[frame.tone] : SECTION_HEX.skills
         g.strokeStyle = withAlpha(tone, 0.22)
         g.lineWidth = px(0.03)
         g.setLineDash([px(0.16), px(0.1)])
