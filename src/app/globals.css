@@ -235,3 +235,31 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * P8-23 — d'une carte de l'accueil au titre de sa page (maquette, D15) : le navigateur fait
+ * glisser l'un vers l'autre, sans JavaScript. ⚠️ Seulement entre deux CHARGEMENTS de document :
+ * quand la scène est montée, la navigation est cliente (`router.push`) et c'est la caméra qui
+ * fait la transition. Un nom par section : il ne peut y en avoir qu'un par page.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+[data-transition-title='experiences'] {
+  view-transition-name: titre-experiences;
+}
+
+[data-transition-title='projects'] {
+  view-transition-name: titre-projects;
+}
+
+[data-transition-title='skills'] {
+  view-transition-name: titre-skills;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

@@ -38,6 +38,35 @@ test.describe('responsive — moteur mobile réel', () => {
     expect(faults).toEqual([])
   })
 
+  test('à 390 px, l’en-tête tient sur UNE ligne, lien de langue compris (P8-05, P8-23)', async ({
+    page,
+  }) => {
+    for (const path of ['/fr', '/en', '/fr/experiences']) {
+      await page.goto(path)
+      const langue = page.locator('header a[hreflang]')
+      await expect(langue, path).toBeVisible()
+      // Une ligne : chaque enfant visible de la rangée a son centre à la même hauteur. Le
+      // message donne aussi les largeurs : un échec dit de combien la ligne déborde.
+      const { centres, largeurs, place } = await page.locator('header > div').evaluate((rangee) => {
+        const boites = [...rangee.children]
+          .map((node) => node.getBoundingClientRect())
+          .filter((box) => box.width > 0 && box.height > 0)
+        const style = getComputedStyle(rangee)
+        return {
+          centres: boites.map((box) => Math.round(box.top + box.height / 2)),
+          largeurs: boites.map((box) => Math.round(box.width)),
+          place: Math.round(
+            rangee.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+          ),
+        }
+      })
+      expect(
+        Math.max(...centres) - Math.min(...centres),
+        `${path} : centres ${centres.join(', ')} ; largeurs ${largeurs.join(' + ')} sur ${place} px`,
+      ).toBeLessThanOrEqual(4)
+    }
+  })
+
   test('les cibles tactiles tiennent le seuil, mesurées par ce moteur', async ({ page }) => {
     /*
      * ⛔ **Deux défauts réels ont été trouvés ici par la mesure**, tous deux en
