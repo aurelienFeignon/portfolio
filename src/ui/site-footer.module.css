@@ -35,6 +35,18 @@
   font-size: var(--text-sm);
 }
 
+/* Sur mobile (maquette `Mobile`, P8-25) : les liens d'abord, la mention dessous. */
+@media (max-width: 59.999rem) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .links {
+    order: -1;
+  }
+}
+
 /*
  * Sur ordinateur, quand le panneau de lecture est une colonne fixe, le pied de
  * page devient son socle : même largeur, même bord gauche, sous lui. Sans cela,
@@ -110,4 +122,6 @@
   composes: tapTarget from './tap-target.module.css';
 
   color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
