@@ -36,7 +36,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 
 import { sourcesModulePlanPur, sourcesPlanGenere } from './scene-isolation-rules.mts'
-import { NEXT_DIR, firstVisitScripts, onDisk } from './first-visit-scripts.mts'
+import { NEXT_DIR, firstVisitScripts, gzipKilobytes, onDisk } from './first-visit-scripts.mts'
 
 const CHUNKS_DIR = join(NEXT_DIR, 'static', 'chunks')
 
@@ -114,8 +114,31 @@ if (porteurs.length === 0) {
 }
 
 console.log(`Témoin : le détecteur voit la scène dans ${porteurs.length} chunk(s) différé(s).`)
+
+/*
+ * P8-24 — le poids du chunk 3D, relevé à chaque build (`gzip -9`, comme `check-bundle-budget`) :
+ * jusqu'ici, seul un `make bundle` à la main le donnait (`performance-budget.md` §4.5). Le seuil
+ * bloquant de la Phase 8 (§4) est appliqué ici ; la cible n'est que rapportée.
+ */
+const CHUNK_3D_CIBLE_KO = 300
+const CHUNK_3D_BLOQUANT_KO = 350
+let chunk3dKo = 0
 for (const porteur of porteurs) {
-  console.log(`  ${porteur.script} — ${porteur.modules.length} module(s) 3D`)
+  const ko = gzipKilobytes(join(CHUNKS_DIR, porteur.script))
+  chunk3dKo += ko
+  console.log(
+    `  ${porteur.script} — ${porteur.modules.length} module(s) 3D — ${ko.toFixed(1)} Ko gzip`,
+  )
+}
+console.log(
+  `  Chunk 3D différé : ${chunk3dKo.toFixed(1)} Ko · cible ${CHUNK_3D_CIBLE_KO} Ko · bloquant ${CHUNK_3D_BLOQUANT_KO} Ko`,
+)
+if (chunk3dKo > CHUNK_3D_BLOQUANT_KO) {
+  console.error(
+    `✗ Chunk 3D : ${chunk3dKo.toFixed(1)} Ko gzip, au-delà du seuil bloquant de ${CHUNK_3D_BLOQUANT_KO} Ko.\n` +
+      `  Procédure : \`performance-budget.md\` §9.`,
+  )
+  process.exit(1)
 }
 
 /* ------------- 1 bis. la carte mère (P8-15i) : le plan est dans le chunk 3D, le module pur nulle part */
