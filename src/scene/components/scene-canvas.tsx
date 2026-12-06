@@ -16,6 +16,7 @@ import { type ComponentType, type RefObject, useState } from 'react'
 import { ACESFilmicToneMapping, SRGBColorSpace } from 'three'
 
 import type { Locale } from '@/i18n/locales'
+import type { Section } from '@/routing/sections'
 import type { Capability } from '@/scene/capability/resolve'
 import type { BoardTarget } from '@/scene/state/board-render/targets'
 import type { Rect } from '@/scene/state/camera-motion'
@@ -36,6 +37,7 @@ export default function SceneCanvas({
   free,
   visible,
   hovered,
+  hoveredSection,
   labelElements,
   labelZone,
   onHover,
@@ -53,6 +55,8 @@ export default function SceneCanvas({
   readonly visible: boolean
   /** La cible survolée de la carte (P8-15f), que `SceneMount` rattache à la route. */
   readonly hovered: BoardTarget | null
+  /** La section allumée : celle de la cible survolée, ou celle d'une carte du DOM (P8-20). */
+  readonly hoveredSection: Section | null
   /** Les étiquettes HTML de la carte, par identifiant, que la scène place à chaque image. */
   readonly labelElements: RefObject<LabelElements>
   /** Où les étiquettes peuvent se poser : hors du panneau, sous l'en-tête. */
@@ -166,6 +170,7 @@ export default function SceneCanvas({
             animated={ambient}
             locale={locale}
             hovered={hovered}
+            hoveredSection={hoveredSection}
             focus={state.focus}
             onHover={onHover}
             onSelect={onSelect}

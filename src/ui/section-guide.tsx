@@ -48,7 +48,11 @@ export function SectionGuide({
   return (
     <ul className={styles.list} role="list">
       {links.map(({ section, href }) => (
-        <li key={section} className={`${styles.card} ${styles[section] ?? ''}`}>
+        <li
+          key={section}
+          className={`${styles.card} ${styles[section] ?? ''}`}
+          data-scene-section={section}
+        >
           <h2 className={styles.title}>
             {/* Le carré de couleur de la section (D15) : décoratif, la couleur ne porte aucune
                 information que le titre ne dise déjà. */}

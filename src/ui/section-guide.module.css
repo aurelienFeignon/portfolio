@@ -44,6 +44,19 @@
   --color-accent: var(--color-amber);
 }
 
+/*
+ * Survol croisé (D15, P8-20) : la zone survolée DANS LA SCÈNE allume sa carte, comme le survol
+ * de la carte elle-même. La scène publie la section sur sa racine (`data-scene-hover-section`,
+ * `scene-mount.tsx`) ; `:has()` la lit d'ici, sans JavaScript dans les cartes.
+ */
+:global(:root:has([data-scene-hover-section='experiences']))
+  .card[data-scene-section='experiences'],
+:global(:root:has([data-scene-hover-section='projects'])) .card[data-scene-section='projects'],
+:global(:root:has([data-scene-hover-section='skills'])) .card[data-scene-section='skills'] {
+  border-color: var(--color-accent);
+  box-shadow: var(--glow-card);
+}
+
 .title {
   display: flex;
   align-items: center;
