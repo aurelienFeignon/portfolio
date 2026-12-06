@@ -72,7 +72,8 @@ export default async function ExperiencePage({ params }: EntityParams) {
   const messages = getMessages(locale)
   const facts = messages.experience.facts
   // L'expérience suivante, dans l'ordre de la page Expériences ; aucune après la dernière.
-  const following = all[all.findIndex((entry) => entry.slug === slug) + 1]
+  const index = all.findIndex((entry) => entry.slug === slug)
+  const following = index === -1 ? undefined : all[index + 1]
 
   return (
     <ReadingPanel
