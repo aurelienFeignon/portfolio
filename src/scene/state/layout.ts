@@ -42,6 +42,29 @@ export const TONES = [
 ] as const satisfies readonly (keyof typeof PALETTE)[]
 export type Tone = (typeof TONES)[number]
 
+/**
+ * D15 (P8-20) : la carte se colore par SECTION, plus par famille — Compétences en ambre, Projets
+ * en violet, Expériences en cyan, comme les cartes de navigation et la maquette `Main-anime`.
+ */
+export const SECTION_HEX = {
+  skills: PALETTE.amber,
+  projects: PALETTE.violet,
+  experiences: PALETTE.cyan,
+} as const
+
+/**
+ * La teinte d'une famille de compétences, dans la gamme ambre. Le plan garde son `tone` (indice
+ * de famille, `zones.ts`) ; seul le rendu le traduit. ⚠️ Hypothèse du constructeur (D15, à valider
+ * sur rendu) : cinq nuances distinctes pour que les familles restent lisibles entre elles.
+ */
+export const SKILL_TONE_HEX: Readonly<Record<Tone, string>> = {
+  cyan: PALETTE.amber,
+  violet: '#FCD34D',
+  sky: '#F59E0B',
+  amber: '#FB923C',
+  teal: '#FDE68A',
+}
+
 /* -------------------------------------------------------------------- caméras */
 
 export type ViewId = 'accueil' | 'experiences' | 'projets' | 'competences'

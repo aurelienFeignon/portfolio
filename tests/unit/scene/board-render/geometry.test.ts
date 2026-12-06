@@ -23,7 +23,7 @@ import {
   traceWidth,
   withJog,
 } from '@/scene/state/board-render/geometry'
-import { BOARD_DENSITY, BUS_WIRES, PALETTE, TONES } from '@/scene/state/layout'
+import { BOARD_DENSITY, BUS_WIRES, PALETTE, SKILL_TONE_HEX, TONES } from '@/scene/state/layout'
 
 const real = buildBoardFile(makeRealSizeBoard(), {
   locale: 'fr',
@@ -459,9 +459,9 @@ describe('instances', () => {
     ])
   })
 
-  it('les teintes des puces viennent du `tone` du plan', () => {
+  it('les teintes des puces viennent du `tone` du plan, en nuance ambre (D15)', () => {
     const chip = chips[0]!
-    const [r, g, b] = hexToLinear(PALETTE[chip.tone])
+    const [r, g, b] = hexToLinear(SKILL_TONE_HEX[chip.tone])
     expect([...full.chips.colors!.subarray(0, 3)]).toEqual([r, g, b].map(Math.fround))
   })
 
