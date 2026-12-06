@@ -81,6 +81,7 @@ export function SiteNav({
             <a
               className={styles.link}
               href={href}
+              data-scene-section={section}
               {...(section === current ? { 'aria-current': 'true' as const } : {})}
             >
               {messages.sections[section].name}
