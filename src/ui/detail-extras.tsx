@@ -35,6 +35,25 @@ export function DetailFigures({
   )
 }
 
+/**
+ * Les pastilles sous le titre d'une fiche (D15, P8-25, maquette `Augure`) : période, cadre, stack.
+ * Une liste : ce sont des repères énumérés, pas une phrase. Les vides sont écartés.
+ */
+export function DetailPills({ pills }: { readonly pills: readonly ReactNode[] }) {
+  const shown = pills.filter((pill) => pill !== null && pill !== undefined && pill !== '')
+  if (shown.length === 0) return null
+
+  return (
+    <ul className={styles.pills} role="list">
+      {shown.map((pill, index) => (
+        <li key={index} className={styles.pill}>
+          {pill}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export interface Journey {
   readonly title: string
   readonly summary: string

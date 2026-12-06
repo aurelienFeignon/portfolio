@@ -8,6 +8,34 @@
   font-size: var(--text-lg);
 }
 
+/* Les pastilles d'en-tête de fiche (P8-25) : en contour, comme la maquette. */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+}
+
+/* `DateRange` rend un paragraphe en chasse fixe : dans une pastille, il prend sa voix. */
+.pill > p {
+  font: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.pill > p span {
+  font-weight: inherit;
+}
+
 .figures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -78,14 +106,26 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   background: var(--color-panel);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
   counter-increment: step;
 }
 
 .step::before {
   content: counter(step) ' · ';
-  color: var(--color-accent);
+}
+
+/*
+ * La maquette (P8-25) met deux étapes en avant : la PREMIÈRE, d'où part l'idée, en cyan, et
+ * l'AVANT-DERNIÈRE, la décision humaine qui précède la mise en œuvre, en ambre. Lu par la
+ * position, sans champ de contenu : c'est la forme de tout parcours « proposer … décider, faire ».
+ */
+.step:first-child {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-panel));
+}
+
+.step:nth-last-child(2):not(:first-child) {
+  border-color: var(--color-amber);
+  background: color-mix(in srgb, var(--color-amber) 12%, var(--color-panel));
 }
 
 .themes {
@@ -103,12 +143,22 @@
 
 .themeTitle {
   margin: 0 0 var(--space-2);
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  color: var(--theme-tone, var(--color-accent));
+  font-size: var(--text-base);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+}
+
+/* Une teinte par thème, dans l'ordre de la maquette (P8-25) : cyan, violet, ambre, vert. */
+.theme:nth-child(4n + 2) {
+  --theme-tone: var(--color-violet-text);
+}
+
+.theme:nth-child(4n + 3) {
+  --theme-tone: var(--color-amber);
+}
+
+.theme:nth-child(4n + 4) {
+  --theme-tone: var(--color-green);
 }
 
 .themeItems {

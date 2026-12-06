@@ -2,11 +2,6 @@
  * Fiche d'une expérience (P4-04).
  */
 
-.where {
-  margin: 0;
-  font-size: var(--text-lg);
-}
-
 /* Un peu plus d'air avant chaque bloc que le `gap` du gabarit n'en donne. */
 .heading {
   margin: var(--space-4) 0 0;
