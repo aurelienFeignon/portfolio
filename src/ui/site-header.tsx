@@ -30,12 +30,24 @@
  * pas importer `routing` (`architecture.md` §1.2), et c'est ce qui le rend
  * testable sans rien savoir du routage.
  */
-import { type Locale } from '../i18n/locales.ts'
+import { LOCALE_NAMES, type Locale } from '../i18n/locales.ts'
 import { getMessages } from '../i18n/messages/index.ts'
 
 import { BrandMark } from './brand-mark'
 import styles from './site-header.module.css'
 import { SiteNav, type SectionLink, type SectionName } from './site-nav'
+
+/**
+ * Le lien vers l'autre langue (D15, P8-18) : l'ÉQUIVALENT DE L'ENDROIT, pas de la page. Le
+ * layout ne connaît que l'endroit (`place-layout.tsx`), et le savoir plus finement imposerait un
+ * composant client, donc du JavaScript sur toutes les routes (ADR-0010, contrainte 1). Depuis
+ * une fiche, il mène donc à la section dans l'autre langue ; le sélecteur du bas de la fiche
+ * (`LanguageSwitcher`) garde la cible exacte.
+ */
+export interface HeaderLanguage {
+  readonly locale: Locale
+  readonly href: string
+}
 
 /** Où se trouve le visiteur — une section, ou l'un des trois endroits qui n'en sont pas. */
 export type CurrentPlace = SectionName | 'home' | 'notFound' | 'contact' | 'privacy'
@@ -46,6 +58,7 @@ export function SiteHeader({
   resumeHref,
   links,
   current,
+  language,
 }: {
   readonly locale: Locale
   readonly homeHref: string
@@ -53,6 +66,7 @@ export function SiteHeader({
   readonly resumeHref: string
   readonly links: readonly SectionLink[]
   readonly current: CurrentPlace
+  readonly language: HeaderLanguage
 }) {
   const messages = getMessages(locale)
 
@@ -85,6 +99,17 @@ export function SiteHeader({
             ? {}
             : { current })}
         />
+        {/* « EN » à l'œil, « EN English » au lecteur d'écran : le nom accessible CONTIENT le
+            texte visible (WCAG 2.5.3). `lang` pour la prononciation, `hrefLang` pour la cible. */}
+        <a
+          className={styles.language}
+          href={language.href}
+          lang={language.locale}
+          hrefLang={language.locale}
+        >
+          {language.locale.toUpperCase()}{' '}
+          <span className={styles.languageName}>{LOCALE_NAMES[language.locale]}</span>
+        </a>
         <a
           className={styles.resume}
           href={resumeHref}
