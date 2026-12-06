@@ -43,7 +43,9 @@ export default async function ExperiencesPage({ params }: LocaleParams) {
   return (
     <ReadingPanel variant="aside" back={{ href: homePath(locale), label: messages.overview }}>
       <JsonLd data={breadcrumbStructuredData(locale, SECTION)} />
-      <h1 className={styles.title}>{messages.sections[SECTION].name}</h1>
+      <h1 className={styles.title} data-transition-title={SECTION}>
+        {messages.sections[SECTION].name}
+      </h1>
       <ExperienceList
         locale={locale}
         items={experiences.map((experience) => ({
