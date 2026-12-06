@@ -22,7 +22,7 @@
  * L'accueil sur ordinateur (D15, P8-25) : la scène est DÉCOUPÉE au cadre de droite
  * (`SceneFrame`, mêmes variables `--scene-frame-*`). `clip-path` découpe aussi le pointeur : hors
  * du cadre, ni survol ni clic n'atteignent la carte, et la présentation, à gauche, ne recouvre
- * jamais le WebGL. Le fond du cadre est celui des panneaux, sous le canvas transparent.
+ * jamais le WebGL. Sous le canvas transparent, c'est le halo du fond de page (`globals.css`).
  * Les étiquettes sont découpées de même : la caméra les pose dans le cadre, mais une étiquette
  * en bord de cadre ne doit pas déborder sur le texte.
  */
@@ -33,10 +33,6 @@
       var(--scene-frame-top) var(--scene-frame-right) var(--scene-frame-bottom)
         var(--scene-frame-left) round var(--radius-lg)
     );
-  }
-
-  :global(body:has([data-scene-frame])) .decor {
-    background: var(--color-panel);
   }
 }
 

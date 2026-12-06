@@ -93,7 +93,12 @@ export default async function HomePage({ params }: LocaleParams) {
         </li>
         <li>
           {/* Une icône, comme la maquette : le nom « GitHub » reste celui du lien (`aria-label`). */}
-          <a className={`${home.action} ${home.icon}`} href={PROFILES.github} rel="me" aria-label="GitHub">
+          <a
+            className={`${home.action} ${home.icon}`}
+            href={PROFILES.github}
+            rel="me"
+            aria-label="GitHub"
+          >
             <GitHubMark />
           </a>
         </li>
