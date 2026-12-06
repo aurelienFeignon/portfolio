@@ -30,6 +30,16 @@ describe('accès aux sections', () => {
     ).toEqual(LINKS.map(({ href }) => href))
   })
 
+  it('chaque carte porte sa section pour le survol croisé avec la scène (P8-20)', () => {
+    const { container } = render(<SectionGuide locale="fr" links={LINKS} />)
+
+    expect(
+      [...container.querySelectorAll('[data-scene-section]')].map((card) =>
+        card.getAttribute('data-scene-section'),
+      ),
+    ).toEqual(LINKS.map(({ section }) => section))
+  })
+
   it('dit ce que chaque section contient, plutôt que de la nommer seulement', () => {
     // C'est la seule chose que la navigation de l'en-tête ne fait pas, et donc
     // la raison d'être de ce composant.

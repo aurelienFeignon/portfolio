@@ -18,6 +18,7 @@ import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 
 import type { Locale } from '@/i18n/locales'
+import type { Section } from '@/routing/sections'
 import { type AmbientState, ambientFrame } from '@/scene/state/ambient-motion'
 import type { BoardFile } from '@/scene/state/board-render/file-format'
 import { isShape } from '@/scene/state/board-render/geometry'
@@ -27,7 +28,6 @@ import {
   type BoardTarget,
   CLICK_TOLERANCE_PX,
   hrefOf,
-  sectionOf,
   tap,
   targetKey,
 } from '@/scene/state/board-render/targets'
@@ -73,6 +73,8 @@ interface BoardSceneProps {
   readonly locale: Locale
   /** La cible survolée (ou touchée une fois), effacée par `SceneMount` à tout changement de route. */
   readonly hovered: BoardTarget | null
+  /** La section à allumer : celle de `hovered`, ou celle qu'un élément du DOM désigne (P8-20). */
+  readonly hoveredSection: Section | null
   readonly focus: SceneFocus
   readonly onHover: (target: BoardTarget | null) => void
   /** Le clic qui navigue : un chemin du site, à pousser dans le routeur. */
@@ -93,6 +95,7 @@ function BuiltBoardScene({
   animated,
   locale,
   hovered,
+  hoveredSection,
   focus,
   onHover,
   onSelect,
@@ -111,7 +114,6 @@ function BuiltBoardScene({
     invalidate()
   }, [built, relations, invalidate])
 
-  const hoveredSection = hovered === null ? null : sectionOf(hovered)
   // Le type du dernier appui : un `click` ne le porte pas partout (Safari).
   const pointerType = useRef('mouse')
   const hover = useHoverGate(hovered, onHover)
