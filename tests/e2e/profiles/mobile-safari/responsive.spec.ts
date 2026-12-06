@@ -45,16 +45,24 @@ test.describe('responsive — moteur mobile réel', () => {
       await page.goto(path)
       const langue = page.locator('header a[hreflang]')
       await expect(langue, path).toBeVisible()
-      // Une ligne : chaque enfant visible de la rangée commence à la même hauteur.
-      const hauts = await page.locator('header > div > *').evaluateAll((nodes) =>
-        nodes
+      // Une ligne : chaque enfant visible de la rangée a son centre à la même hauteur. Le
+      // message donne aussi les largeurs : un échec dit de combien la ligne déborde.
+      const { centres, largeurs, place } = await page.locator('header > div').evaluate((rangee) => {
+        const boites = [...rangee.children]
           .map((node) => node.getBoundingClientRect())
           .filter((box) => box.width > 0 && box.height > 0)
-          .map((box) => Math.round(box.top + box.height / 2)),
-      )
+        const style = getComputedStyle(rangee)
+        return {
+          centres: boites.map((box) => Math.round(box.top + box.height / 2)),
+          largeurs: boites.map((box) => Math.round(box.width)),
+          place: Math.round(
+            rangee.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+          ),
+        }
+      })
       expect(
-        Math.max(...hauts) - Math.min(...hauts),
-        `${path} : ${hauts.join(', ')}`,
+        Math.max(...centres) - Math.min(...centres),
+        `${path} : centres ${centres.join(', ')} ; largeurs ${largeurs.join(' + ')} sur ${place} px`,
       ).toBeLessThanOrEqual(4)
     }
   })
