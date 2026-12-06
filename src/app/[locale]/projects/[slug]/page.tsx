@@ -26,9 +26,11 @@ import { getMessages } from '@/i18n/messages'
 import { sectionPath, type PageLocation } from '@/routing/paths'
 import links from '@/ui/accent-link.module.css'
 import { DateRange } from '@/ui/date-range'
+import { DetailAchievements, DetailFigures, DetailJourney } from '@/ui/detail-extras'
 import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import { Prose } from '@/ui/mdx/prose'
+import extras from '@/ui/detail-extras.module.css'
 import page from '@/ui/page.module.css'
 import { TechnologySection } from '@/ui/technology-section'
 import { ReadingPanel } from '@/ui/reading-panel'
@@ -89,6 +91,18 @@ export default async function ProjectPage({ params }: EntityParams) {
       <h1 className={page.title}>{project.title}</h1>
       <p className={styles.summary}>{project.summary}</p>
       <DateRange locale={locale} startedAt={project.startedAt} endedAt={project.endedAt} />
+
+      {/* Les blocs facultatifs de la refonte (D15, P8-22) : rien n'est rendu sans le champ. */}
+      <DetailFigures figures={project.figures} />
+      <DetailJourney journey={project.journey} id="journey" />
+      {project.achievements && (
+        <section aria-labelledby="achievements">
+          <h2 className={extras.heading} id="achievements">
+            {messages.experience.highlights}
+          </h2>
+          <DetailAchievements themes={project.achievements} />
+        </section>
+      )}
 
       {project.links?.repository && (
         <p className={styles.repository}>
