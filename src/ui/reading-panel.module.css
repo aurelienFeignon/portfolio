@@ -223,6 +223,20 @@
     top: calc(var(--header-h) + var(--space-6));
   }
 
+  /*
+   * Le panneau est empilé au-dessus de la scène (voir `scene-mount.module.css`) : au droit du
+   * cadre, il laisse passer le pointeur jusqu'à la carte. Le contenu, lui, le reprend.
+   */
+  .withSide,
+  .side {
+    pointer-events: none;
+  }
+
+  .body,
+  .side > :not([data-scene-frame]) {
+    pointer-events: auto;
+  }
+
   .frameInline {
     display: block;
     aspect-ratio: 3 / 2;
