@@ -18,7 +18,15 @@ import type { BoardPlan } from '../board/plan.ts'
 import type { Vec2 } from '../plane.ts'
 import type { BusJog, Timeline } from '../board/timeline.ts'
 import type { Route } from '../board/traces.ts'
-import { BOARD_DENSITY, BUS_WIRES, type DensityTier, PALETTE, type Tone, TONES } from '../layout.ts'
+import {
+  BOARD_DENSITY,
+  BUS_WIRES,
+  type DensityTier,
+  SECTION_HEX,
+  SKILL_TONE_HEX,
+  type Tone,
+  TONES,
+} from '../layout.ts'
 import { dedupe, edgeLength, POINT_TOLERANCE, pointSegmentDistance, samePoint } from './polyline.ts'
 
 /* ------------------------------------------------------------------ rubans */
@@ -315,6 +323,17 @@ export function routeTones(plan: BoardPlan): readonly Tone[] {
   )
 }
 
+/**
+ * La couleur de chaque route (D15, P8-20) : cyan pour une prise au bus des expériences, la
+ * nuance ambre de la famille pour une liaison ou un tronc de compétences.
+ */
+export function routeColors(plan: BoardPlan): readonly string[] {
+  const tones = routeTones(plan)
+  return plan.traces.routes.map((route, i) =>
+    route.busLink ? SECTION_HEX.experiences : SKILL_TONE_HEX[tones[i]!],
+  )
+}
+
 /* ---------------------------------------------------------------- instances */
 
 /**
@@ -494,7 +513,7 @@ export function instances(plan: BoardPlan, tier: DensityTier): BoardInstances {
 
   for (const chip of plan.zones.flatMap((z) => z.chips)) {
     const [x, z] = chip.center
-    const tone = hexToLinear(PALETTE[chip.tone])
+    const tone = hexToLinear(SKILL_TONE_HEX[chip.tone])
     w.chips.add(x, chip.height / 2, z, chip.size, chip.height, chip.size, 0, tone)
     addPins(w.chipPins, chip.center, chip.size, DIM.chipPin, 3)
     // La diode : au coin avant gauche du dessus, celui que la caméra voit.
@@ -513,10 +532,7 @@ export function instances(plan: BoardPlan, tier: DensityTier): BoardInstances {
     const lidSize = cpu.size * DIM.lid
     w.lids.add(x, body + lid / 2, z, lidSize, lid, lidSize)
     addPins(w.processorPins, cpu.center, cpu.size, DIM.cpuPin, 6)
-    const glow = scaled(
-      hexToLinear(cpu.primary ? PALETTE.violet : PALETTE.sky),
-      cpu.primary ? 1 : 0.55,
-    )
+    const glow = scaled(hexToLinear(SECTION_HEX.projects), cpu.primary ? 1 : 0.55)
     const g = cpu.size * DIM.cpuGlow
     w.glows.add(x, 0.003, z, g, 1, g, 0, glow)
   }
@@ -575,7 +591,7 @@ export function instances(plan: BoardPlan, tier: DensityTier): BoardInstances {
   const sides = yearSides(plan.timeline)
   plan.timeline.milestones.forEach((m, i) => {
     const active = plan.timeline.segments.find((s) => s.startYear <= m.year && m.year <= s.endYear)
-    const color = hexToLinear(active ? PALETTE[active.tone] : IDLE_HEX)
+    const color = hexToLinear(active ? SECTION_HEX.experiences : IDLE_HEX)
     const [x, z0] = m.at
     const z = z0 + sides[i]! * DIM.milestone.offset
     const d = DIM.milestone
