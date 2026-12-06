@@ -21,8 +21,8 @@ import { SceneMount } from '@/scene/components/scene-mount'
 import boardLabelsEn from '@/scene/generated/board-labels.en.json'
 import boardLabelsFr from '@/scene/generated/board-labels.fr.json'
 import type { BoardContentLabels, BoardLabels } from '@/scene/state/board-render/labels'
+import { SITE_ICONS, SITE_VIEWPORT } from '../site-icons'
 import { getSiteUrl } from '@/seo/site-url'
-import { BRAND } from '@/ui/brand-palette'
 import { fontVariables } from '@/ui/fonts'
 import { SiteFooter } from '@/ui/site-footer'
 
@@ -84,28 +84,11 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
      */
     metadataBase: getSiteUrl(),
     title: { template: site.titleTemplate, default: site.name },
-    /*
-     * Le logo « terminal » (D15, P8-17), fichiers statiques de `public/` : l'`.ico` porte
-     * 16, 32 et 48 px (en 16 px, une version simplifiée, `›` et le curseur), le SVG sert les
-     * navigateurs qui le lisent. Ils remplacent l'icône générée « AF » (`app/icon.tsx`), et
-     * `/favicon.ico` nu cesse d'être une 404 (arbitrage 5 de P4-08, `phase-4-log.md` : sa
-     * raison, « une copie figée de l'icône générée », tombe avec l'icône générée).
-     */
-    icons: {
-      icon: [
-        { url: '/favicon.ico', sizes: '48x48' },
-        { url: '/favicon.svg', type: 'image/svg+xml' },
-      ],
-      apple: '/apple-touch-icon.png',
-    },
-    manifest: '/site.webmanifest',
+    ...SITE_ICONS,
   }
 }
 
-/** La barre d'adresse des navigateurs mobiles prend le fond du site (D15). */
-export const viewport: Viewport = {
-  themeColor: BRAND.background,
-}
+export const viewport: Viewport = SITE_VIEWPORT
 
 /**
  * Les noms issus du contenu, **gravés au build** par `make board` (P10-06).

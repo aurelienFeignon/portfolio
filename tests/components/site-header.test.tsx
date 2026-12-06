@@ -12,7 +12,7 @@
  * la prop de la navigation — `'home'` n'étant pas une section, il ne lui est pas
  * transmis.
  */
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { makeSectionLinks } from '../fixtures/builders/navigation'
@@ -27,10 +27,10 @@ function renderHeader(props: Partial<Parameters<typeof SiteHeader>[0]> = {}) {
 }
 
 /**
- * Le nom accessible de la marque est le nom, et rien d'autre : le logo « terminal » (D15)
- * est décoratif, il n'y ajoute rien. Le monogramme « AF », qui s'y ajoutait, est retiré.
+ * Le nom accessible de la marque : le logo « terminal » (D15), une image du texte « af »,
+ * puis le nom (l’espace entre les deux dépend du moteur qui calcule le nom). Tout ce qui se voit est dans le nom, logo compris (WCAG 2.5.3).
  */
-const MARQUE = /^Aurélien Feignon$/
+const MARQUE = /^af ?Aurélien Feignon$/
 
 describe('en-tête du site', () => {
   it('est le point de repère de bannière, et contient la navigation', () => {
@@ -46,17 +46,16 @@ describe('en-tête du site', () => {
   it('porte la marque, qui ramène à l’accueil de la locale', () => {
     renderHeader()
 
-    // Le texte visible EST le nom accessible : pas d'`aria-label` qui le
+    // Le texte visible EST le nom accessible : pas d'`aria-label` sur le lien qui le
     // remplacerait, ce que WCAG 2.5.3 (« label in name ») interdit.
     expect(screen.getByRole('link', { name: MARQUE })).toHaveAttribute('href', '/fr')
   })
 
-  it('porte le logo comme décoration, hors de l’arbre d’accessibilité', () => {
+  it('nomme le logo « af », le texte qu’il dessine (commande vocale sur téléphone)', () => {
     renderHeader()
 
-    const logo = screen.getByRole('link', { name: MARQUE }).querySelector('svg')
-    expect(logo).not.toBeNull()
-    expect(logo).toHaveAttribute('aria-hidden', 'true')
+    const link = screen.getByRole('link', { name: MARQUE })
+    expect(within(link).getByRole('img', { name: 'af' })).toBeInTheDocument()
   })
 
   it('suit la locale sans traduire la marque, qui est un nom propre', () => {

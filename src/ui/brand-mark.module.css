@@ -20,17 +20,20 @@
 
 .cursor {
   fill: var(--color-accent);
-  animation: blink 1.1s linear infinite;
+  /* Quatre clignements (4,4 s), puis allumé : un clignement de plus de 5 s exigerait un
+     bouton pour l'arrêter (WCAG 2.2.2). */
+  animation: blink 1.1s linear 4 forwards;
 }
 
 @keyframes blink {
   0%,
-  62% {
+  62%,
+  100% {
     opacity: 1;
   }
 
   63%,
-  100% {
+  99% {
     opacity: 0;
   }
 }

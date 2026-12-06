@@ -62,10 +62,10 @@ export function SiteHeader({
           href={homeHref}
           {...(current === 'home' ? { 'aria-current': 'page' as const } : {})}
         >
-          {/* ⭐ Le logo « terminal » (D15, P8-17) est décoratif ; le nom du lien est le
-              texte qui le suit. Sur un téléphone, le logo tient seul la place et le nom
-              reste dans le nom ACCESSIBLE du lien — masqué à l'œil, jamais retiré (P8-05).
-              Le logo ne portant aucun texte, rien de visible ne manque au nom (WCAG 2.5.3). */}
+          {/* ⭐ Le logo « terminal » (D15, P8-17) se nomme « af », ce qu'il montre ; le nom
+              du lien est donc « af Aurélien Feignon ». Sur un téléphone, le logo tient seul
+              la place et le nom reste dans le nom ACCESSIBLE du lien — masqué à l'œil,
+              jamais retiré (P8-05). Le texte visible, logo compris, est dans le nom (WCAG 2.5.3). */}
           <BrandMark />
           <span className={styles.name}>{messages.site.name}</span>
         </a>

@@ -2,16 +2,18 @@ import styles from './brand-mark.module.css'
 
 /**
  * Le logo « terminal » `› af ▌` (D15, P8-17), en tracés : aucune police, donc
- * le même dessin partout. Décoratif (`aria-hidden`) : le lien qui le porte a
- * son nom en texte, à côté.
+ * le même dessin partout. C'est une image de TEXTE : elle porte son nom, « af »,
+ * pour que la commande vocale « cliquer af » trouve le lien sur un téléphone, où
+ * le logo est seul visible (WCAG 2.5.3, « label in name »).
  *
  * Les couleurs viennent des tokens par les classes, jamais d'attributs en dur
- * (ADR-0010). Le curseur clignote, et se fige sous `prefers-reduced-motion`.
+ * (ADR-0010). Le curseur clignote quatre fois au chargement (moins de 5 s, WCAG
+ * 2.2.2) puis reste allumé, et ne bouge pas du tout sous `prefers-reduced-motion`.
  * Source : dossier de passation des maquettes, `logo/logo-mark.svg`.
  */
 export function BrandMark() {
   return (
-    <svg className={styles.mark} aria-hidden="true" focusable="false" viewBox="2 17 58 30">
+    <svg className={styles.mark} role="img" aria-label="af" focusable="false" viewBox="2 17 58 30">
       <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5">
         <path className={styles.prompt} d="M6 29.5 L13 36 L6 42.5" />
         <ellipse className={styles.letters} cx="23" cy="36" rx="6" ry="6.5" />
