@@ -6,6 +6,7 @@ import { z } from 'zod'
 import {
   PERIOD_ORDER_ERROR,
   isPeriodOrdered,
+  detailExtrasShape,
   isoDateSchema,
   nonEmptyTextSchema,
   slugSchema,
@@ -28,5 +29,6 @@ export const experienceFrontmatterSchema = z
      * contrainte technique.
      */
     highlights: z.array(nonEmptyTextSchema).min(1, 'doit citer au moins une réalisation'),
+    ...detailExtrasShape,
   })
   .refine(isPeriodOrdered, PERIOD_ORDER_ERROR)

@@ -103,6 +103,42 @@ export function compareAtCommonPrecision(a: string, b: string): number {
 export const nonEmptyTextSchema = z.string().trim().min(1, 'ne peut pas être vide')
 
 /**
+ * Les champs **facultatifs** des fiches de la refonte (D15, P8-22), sur le modèle de
+ * `maquettes/Augure.dc.html`. Une fiche qui n'en porte aucun garde sa forme d'avant ; leur
+ * texte est celui de l'utilisateur (son CV, ou validé par lui).
+ *
+ * - `tagline` : la ligne sous le titre (« Porteur du projet · plateforme prédictive… »).
+ * - `figures` : jusqu'à quatre chiffres, valeur et libellé déjà écrits dans la langue du fichier.
+ * - `journey` : un parcours en étapes ordonnées, avec son titre et un paragraphe.
+ * - `achievements` : les réalisations regroupées par thème ; elles remplacent alors
+ *   `highlights` à l'affichage.
+ */
+export const detailExtrasShape = {
+  tagline: nonEmptyTextSchema.optional(),
+  figures: z
+    .array(z.strictObject({ value: nonEmptyTextSchema, label: nonEmptyTextSchema }))
+    .min(1)
+    .max(4, 'au plus quatre chiffres, comme la maquette')
+    .optional(),
+  journey: z
+    .strictObject({
+      title: nonEmptyTextSchema,
+      summary: nonEmptyTextSchema,
+      steps: z.array(nonEmptyTextSchema).min(2, 'un parcours a au moins deux étapes'),
+    })
+    .optional(),
+  achievements: z
+    .array(
+      z.strictObject({
+        theme: nonEmptyTextSchema,
+        items: z.array(nonEmptyTextSchema).min(1, 'un thème cite au moins une réalisation'),
+      }),
+    )
+    .min(1)
+    .optional(),
+}
+
+/**
  * Références vers des compétences (`Skill.slug`). L'existence réelle de chaque
  * référence est vérifiée ailleurs (P2-07) : un schéma ne voit qu'un fichier à la
  * fois et ne peut pas savoir ce qui existe autour de lui.

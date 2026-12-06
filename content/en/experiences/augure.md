@@ -46,6 +46,44 @@ highlights:
   - "Security and multi-tenancy: least-privilege PostgreSQL role separation, JWT and Argon2, inter-service HMAC, per-organisation and per-role resource visibility."
   - "Reliability and operations: backtesting engine and rolling indicators, proven backup and restore chain, Grafana observability."
   - Continuous integration on a self-hosted runner, unified Vitest and pytest test gate, 214 versioned migrations.
+tagline: Project lead · real-time predictive platform
+figures:
+  - value: '~30'
+    label: RabbitMQ workers
+  - value: '27'
+    label: assistant tools
+  - value: '169'
+    label: architecture decisions
+  - value: '~3,000'
+    label: automated tests
+journey:
+  title: The life of a hypothesis
+  summary: "Agents propose new features, horizons or architectures. Each idea goes through a devil's advocate, a GPU budget and an evaluation, then a human decides whether it moves to paper trading."
+  steps:
+    - Hypothesis agent
+    - Devil's advocate
+    - GPU budget
+    - Training
+    - Evaluation agent
+    - Human approval
+    - Paper trading
+achievements:
+  - theme: AI & agents
+    items:
+      - "Embedded agentic assistant: tool-calling over 27 tools, streaming; each tool enforces user permissions"
+      - "Multi-provider, model selected dynamically: Anthropic, OpenAI, Gemini, Ollama or self-hosted bonsai"
+  - theme: Architecture
+    items:
+      - "Event-driven: ~30 RabbitMQ workers, dead-letter queues, idempotent retries, live WebSocket tracking"
+      - "Architecture RFC (169 tracked decisions), typed Prisma → Pydantic contracts checked in CI"
+  - theme: ML & data
+    items:
+      - "TensorFlow/Keras, XGBoost, NVIDIA Triton inference; rolling KPIs, prediction vs actual (4 windows × 14 metrics)"
+      - "RSS ingestion: embeddings in pgvector, only new articles summarised; Gemini 3 Flash compared with bonsai"
+  - theme: Quality & security
+    items:
+      - "~3,000 tests (Vitest + Pytest), isolated environments, mutation testing"
+      - "Encrypted keys, SSRF protection, JWT + Argon2, least-privilege PostgreSQL roles"
 ---
 
 Augure is a real-time predictive platform: a TypeScript and Python monorepo of 48
