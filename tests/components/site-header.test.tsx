@@ -22,7 +22,14 @@ const LINKS = makeSectionLinks()
 
 function renderHeader(props: Partial<Parameters<typeof SiteHeader>[0]> = {}) {
   return render(
-    <SiteHeader locale="fr" homeHref="/fr" links={LINKS} current="projects" {...props} />,
+    <SiteHeader
+      locale="fr"
+      homeHref="/fr"
+      resumeHref="/fr/contact"
+      links={LINKS}
+      current="projects"
+      {...props}
+    />,
   )
 }
 
@@ -56,7 +63,15 @@ describe('en-tête du site', () => {
   })
 
   it('suit la locale sans traduire la marque, qui est un nom propre', () => {
-    render(<SiteHeader locale="en" homeHref="/en" links={makeSectionLinks('en')} current="home" />)
+    render(
+      <SiteHeader
+        locale="en"
+        homeHref="/en"
+        resumeHref="/en/contact"
+        links={makeSectionLinks('en')}
+        current="home"
+      />,
+    )
 
     expect(screen.getByRole('link', { name: MARQUE })).toHaveAttribute('href', '/en')
   })
@@ -81,5 +96,22 @@ describe('en-tête du site', () => {
       'true',
     )
     expect(screen.getByRole('link', { name: MARQUE })).not.toHaveAttribute('aria-current')
+  })
+
+  it('porte le bouton du CV, qui mène à la page de contact (D15)', () => {
+    renderHeader()
+
+    const resume = screen.getByRole('link', { name: 'Recevoir le CV' })
+    expect(resume).toHaveAttribute('href', '/fr/contact')
+    expect(resume).not.toHaveAttribute('aria-current')
+  })
+
+  it('marque le bouton du CV sur la page de contact', () => {
+    renderHeader({ current: 'contact' })
+
+    expect(screen.getByRole('link', { name: 'Recevoir le CV' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
   })
 })

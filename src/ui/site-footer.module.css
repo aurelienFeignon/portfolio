@@ -7,7 +7,7 @@
  * le rapport est **7,7:1**, pas 8,8:1. Les deux valeurs sont notées à la source,
  * parce qu'un token de couleur n'a pas *un* contraste — il en a un par fond.
  *
- * La taille est portée par `.note` et non par `.inner` : `<small>` réduit déjà
+ * La taille est portée par `.note` et `.links`, jamais par `.inner` : `<small>` réduit déjà
  * la taille héritée, et deux réductions successives donnaient ~11,7 px.
  */
 
@@ -22,8 +22,17 @@
 .inner {
   composes: container from './container.module.css';
 
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
   padding-block: var(--space-6);
   color: var(--color-text-muted);
+}
+
+.note {
+  font-size: var(--text-sm);
 }
 
 /*
@@ -51,16 +60,40 @@
   }
 
   :global(body:has([data-reading-panel='aside'])) .inner {
-    padding-block: var(--space-3);
+    row-gap: 0;
+    padding-block: var(--space-2);
     padding-inline: var(--space-6);
   }
 }
 
-.note {
+/*
+ * ⚠️ Socle du panneau : sa hauteur doit tenir dans `--footer-h`, que le panneau réserve. Le
+ * panneau le plus étroit (24rem) met la mention et les liens sur deux lignes ; à la souris,
+ * des liens à la hauteur du texte (la cible tactile n'a pas lieu d'être) les y font tenir.
+ */
+@media (min-width: 60rem) and (pointer: fine) {
+  :global(body:has([data-reading-panel='aside'])) .link {
+    min-height: auto;
+  }
+}
+
+.links {
+  composes: bareList from './bare-list.module.css';
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
   font-size: var(--text-sm);
 }
 
-/* Le lien de confidentialité (P10-18) : une cible tactile, comme tout lien du site. */
+/* Le lien du CV : l'en-tête le porte au-delà de 34rem (`site-header.module.css`). */
+@media (min-width: 34rem) {
+  .phoneOnly {
+    display: none;
+  }
+}
+
+/* Les liens du pied de page : une cible tactile, comme tout lien du site. */
 .link {
   composes: tapTarget from './tap-target.module.css';
 

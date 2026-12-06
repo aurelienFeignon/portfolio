@@ -322,6 +322,10 @@ test.describe('accessibilité — le parcours au clavier', () => {
 
     for (let index = 0; index < count; index += 1) {
       const element = focusable.nth(index)
+      // Un élément non rendu (`display: none`, comme le lien du CV du pied de page, réservé au
+      // téléphone) ne reçoit pas le focus : la tabulation ne l'atteint pas, rien à indiquer.
+      if (!(await element.isVisible())) continue
+
       const styleOf = () =>
         element.evaluate((node) => {
           const style = getComputedStyle(node)
