@@ -76,7 +76,7 @@ describe('accueil', () => {
     const site = nodeOfType(document['@graph'], 'WebSite')
 
     expect(person['description']).not.toBe(site['description'])
-    expect(person['description']).toContain('temps réel')
+    expect(person['description']).toContain('IA appliquée')
   })
 
   it('rattache la personne aux profils de la source unique', async () => {

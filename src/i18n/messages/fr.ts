@@ -87,7 +87,7 @@ export const fr = {
      * `content/`, et le type manquant devra exister.
      */
     intro:
-      'Développeur Full Stack spécialisé dans les architectures temps réel et les systèmes distribués, avec une pratique de la mise en production de pipelines ML (Python/TensorFlow) et de fonctionnalités agentiques LLM (tool-calling, multi-fournisseurs). J’interviens de la conception architecturale à l’exploitation, avec un fort focus fiabilité, traçabilité et performance.',
+      'Développeur Full Stack orienté IA appliquée, 5 ans d’expérience. Je mets des LLM en production avec les garde-fous qui vont avec : tool-calling, multi-fournisseurs, évaluation, budget et validation humaine. Chez EVEA Conseil depuis 2021 (Symfony, React, 100 % télétravail) et porteur d’Augure, plateforme prédictive multi-agents.',
     /**
      * Intitulé de poste, émis par le `Person` des données structurées (P4-09).
      *
@@ -116,6 +116,24 @@ export const fr = {
      * ou une barre verticale. Le nom, lui, est un nom propre et ne bouge pas.
      */
     titleTemplate: '%s — Aurélien Feignon',
+  },
+
+  /**
+   * L'accueil de la refonte (D15, P8-19), d'après `maquettes/Main.dc.html`.
+   *
+   * ⭐ Les chiffres clés sont ceux du CV de l'utilisateur, confirmés par lui (D15). Leurs
+   * valeurs, communes aux deux langues, vivent dans `src/app/[locale]/(home)/key-figures.ts` ;
+   * ici, le libellé et, s'il y a lieu, le gabarit d'affichage (`{n}`, la valeur formatée selon
+   * la locale). Sans gabarit, le nombre seul.
+   */
+  home: {
+    eyebrow: 'Développeur Full Stack · Agents LLM',
+    figures: {
+      years: { label: 'en production', template: '{n} ans' },
+      askorUsers: { label: 'utilisateurs Askor', template: '+{n}' },
+      agentTools: { label: 'outils agentiques' },
+      tests: { label: 'tests automatisés' },
+    },
   },
 
   sections: {

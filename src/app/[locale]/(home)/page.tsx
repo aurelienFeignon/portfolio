@@ -24,8 +24,9 @@ import type { Metadata } from 'next'
 import { contentRepository } from '@/content/repository'
 import { LOCALES } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
-import type { PageLocation } from '@/routing/paths'
+import { contactPath, type PageLocation } from '@/routing/paths'
 import { pageMetadata } from '@/seo/metadata'
+import { PROFILES } from '@/seo/profiles'
 import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import { SectionGuide } from '@/ui/section-guide'
@@ -34,6 +35,9 @@ import { languageOptions } from '../language-options'
 import { readLocale, type LocaleParams } from '../locale-param'
 import { sectionLinks } from '../section-links'
 import { homeStructuredData } from '../structured-data'
+
+import home from './home.module.css'
+import { formatKeyFigure, KEY_FIGURES } from './key-figures'
 
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
@@ -68,9 +72,42 @@ export default async function HomePage({ params }: LocaleParams) {
           seule la page sait qu'elle est l'accueil, et c'est le seul endroit qui
           les porte. */}
       <JsonLd data={structuredData} />
-      <p className={page.eyebrow}>{messages.site.jobTitle}</p>
-      <h1 className={page.display}>{messages.site.name}</h1>
-      <p className={lead.lead}>{messages.site.intro}</p>
+      <div className={home.intro}>
+        <p className={page.eyebrow}>{messages.home.eyebrow}</p>
+        <h1 className={page.display}>{messages.site.name}</h1>
+        <p className={lead.lead}>{messages.site.intro}</p>
+      </div>
+
+      {/* Les liens principaux (D15) : le CV, que la page de contact envoie, puis les profils. */}
+      <ul className={home.actions} role="list">
+        <li>
+          <a className={`${home.action} ${home.primary}`} href={contactPath(locale)}>
+            {messages.nav.resume.lead} {messages.nav.resume.short}
+          </a>
+        </li>
+        <li>
+          <a className={home.action} href={PROFILES.linkedin} rel="me">
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a className={home.action} href={PROFILES.github} rel="me">
+            GitHub
+          </a>
+        </li>
+      </ul>
+
+      <dl className={home.figures}>
+        {KEY_FIGURES.map((figure) => {
+          const text = messages.home.figures[figure.key]
+          return (
+            <div key={figure.key} className={home.figure}>
+              <dt className={home.figureLabel}>{text.label}</dt>
+              <dd className={home.figureValue}>{formatKeyFigure(locale, figure, text)}</dd>
+            </div>
+          )
+        })}
+      </dl>
 
       <SectionGuide locale={locale} links={sectionLinks(locale)} />
 

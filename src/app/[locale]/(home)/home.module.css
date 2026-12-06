@@ -1,0 +1,96 @@
+/*
+ * L'accueil de la refonte (D15, P8-19), d'après `maquettes/Main.dc.html` : surtitre, nom,
+ * accroche, liens principaux, chiffres clés, cartes de section. Le rythme vertical vient du
+ * panneau de lecture ; ce fichier ne porte que ce qui est propre à l'accueil.
+ */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Les liens principaux : le CV en plein cyan, les profils en contour. */
+.actions {
+  composes: bareList from '../../../ui/bare-list.module.css';
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.action {
+  composes: tapTarget from '../../../ui/tap-target.module.css';
+
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-6);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.action:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/*
+ * Posée AVEC `.action` dans le JSX, pas par `composes: action` : la composition n'est pas
+ * transitive au build, et le `tapTarget` qu'`action` compose se perdait (cible de 2,75 rem
+ * manquée, e2e « responsive » de #135).
+ */
+.primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.primary:hover {
+  color: var(--color-background);
+  text-decoration: underline;
+}
+
+/*
+ * Les chiffres clés : quatre tuiles, valeur en chasse fixe au-dessus de son libellé. Le
+ * `<dt>` précède le `<dd>` dans le document (l'ordre que lit un lecteur d'écran : « en
+ * production, 5 ans ») ; `column-reverse` met la valeur en haut à l'œil, comme la maquette.
+ */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+@media (min-width: 30rem) {
+  .figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.figure {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+
+.figureLabel {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.figureValue {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  white-space: nowrap;
+}

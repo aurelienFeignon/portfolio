@@ -19,7 +19,8 @@
   composes: bareList from './bare-list.module.css';
 
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  /* Trois cartes côte à côte dans le panneau de l'accueil (D15), comme la maquette. */
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: var(--space-3);
 }
 
@@ -27,12 +28,37 @@
   composes: surface from './surface.module.css';
 
   padding: var(--space-3) var(--space-4);
+  background: var(--color-panel);
+}
+
+/*
+ * Un accent par section (D15). Expériences garde le cyan du site (pas de classe) ; Projets et
+ * Compétences redéfinissent `--color-accent`, que la bordure au survol (`surface`), le lien
+ * (`accentLink`) et le carré lisent déjà. Le violet est le ton clair, lisible en texte.
+ */
+.projects {
+  --color-accent: var(--color-violet-text);
+}
+
+.skills {
+  --color-accent: var(--color-amber);
 }
 
 .title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0 0 var(--space-1);
   font-size: var(--text-base);
   font-weight: 600;
+}
+
+.marker {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--color-accent);
 }
 
 .link {
@@ -42,4 +68,5 @@
 .description {
   margin: 0;
   color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
