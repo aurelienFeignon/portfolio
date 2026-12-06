@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# N'autorise 80/443 sur l'origine que depuis les plages publiées par Cloudflare.
+# N'autorise 80/tcp, 443/tcp et 443/udp (HTTP/3) sur l'origine que depuis les
+# plages publiées par Cloudflare.
 #
 # Pourquoi : le proxy Cloudflare ne protège que le trafic qui passe par lui. Tant
 # que l'origine répond à tout le monde, il suffit de connaître son IP pour
@@ -23,13 +24,27 @@
 #
 # Le port 22 n'est JAMAIS touché : le déploiement part des runners GitHub, dont
 # les adresses changent à chaque exécution (voir README §6.1). Ce script ne
-# filtre que 80 et 443, et uniquement pour le trafic destiné aux conteneurs.
+# filtre que 80/tcp, 443/tcp et 443/udp (HTTP/3), et uniquement le trafic ROUTÉ
+# (chaîne FORWARD, donc DOCKER-USER) : celui des conteneurs, mais aussi tout ce que
+# l'hôte routerait d'une autre interface (VPN, VM) vers ces ports. Ce trafic-là
+# serait filtré lui aussi, ce qui se verrait aussitôt ; le VPS n'en route aucun.
 #
-# L'accroche est bornée à l'interface publique (`-i $IFACE`), et ce n'est pas
-# facultatif : sans elle, la règle filtre aussi la SORTIE des conteneurs vers
-# :80/:443 (source 172.x, hors plages Cloudflare → DROP), ce qui coupe tout
-# HTTPS sortant, renouvellement ACME de Caddy compris (constaté le 2026-10-25).
-# Le challenge ACME entrant, lui, arrive par Cloudflare.
+# La SORTIE des conteneurs est exemptée, juste avant le DROP final (`-i docker0`,
+# `-i br-+` : les ponts Docker), et ce n'est pas facultatif. Sans cette
+# exemption, la règle filtre aussi les connexions des conteneurs vers :80/:443
+# (source 172.x, hors plages Cloudflare → DROP), ce qui coupe tout HTTPS sortant,
+# renouvellement ACME de Caddy compris (constaté le 2026-10-25). Le challenge
+# ACME entrant, lui, arrive par Cloudflare.
+# Tout ce qui n'entre PAS par un pont Docker est filtré, quels que soient
+# l'interface et le chemin (README §6.3).
+# ⛔ `br-+` désigne TOUTE interface dont le nom commence par `br-`. Un pont qui
+# n'est pas de Docker (`br-ext`, `br-public` d'un netplan) serait exempté, et
+# l'origine grande ouverte, sans erreur. Les ponts de Docker se nomment
+# `br-<12 caractères hexadécimaux>` : tout autre `br-*` présent est rejeté AVANT
+# l'exemption (sauf Cloudflare), et `--check` le vérifie.
+# ⚠️ Un pont nommé à la main (`com.docker.network.bridge.name`) n'est pas
+# exempté : la sortie de ses conteneurs vers :80/:443 serait rejetée, ce qui se
+# voit tout de suite, au lieu d'ouvrir l'origine sans bruit.
 #
 # Usage :
 #   sudo ./sync-cloudflare-origin-firewall.sh --apply     récupère les plages, applique, mémorise
@@ -47,16 +62,38 @@ MODE="${1:---check}"
 STATE_V4=/srv/edge/.cloudflare-ranges-v4
 STATE_V6=/srv/edge/.cloudflare-ranges-v6
 CHAIN=CF-ORIGIN
-PORTS=80,443
-IFACE=eth0   # interface publique : seule l'ENTRÉE par elle est filtrée (voir l'en-tête)
-# L'accroche, définie une fois : --apply, --restore et --check doivent viser la même règle.
-HOOK=(-i "$IFACE" -p tcp -m multiport --dports "$PORTS" -j "$CHAIN")
-OLD_HOOK=("${HOOK[@]:2}")   # la même sans -i : l'accroche fautive d'avant le 2026-10-25
+# Les accroches, définies une fois : --apply, --restore et --check doivent viser les mêmes règles.
+# Le commentaire les distingue des accroches d'avant (sans commentaire), retirées par --apply/--restore
+# et signalées par --check, quelle que soit leur forme (nue, `-i eth0`, `-i ens3`…).
+MARQUE=cf-origin
+HOOK_TCP=(-p tcp -m multiport --dports 80,443 -m comment --comment "$MARQUE" -j "$CHAIN")
+HOOK_UDP=(-p udp -m udp --dport 443 -m comment --comment "$MARQUE" -j "$CHAIN")   # HTTP/3
+HOOKS=(HOOK_TCP HOOK_UDP)
 
 die() { echo "ERREUR: $*" >&2; exit 2; }
+# Les accroches vers la chaîne qui ne portent pas la marque : celles d'avant. Une ligne
+# « numéro:règle » chacune, le numéro étant sa position dans DOCKER-USER : --check affiche
+# ces lignes, build retire ces positions.
+old_hooks() { "$1" -S DOCKER-USER | grep -- '^-A ' | grep -nE -- "-j $CHAIN\$" | grep -vF -- "--comment $MARQUE" || true; }
+# DOCKER-USER en IPv6 n'existe que si le démon gère ip6tables : --apply et --check en jugent de même.
+v6_gere() { ip6tables -L DOCKER-USER -n >/dev/null 2>&1; }
+# Les interfaces `br-*` qui ne sont PAS des ponts Docker (`br-` + 12 hexadécimaux) : l'exemption
+# `-i br-+` les couvrirait. Lu sur le noyau, pas sur le démon : juste au démarrage aussi.
+ponts_etrangers() {
+  local chemin nom
+  for chemin in /sys/class/net/br-*; do
+    [[ -e $chemin ]] || continue
+    nom="${chemin##*/}"
+    [[ $nom =~ ^br-[0-9a-f]{12}$ ]] || echo "$nom"
+  done
+}
+# La règle qui rejette un pont étranger : posée par build, cherchée par --check.
+regle_pont() { echo -i "$1" -j DROP; }
 [[ $EUID -eq 0 ]] || die "à exécuter en root (sudo)"
-# Interface absente ou renommée = accroche inopérante sans erreur, 80/443 ouverts à tous.
-ip link show "$IFACE" >/dev/null 2>&1 || die "interface $IFACE absente — rien n'a été modifié"
+# Une exécution à la fois : le minuteur du lundi (--apply) et un redémarrage de Docker
+# (--restore) peuvent se croiser, et build retire les anciennes accroches par position.
+exec 9>/run/cf-origin-firewall.lock
+flock -w 60 9 || die "une autre exécution tient le verrou depuis 60 s — rien n'a été modifié"
 
 # --- Récupération et garde-fous --------------------------------------------
 fetch() {
@@ -80,13 +117,31 @@ build() {
   local ipt="$1" list="$2"
   "$ipt" -N "$CHAIN" 2>/dev/null || true
   "$ipt" -F "$CHAIN"
+  # Ordre : Cloudflare passe toujours ; un pont qui n'est pas de Docker est rejeté ;
+  # la sortie des conteneurs est exemptée (voir l'en-tête) ; le reste est rejeté.
   while read -r cidr; do
     [[ -n "$cidr" ]] && "$ipt" -A "$CHAIN" -s "$cidr" -j RETURN
   done < "$list"
+  local pont
+  for pont in $(ponts_etrangers); do
+    # shellcheck disable=SC2046  # un nom d'interface ne porte pas d'espace
+    "$ipt" -A "$CHAIN" $(regle_pont "$pont")
+  done
+  "$ipt" -A "$CHAIN" -i docker0 -j RETURN
+  "$ipt" -A "$CHAIN" -i br-+ -j RETURN
   "$ipt" -A "$CHAIN" -j DROP
-  # La bonne accroche d'abord, l'ancienne ensuite : aucune fenêtre sans filtrage.
-  "$ipt" -C DOCKER-USER "${HOOK[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${HOOK[@]}"
-  while "$ipt" -D DOCKER-USER "${OLD_HOOK[@]}" 2>/dev/null; do :; done
+  # Les bonnes accroches d'abord, les anciennes ensuite : aucune fenêtre sans filtrage.
+  local h
+  for h in "${HOOKS[@]}"; do
+    local -n hook="$h"
+    "$ipt" -C DOCKER-USER "${hook[@]}" 2>/dev/null || "$ipt" -I DOCKER-USER 1 "${hook[@]}"
+  done
+  # Retrait par position, du bas vers le haut : une ancienne accroche peut porter un autre
+  # commentaire, avec des espaces, que la reprise du texte de la règle casserait.
+  local n
+  for n in $(old_hooks "$ipt" | cut -d: -f1 | sort -rn); do
+    "$ipt" -D DOCKER-USER "$n"
+  done
   echo "  $(basename "$ipt") : $(wc -l < "$list") plages autorisées, le reste rejeté"
 }
 
@@ -95,10 +150,12 @@ apply_from_state() {
   build iptables "$STATE_V4"
   # DOCKER-USER en IPv6 n'existe que si le démon gère ip6tables. Si la chaîne est
   # absente, il n'y a rien à filtrer par cette voie : on le dit, on ne prétend pas.
-  if [[ -s "$STATE_V6" ]] && ip6tables -L DOCKER-USER -n >/dev/null 2>&1; then
+  if ! v6_gere; then
+    echo "  ip6tables : chaîne DOCKER-USER absente — aucun filtrage IPv6 posé (voir README §6.3, IPv6)"
+  elif [[ -s "$STATE_V6" ]]; then
     build ip6tables "$STATE_V6"
   else
-    echo "  ip6tables : chaîne DOCKER-USER absente — aucun filtrage IPv6 posé (voir README §6.3)"
+    die "DOCKER-USER existe en IPv6 mais aucune liste IPv6 mémorisée ($STATE_V6) — lancer --apply"
   fi
 }
 
@@ -130,21 +187,38 @@ case "$MODE" in
       fi
     done
     # Une liste à jour mais non appliquée est une illusion de sécurité : on
-    # vérifie aussi que la chaîne existe réellement et se termine par un DROP.
-    if ! iptables -L "$CHAIN" -n 2>/dev/null | tail -1 | grep -q DROP; then
-      echo "DÉRIVE : la chaîne $CHAIN est absente ou ne se termine pas par DROP"
-      drift=1
-    fi
-    if ! iptables -C DOCKER-USER "${HOOK[@]}" 2>/dev/null; then
-      echo "DÉRIVE : $CHAIN n'est pas accrochée dans DOCKER-USER pour l'entrée par $IFACE"
-      drift=1
-    fi
-    if iptables -C DOCKER-USER "${OLD_HOOK[@]}" 2>/dev/null; then
-      echo "DÉRIVE : ancienne accroche non bornée à $IFACE présente — elle coupe le HTTPS sortant des conteneurs"
-      drift=1
-    fi
+    # vérifie aussi, par famille, que la chaîne existe réellement, se termine par
+    # un DROP, et qu'elle est accrochée par les seules bonnes règles.
+    for ipt in iptables ip6tables; do
+      [[ $ipt == ip6tables ]] && ! v6_gere && continue
+      if ! "$ipt" -L "$CHAIN" -n 2>/dev/null | tail -1 | grep -q DROP; then
+        echo "DÉRIVE ($ipt) : la chaîne $CHAIN est absente ou ne se termine pas par DROP"
+        drift=1
+      fi
+      for h in "${HOOKS[@]}"; do
+        declare -n hook="$h"
+        if ! "$ipt" -C DOCKER-USER "${hook[@]}" 2>/dev/null; then
+          echo "DÉRIVE ($ipt) : $CHAIN n'est pas accrochée dans DOCKER-USER par « ${hook[*]} »"
+          drift=1
+        fi
+      done
+      for pont in $(ponts_etrangers); do
+        # shellcheck disable=SC2046  # un nom d'interface ne porte pas d'espace
+        if ! "$ipt" -C "$CHAIN" $(regle_pont "$pont") 2>/dev/null; then
+          echo "DÉRIVE ($ipt) : le pont $pont n'est pas de Docker et l'exemption br-+ le couvre"
+          drift=1
+        fi
+      done
+      anciennes="$(old_hooks "$ipt")"
+      if [[ -n "$anciennes" ]]; then
+        echo "DÉRIVE ($ipt) : ancienne accroche encore présente :"
+        sed 's/^/  /' <<<"$anciennes"
+        drift=1
+      fi
+    done
     if (( drift )); then echo "corriger avec : sudo $0 --apply"; exit 1; fi
-    echo "à jour — $(wc -l < "$STATE_V4") plages IPv4 appliquées et accrochées dans DOCKER-USER"
+    if v6_gere; then v6="$(wc -l < "$STATE_V6") plages IPv6"; else v6="IPv6 non géré par le démon, ignoré"; fi
+    echo "à jour — $(wc -l < "$STATE_V4") plages IPv4, $v6, appliquées et accrochées dans DOCKER-USER"
     ;;
 
   *)
