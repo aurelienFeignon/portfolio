@@ -7,8 +7,8 @@ import styles from './brand-mark.module.css'
  * le logo est seul visible (WCAG 2.5.3, « label in name »).
  *
  * Les couleurs viennent des tokens par les classes, jamais d'attributs en dur
- * (ADR-0010). Le curseur clignote quatre fois au chargement (moins de 5 s, WCAG
- * 2.2.2) puis reste allumé, et ne bouge pas du tout sous `prefers-reduced-motion`.
+ * (ADR-0010). Le curseur clignote sans fin, comme la maquette (décision de l'utilisateur,
+ * voir `brand-mark.module.css`), et ne bouge pas du tout sous `prefers-reduced-motion`.
  * Source : dossier de passation des maquettes, `logo/logo-mark.svg`.
  */
 export function BrandMark() {
