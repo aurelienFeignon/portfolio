@@ -103,7 +103,9 @@ export default async function HomePage({ params }: LocaleParams) {
           return (
             <div key={figure.key} className={home.figure}>
               <dt className={home.figureLabel}>{text.label}</dt>
-              <dd className={home.figureValue}>{formatKeyFigure(locale, figure, text)}</dd>
+              <dd className={home.figureValue} data-count>
+                {formatKeyFigure(locale, figure, text)}
+              </dd>
             </div>
           )
         })}
