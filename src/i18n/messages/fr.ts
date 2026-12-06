@@ -34,6 +34,13 @@ export const fr = {
 
   nav: {
     label: 'Navigation principale',
+    /**
+     * Le bouton de l'en-tête (D15) : il mène à la page de contact, qui ENVOIE le CV par
+     * e-mail — d'où « Recevoir » et non « Télécharger », qui promettrait un fichier
+     * (WCAG 2.4.4). Sous 60rem, seul `short` reste visible ; `lead` reste dans le nom
+     * accessible, qui contient donc toujours le texte visible (WCAG 2.5.3).
+     */
+    resume: { lead: 'Recevoir le', short: 'CV' },
   },
 
   language: {

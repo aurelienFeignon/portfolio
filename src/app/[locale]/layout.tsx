@@ -15,13 +15,14 @@ import type { ReactNode } from 'react'
 
 import { LOCALES, type Locale } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
-import { privacyPath } from '@/routing/paths'
+import { contactPath, privacyPath } from '@/routing/paths'
 import { SECTIONS } from '@/routing/sections'
 import { SceneMount } from '@/scene/components/scene-mount'
 import boardLabelsEn from '@/scene/generated/board-labels.en.json'
 import boardLabelsFr from '@/scene/generated/board-labels.fr.json'
 import type { BoardContentLabels, BoardLabels } from '@/scene/state/board-render/labels'
 import { SITE_ICONS, SITE_VIEWPORT } from '../site-icons'
+import { PROFILES } from '@/seo/profiles'
 import { getSiteUrl } from '@/seo/site-url'
 import { fontVariables } from '@/ui/fonts'
 import { SiteFooter } from '@/ui/site-footer'
@@ -153,6 +154,8 @@ export default async function LocaleLayout({
           locale={locale}
           year={new Date().getFullYear()}
           privacyHref={privacyPath(locale)}
+          resumeHref={contactPath(locale)}
+          profiles={PROFILES}
         />
         {/* La scène 3D — la carte mère (P5-04, D14). Placée en DERNIER : `aria-hidden`, sans
             rien de focusable, montée après `idle` — jamais dans le chemin
