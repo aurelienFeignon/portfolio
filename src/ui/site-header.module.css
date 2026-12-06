@@ -123,7 +123,7 @@
 }
 
 /*
- * Le lien vers l'autre langue (D15, P8-18) : discret, en contour, à côté du bouton du CV.
+ * Le lien vers l'autre langue (D15, P8-18) : un texte souligné, comme la maquette (P8-25).
  * Son nom complet (« English ») est lu, jamais affiché : hors écran, comme `.name`.
  * Sous 34rem, il reste (maquette Mobile, P8-23) : la navigation se resserre pour lui faire
  * place, et `responsive.spec.ts` (mobile-safari, 390 px) garde la ligne unique de P8-05.
@@ -134,17 +134,12 @@
   justify-content: center;
   min-width: var(--tap-target-min);
   padding-inline: var(--space-2);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  color: var(--color-text);
-  font-family: var(--font-mono);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
-  font-weight: 600;
-  text-decoration: none;
+  text-underline-offset: 0.2em;
 }
 
 .language:hover {
-  border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
@@ -204,8 +199,8 @@
 
 /*
  * L'en-tête sur ordinateur, d'après la maquette (D15, P8-25) : les liens à droite, puis un trait,
- * la langue affichée et le lien vers l'autre en texte souligné, puis le bouton du CV. Sous 60rem,
- * rien ne change : la ligne unique du mobile (P8-05, P8-23) est réglée au pixel.
+ * la langue affichée et le lien vers l'autre, puis le bouton du CV. Sous 60rem, la ligne unique
+ * du mobile (P8-05, P8-23) est réglée au pixel : ni trait ni langue affichée.
  */
 .currentLanguage {
   display: none;
@@ -229,10 +224,6 @@
   .language {
     min-width: 0;
     padding-inline: var(--space-1);
-    border: 0;
-    font-family: inherit;
-    font-weight: 400;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    color: var(--color-text);
   }
 }
