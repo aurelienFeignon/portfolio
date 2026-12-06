@@ -29,7 +29,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { resetFocusToDocumentStart } from '@/routing/focus-reset'
 import { displayedLocale, homePath, localeFromPathname, parsePagePath } from '@/routing/paths'
-import { SECTIONS } from '@/routing/sections'
+import { SECTIONS, type Section } from '@/routing/sections'
 
 import { readCapability } from '@/scene/capability/adapter'
 import {
@@ -223,8 +223,35 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
     (cible: BoardTarget | null) => setSurvolAt(cible === null ? null : { cible, chemin }),
     [chemin],
   )
-  // La section qu'avive la cible survolée : son étiquette s'allume.
-  const sectionSurvolee = survol === null ? null : sectionOf(survol)
+  /*
+   * Survol croisé (D15, P8-20) : une carte de section ou un lien du menu survolé, ou focalisé
+   * au clavier, allume sa zone. Les éléments ne portent qu'un attribut `data-scene-section` :
+   * ils restent rendus au serveur, sans JavaScript à eux (ADR-0010). L'écoute est déléguée au
+   * document, une fois, ici — le seul composant client qui en a l'usage.
+   */
+  const [sectionDuDom, setSectionDuDom] = useState<Section | null>(null)
+  useEffect(() => {
+    const lire = (event: Event) => {
+      const valeur =
+        event.target instanceof Element
+          ? event.target.closest('[data-scene-section]')?.getAttribute('data-scene-section')
+          : null
+      setSectionDuDom(SECTIONS.find((section) => section === valeur) ?? null)
+    }
+    const effacer = () => setSectionDuDom(null)
+    document.addEventListener('pointerover', lire)
+    document.addEventListener('focusin', lire)
+    document.addEventListener('focusout', effacer)
+    return () => {
+      document.removeEventListener('pointerover', lire)
+      document.removeEventListener('focusin', lire)
+      document.removeEventListener('focusout', effacer)
+    }
+  }, [])
+  // La section qu'avive la cible survolée de la carte : sa carte de navigation s'allume aussi.
+  const sectionDeLaCarte = survol === null ? null : sectionOf(survol)
+  // La section allumée dans la scène : celle de la carte d'abord, sinon celle du DOM.
+  const sectionSurvolee = sectionDeLaCarte ?? sectionDuDom
   // L'étiquette qui nomme la cible survolée : elle s'allume, et passe devant (`labelsForView`).
   const etiquetteSurvolee = survol === null ? null : targetLabelId(survol)
   // Une puce survolée se nomme : son étiquette n'existe que le temps du survol.
@@ -372,6 +399,12 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
          * E2E y trouve un processeur sans connaître sa position à l'écran.
          */
         data-scene-hover={survol?.kind}
+        /*
+         * L'autre sens du survol croisé (P8-20) : la section de la cible survolée DANS LA CARTE,
+         * que les cartes de navigation lisent en CSS (`section-guide.module.css`, `:has()`).
+         * Un nom de section, jamais un texte de contenu.
+         */
+        data-scene-hover-section={sectionDeLaCarte ?? undefined}
         className={[styles.decor, visible ? '' : styles.cachee, cliquable ? styles.pointe : '']
           .filter(Boolean)
           .join(' ')}
@@ -384,6 +417,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
             free={zones?.libre ?? null}
             visible={visible}
             hovered={survol}
+            hoveredSection={sectionSurvolee}
             labelElements={ancres}
             labelZone={zones?.etiquettes ?? null}
             onHover={survoler}
