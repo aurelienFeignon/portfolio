@@ -607,7 +607,13 @@ fixe ce que la maquette change à la carte, et ce qu'elle ne change pas.
 **Ne change pas** : la composition de D14, le plan calculé par `make board` (aucun placement à la
 main ; le SVG de la maquette n'est pas recopié, il contredirait « une puce par compétence, un
 processeur par projet »), les paliers de l'ADR-0003, la route comme seule source de vérité, le
-`ReadingPanel` et le clic qui navigue (§8, déjà conforme à la maquette).
+`ReadingPanel` et le clic sur un élément qui ouvre SA page (§8 : processeur → projet, segment de
+bus → expérience, puce → compétences).
+
+**Clic sur une zone** (D15 : « un clic sur une zone mène à sa section ») : il ne vaut que **hors de
+tout élément**, sur le fond de la zone, et mène à la page de la section (`/projects`,
+`/experience`, `/skills`). Un clic sur un élément garde la règle de §8. Les deux coexistent : le
+plus précis l'emporte.
 
 **Change** (tâches P8-16 à P8-24 de la roadmap) :
 
@@ -620,13 +626,20 @@ processeur par projet »), les paliers de l'ADR-0003, la route comme seule sourc
   une zone de la scène met la carte correspondante en avant. C'est le prolongement du survol des
   relations de §8, piloté depuis le DOM.
 - **Démarrage** (animation 2) : une seule fois par visite, ~1,2 s, contour puis pistes, processeurs
-  et zones. Il ne bloque jamais le contenu, qui est rendu avant la scène.
+  et zones. Il ne bloque jamais le contenu, qui est rendu avant la scène. « Une fois par visite » se
+  retient **en mémoire, pour le document** (navigation côté client) : aucun `sessionStorage` ni
+  cookie, que la page de confidentialité (P10-18) devrait sinon déclarer.
 - **Étiquettes déchiffrées** (animation 3) : les étiquettes HTML de la vue d'ensemble apparaissent
   en se déchiffrant ; leur texte lisible reste dans le DOM (elles sont déjà `aria-hidden`, le sens
   est porté par les cartes de navigation).
 - **Halo qui suit la souris** (animation 5) : un calque DOM au-dessus du canevas, sans coût GPU.
-- **Mouvement réduit** : aucune de ces animations ; la carte s'affiche allumée, les textes
-  directement dans leur forme finale (palier `reduced`, déjà déclenché par `prefers-reduced-motion`).
+- **Mouvement réduit** : aucune de ces animations, ni dans la scène ni dans le DOM ; la carte
+  s'affiche allumée, les textes directement dans leur forme finale. ⛔ La condition est la décision
+  **`motion`** (`prefers-reduced-motion`), **pas le palier** : `resolveCapabilityTier` donne `lite`
+  à un téléphone qui demande le mouvement réduit, et `reduced` à une machine modeste qui ne l'a pas
+  demandé (`src/scene/capability/resolve.ts`, « aucune branche de capacité ne peut l'avaler »).
+- **Curseur du logo** (animation 6, P8-17) : quatre clignements au chargement, puis allumé ; aucun
+  sous mouvement réduit.
 - **Fiches** : la colonne latérale du modèle « Augure » porte une mini-carte. ⚠️ Hypothèse du
   constructeur : un dessin SVG statique, décoratif et `aria-hidden`, tiré du même plan, plutôt
   qu'un second canevas WebGL sur une page qui n'en monte pas.

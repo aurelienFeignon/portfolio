@@ -115,8 +115,9 @@ déjà, pour une dépendance de plus.
 
 Ce que l'amendement ajoute :
 
-1. **Les tokens prennent les valeurs des maquettes** (fond `#070C17`, surface `#0B1222`, bordure
-   `#1C2A44`, texte `#F1F5FB` et `#A3AFC4`) et gagnent **un accent par section** : Expériences cyan
+1. **Les tokens prennent les valeurs des maquettes** (fond `#070C17` → `--color-background`,
+   panneau `#0B1222` → `--color-panel`, bordure `#1C2A44` → `--color-border`, texte `#F1F5FB` et
+   `#A3AFC4` ; `--color-surface` reste le niveau au-dessus du panneau, `#0F1A30`) et gagnent **un accent par section** : Expériences cyan
    `#28D9F5`, Projets violet `#A78BFA`, Compétences ambre `#F5B83D`. Chaque contraste reste vérifié
    par test (AA).
 2. **Polices web, hébergées par le site** : Inter (texte) et JetBrains Mono (étiquettes, chiffres),
