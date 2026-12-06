@@ -34,7 +34,7 @@
 import { type Locale } from '../i18n/locales.ts'
 import { getMessages } from '../i18n/messages/index.ts'
 
-import { initials } from './initials.ts'
+import { BrandMark } from './brand-mark'
 import styles from './site-header.module.css'
 import { SiteNav, type SectionLink, type SectionName } from './site-nav'
 
@@ -62,13 +62,10 @@ export function SiteHeader({
           href={homeHref}
           {...(current === 'home' ? { 'aria-current': 'page' as const } : {})}
         >
-          {/* ⭐ Sur un téléphone, le monogramme tient la place et le nom reste dans le nom
-              ACCESSIBLE du lien — masqué à l'œil, jamais retiré (P8-05). ⛔ Le monogramme
-              n'est PAS `aria-hidden` : le texte visible doit figurer dans le nom (WCAG 2.5.3),
-              sans quoi « clique AF » ne trouve rien en commande vocale. Il est en
-              `display: none` au-delà de 30rem, donc hors du nom sur ordinateur. */}
-          <span className={styles.name}>{messages.site.name}</span>{' '}
-          <span className={styles.monogram}>{initials(messages.site.name)}</span>
+          {/* Le logo se nomme « af » (voir `BrandMark`). Sur un téléphone, il tient seul la
+              place et le nom reste dans le nom ACCESSIBLE du lien, masqué à l'œil (P8-05). */}
+          <BrandMark />
+          <span className={styles.name}>{messages.site.name}</span>
         </a>
         {/* Propagation par étalement conditionnel plutôt que par `undefined` :
             `exactOptionalPropertyTypes` distingue « prop absente » de « prop à

@@ -3,7 +3,8 @@
  * (P4-08).
  *
  * `ImageResponse` n'a ni feuille de style ni variables CSS : l'image de partage
- * et l'icône doivent porter leurs valeurs en clair. La question n'est donc pas
+ * doit porter ses valeurs en clair, comme la couleur de barre d'adresse du viewport
+ * (`src/app/site-icons.ts`). La question n'est donc pas
  * *s'il* faut recopier `globals.css` — il le faut —, mais **combien de fois**.
  *
  * ⛔ La réponse était « deux », et le garde ne pouvait pas le voir : il vérifie

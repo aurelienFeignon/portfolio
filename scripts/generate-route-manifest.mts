@@ -92,9 +92,6 @@ async function servedPaths(): Promise<readonly string[]> {
 const ROUTE_HANDLERS = [
   '/robots.txt',
   '/sitemap.xml',
-  // L'icône du site (P4-08). Unique, sans segment de locale : `site.name` est un
-  // nom propre, identique dans les deux langues.
-  '/icon',
   // Une image de partage par langue (P4-08), prégénérée comme le reste. Le
   // chemin vient de `shareImagePath`, que les métadonnées appellent aussi : les
   // deux ne peuvent donc pas désigner des adresses différentes.

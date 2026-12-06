@@ -10,7 +10,7 @@
  * `/` n'est donc plus une page mais une **redirection**, faite par
  * `src/middleware.ts` (P3-03) — ce que `architecture.md` §4.2 prévoyait déjà.
  */
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
 import { LOCALES, type Locale } from '@/i18n/locales'
@@ -21,6 +21,7 @@ import { SceneMount } from '@/scene/components/scene-mount'
 import boardLabelsEn from '@/scene/generated/board-labels.en.json'
 import boardLabelsFr from '@/scene/generated/board-labels.fr.json'
 import type { BoardContentLabels, BoardLabels } from '@/scene/state/board-render/labels'
+import { SITE_ICONS, SITE_VIEWPORT } from '../site-icons'
 import { getSiteUrl } from '@/seo/site-url'
 import { fontVariables } from '@/ui/fonts'
 import { SiteFooter } from '@/ui/site-footer'
@@ -83,8 +84,11 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
      */
     metadataBase: getSiteUrl(),
     title: { template: site.titleTemplate, default: site.name },
+    ...SITE_ICONS,
   }
 }
+
+export const viewport: Viewport = SITE_VIEWPORT
 
 /**
  * Les noms issus du contenu, **gravés au build** par `make board` (P10-06).

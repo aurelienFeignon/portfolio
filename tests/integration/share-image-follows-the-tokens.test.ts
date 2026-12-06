@@ -135,4 +135,14 @@ describe('palette des rendus hors navigateur', () => {
 
     expect(mismatched, 'le palette importé et les tokens ne disent plus la même chose').toEqual([])
   })
+
+  it('le manifeste (fichier statique, P8-17) reprend le fond de la palette', async () => {
+    // Un JSON de `public/` ne lit ni token ni constante : il recopie, et ce test tient la copie.
+    const manifest = JSON.parse(
+      await readFile(join(process.cwd(), 'public', 'site.webmanifest'), 'utf8'),
+    ) as { theme_color: string; background_color: string }
+
+    expect(manifest.theme_color.toLowerCase()).toBe(BRAND.background.toLowerCase())
+    expect(manifest.background_color.toLowerCase()).toBe(BRAND.background.toLowerCase())
+  })
 })

@@ -12,7 +12,7 @@
  * la prop de la navigation — `'home'` n'étant pas une section, il ne lui est pas
  * transmis.
  */
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { makeSectionLinks } from '../fixtures/builders/navigation'
@@ -26,12 +26,8 @@ function renderHeader(props: Partial<Parameters<typeof SiteHeader>[0]> = {}) {
   )
 }
 
-/**
- * Le nom accessible de la marque COMMENCE par le nom : sous jsdom, sans feuille de style, il
- * porte aussi le monogramme (« Aurélien Feignon AF »), que le CSS ne montre que sous 30rem et
- * qui doit alors figurer dans le nom (WCAG 2.5.3, P8-05).
- */
-const MARQUE = /^Aurélien Feignon(?: AF)?$/
+/** Le logo « af » puis le nom (voir `BrandMark`) ; l'espace dépend du moteur qui calcule le nom. */
+const MARQUE = /^af ?Aurélien Feignon$/
 
 describe('en-tête du site', () => {
   it('est le point de repère de bannière, et contient la navigation', () => {
@@ -47,9 +43,16 @@ describe('en-tête du site', () => {
   it('porte la marque, qui ramène à l’accueil de la locale', () => {
     renderHeader()
 
-    // Le texte visible EST le nom accessible : pas d'`aria-label` qui le
+    // Le texte visible EST le nom accessible : pas d'`aria-label` sur le lien qui le
     // remplacerait, ce que WCAG 2.5.3 (« label in name ») interdit.
     expect(screen.getByRole('link', { name: MARQUE })).toHaveAttribute('href', '/fr')
+  })
+
+  it('nomme le logo « af », le texte qu’il dessine (commande vocale sur téléphone)', () => {
+    renderHeader()
+
+    const link = screen.getByRole('link', { name: MARQUE })
+    expect(within(link).getByRole('img', { name: 'af' })).toBeInTheDocument()
   })
 
   it('suit la locale sans traduire la marque, qui est un nom propre', () => {

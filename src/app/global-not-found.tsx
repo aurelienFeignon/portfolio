@@ -31,6 +31,7 @@
 import { DEFAULT_LOCALE } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
 import { homePath } from '@/routing/paths'
+import { SITE_ICONS, SITE_VIEWPORT } from './site-icons'
 import { fontVariables } from '@/ui/fonts'
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
@@ -43,7 +44,10 @@ const messages = getMessages(DEFAULT_LOCALE)
 export const metadata = {
   title: messages.notFound.title,
   robots: { index: false, follow: true },
+  ...SITE_ICONS,
 }
+
+export const viewport = SITE_VIEWPORT
 
 export default function GlobalNotFound() {
   return (
