@@ -137,7 +137,7 @@ test.describe('parcours de navigation', () => {
     const { fr, en } = await translatedPair(page.request)
 
     await page.goto(fr)
-    await page.getByRole('link', { name: 'English' }).click()
+    await page.getByRole('link', { name: 'English', exact: true }).click()
 
     await expect(page).toHaveURL(en)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
@@ -145,7 +145,7 @@ test.describe('parcours de navigation', () => {
 
     // Le retour compte autant que l'aller : une table d'alternatives fausse dans
     // un seul sens donnerait un aller juste et un retour vers l'accueil.
-    await page.getByRole('link', { name: 'Français' }).click()
+    await page.getByRole('link', { name: 'Français', exact: true }).click()
 
     await expect(page).toHaveURL(fr)
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr')

@@ -29,11 +29,30 @@
  */
 import type { ReactNode } from 'react'
 
-import { contactPath, homePath } from '@/routing/paths'
+import { LOCALES, type Locale } from '@/i18n/locales'
+import { contactPath, homePath, privacyPath, sectionPath } from '@/routing/paths'
 import { SiteHeader, type CurrentPlace } from '@/ui/site-header'
 
 import { readLocale, type LocaleParams } from './locale-param'
 import { sectionLinks } from './section-links'
+
+/**
+ * Le même endroit dans l'autre langue (P8-18) : l'accueil, la section, le contact ou la
+ * confidentialité. La page introuvable n'est nulle part : elle renvoie à l'accueil.
+ */
+export function placePath(locale: Locale, place: CurrentPlace): string {
+  switch (place) {
+    case 'home':
+    case 'notFound':
+      return homePath(locale)
+    case 'contact':
+      return contactPath(locale)
+    case 'privacy':
+      return privacyPath(locale)
+    default:
+      return sectionPath(locale, place)
+  }
+}
 
 export async function PlaceLayout({
   params,
@@ -44,6 +63,7 @@ export async function PlaceLayout({
   readonly children: ReactNode
 }) {
   const locale = await readLocale(params)
+  const other = LOCALES.find((candidate) => candidate !== locale)!
 
   return (
     <>
@@ -53,6 +73,7 @@ export async function PlaceLayout({
         resumeHref={contactPath(locale)}
         links={sectionLinks(locale)}
         current={current}
+        language={{ locale: other, href: placePath(other, current) }}
       />
       {children}
     </>
