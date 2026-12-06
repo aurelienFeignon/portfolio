@@ -179,6 +179,11 @@
   }
 }
 
+/* Le cadre d'une fiche : sous la largeur d'ordinateur, la fiche se lit sans scène. */
+.frameInline {
+  display: none;
+}
+
 /*
  * La fiche sur ordinateur, d'après la maquette `Augure` (D15, P8-25) : plus de verre, la page
  * elle-même — le contenu à gauche, la colonne latérale (« En bref », expérience suivante) à droite,
@@ -216,6 +221,14 @@
   .side {
     position: sticky;
     top: calc(var(--header-h) + var(--space-6));
+  }
+
+  .frameInline {
+    display: block;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    pointer-events: none;
   }
 }
 

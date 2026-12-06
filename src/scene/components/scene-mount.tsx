@@ -108,11 +108,6 @@ const hauteurEntete = (): number =>
   document.querySelector('header')?.getBoundingClientRect().height ?? 0
 
 function zoneLibre(): Rect | null {
-  const cadreScene = document.querySelector<HTMLElement>('[data-scene-frame]')
-  if (cadreScene !== null && getComputedStyle(cadreScene).display !== 'none') {
-    const { x, y, width, height } = cadreScene.getBoundingClientRect()
-    return { x, y, width, height }
-  }
   const panneau = document.querySelector<HTMLElement>('[data-reading-panel]')
   if (panneau === null) return null
   const entete = hauteurEntete()
@@ -128,6 +123,37 @@ function zoneLibre(): Rect | null {
   const haut = cadre.top + window.scrollY
   return { x: 0, y: entete, width: window.innerWidth, height: Math.max(0, haut - entete) }
 }
+
+/**
+ * Le cadre de scène affiché (D15, P8-25) : sur ordinateur, l'accueil et la fiche d'une expérience
+ * montrent la carte DANS un cadre (`SceneFrame`). Absent ou masqué (mobile) : `null`.
+ */
+function cadreDeScene(): Rect | null {
+  const cadre = document.querySelector<HTMLElement>('[data-scene-frame]')
+  if (cadre === null || getComputedStyle(cadre).display === 'none') return null
+  const { x, y, width, height } = cadre.getBoundingClientRect()
+  return { x, y, width, height }
+}
+
+/**
+ * La découpe de la couche de scène et des étiquettes au cadre : `clip-path` découpe aussi le
+ * pointeur — hors du cadre, ni survol ni clic. Calculée ici, depuis le cadre MESURÉ, et non en
+ * CSS : sur une fiche, le cadre suit une colonne collante, qu'aucune variable ne décrit.
+ */
+function decoupe(cadre: Rect): string {
+  const droite = window.innerWidth - cadre.x - cadre.width
+  const bas = window.innerHeight - cadre.y - cadre.height
+  return `inset(${cadre.y}px ${droite}px ${bas}px ${cadre.x}px round var(--radius-lg))`
+}
+
+const memeZone = (a: Rect | null, b: Rect | null): boolean =>
+  a === b ||
+  (a !== null &&
+    b !== null &&
+    a.x === b.x &&
+    a.y === b.y &&
+    a.width === b.width &&
+    a.height === b.height)
 
 /**
  * Où les étiquettes peuvent se poser : la zone libre, ou sans panneau l'écran
@@ -189,6 +215,8 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   const [zones, setZones] = useState<{
     readonly libre: Rect | null
     readonly etiquettes: Rect
+    /** Le cadre de scène et sa découpe, quand la page en affiche un (P8-25). */
+    readonly cadre: { readonly rect: Rect; readonly decoupe: string } | null
   } | null>(null)
   // Les étiquettes, par identifiant, que la scène place à chaque image (`LabelProjector`).
   const ancres = useRef<LabelElements>(new Map())
@@ -309,15 +337,29 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   const sectionDeLaCarte = survol === null ? null : sectionOf(survol)
   // La section allumée dans la scène : celle de la carte d'abord, sinon celle du DOM.
   const sectionSurvolee = sectionDeLaCarte ?? sectionDuDom
-  // L'étiquette qui nomme la cible survolée : elle s'allume, et passe devant (`labelsForView`).
-  const etiquetteSurvolee = survol === null ? null : targetLabelId(survol)
   // Une puce survolée se nomme : son étiquette n'existe que le temps du survol.
   const competenceSurvolee =
     survol?.kind === 'chip' && labels.skills[survol.slug] !== undefined ? survol.slug : null
   // Le pointeur de lien seulement sur ce qui mène quelque part (une année n'allume que).
   const cliquable = survol !== null && hrefOf(survol, localeAffichee) !== null
-  // Une fiche se lit sans scène : elle reste montée, cachée, et ne calcule rien.
-  const visible = scene.detail === null
+  /*
+   * Une fiche se lit sans scène : elle reste montée, cachée, et ne calcule rien — SAUF si elle
+   * affiche un cadre de scène (fiche d'expérience sur ordinateur, P8-25) : la carte y est, cadrée
+   * sur la section, l'expérience de la fiche allumée.
+   */
+  const visible = scene.detail === null || (zones?.cadre ?? null) !== null
+  const cibleDeLaPage: BoardTarget | null =
+    scene.detail === null
+      ? null
+      : scene.focus === 'experiences'
+        ? { kind: 'segment', experience: scene.detail }
+        : scene.focus === 'projects'
+          ? { kind: 'processor', slug: scene.detail }
+          : null
+  // Ce que la carte allume : le survol d'abord, sinon ce que la fiche présente.
+  const allumee = survol ?? cibleDeLaPage
+  // L'étiquette qui nomme la cible allumée : elle s'allume, et passe devant (`labelsForView`).
+  const etiquetteSurvolee = allumee === null ? null : targetLabelId(allumee)
 
   /*
    * Une navigation client, pour un clic dans la carte comme pour un lien du DOM intercepté.
@@ -376,18 +418,36 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
     [],
   )
 
-  // La zone libre se remesure à chaque route et à chaque redimensionnement.
+  /*
+   * La zone libre se remesure à chaque route et à chaque redimensionnement — et au défilement,
+   * pour le cadre d'une fiche, qui suit sa colonne collante (P8-25). Rien n'est posé tant que
+   * rien n'a bougé : défiler une page sans cadre ne rend rien.
+   */
   useEffect(() => {
     if (!monte) return
+    let derniere: { libre: Rect | null; cadre: Rect | null } | null = null
     const mesurer = () => {
-      const libre = zoneLibre()
-      setZones({ libre, etiquettes: zoneEtiquettes(libre) })
+      const cadre = cadreDeScene()
+      const libre = cadre ?? zoneLibre()
+      if (derniere && memeZone(derniere.libre, libre) && memeZone(derniere.cadre, cadre)) return
+      derniere = { libre, cadre }
+      setZones({
+        libre,
+        etiquettes: zoneEtiquettes(libre),
+        cadre: cadre === null ? null : { rect: cadre, decoupe: decoupe(cadre) },
+      })
     }
-    const image = requestAnimationFrame(mesurer)
-    window.addEventListener('resize', mesurer)
+    let image = requestAnimationFrame(mesurer)
+    const auProchainRendu = () => {
+      cancelAnimationFrame(image)
+      image = requestAnimationFrame(mesurer)
+    }
+    window.addEventListener('resize', auProchainRendu)
+    window.addEventListener('scroll', auProchainRendu, { passive: true })
     return () => {
       cancelAnimationFrame(image)
-      window.removeEventListener('resize', mesurer)
+      window.removeEventListener('resize', auProchainRendu)
+      window.removeEventListener('scroll', auProchainRendu)
     }
   }, [monte, chemin])
 
@@ -470,6 +530,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
         ]
           .filter(Boolean)
           .join(' ')}
+        style={zones?.cadre ? { clipPath: zones.cadre.decoupe } : undefined}
       >
         <SceneBoundary onFailure={abandonner}>
           <SceneCanvas
@@ -478,7 +539,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
             state={scene}
             free={zones?.libre ?? null}
             visible={visible}
-            hovered={survol}
+            hovered={allumee}
             hoveredSection={sectionSurvolee}
             labelElements={ancres}
             labelZone={zones?.etiquettes ?? null}
@@ -505,6 +566,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
         aria-hidden="true"
         data-scene-labels
         className={[styles.etiquettes, visible ? '' : styles.cachee].filter(Boolean).join(' ')}
+        style={zones?.cadre ? { clipPath: zones.cadre.decoupe } : undefined}
       >
         {SECTIONS.map((section) => {
           /*

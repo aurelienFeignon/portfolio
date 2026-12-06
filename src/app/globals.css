@@ -151,9 +151,9 @@
 
   /*
    * L'accueil sur ordinateur (D15, P8-25) : la présentation à gauche, alignée sur l'en-tête, et
-   * le cadre de la scène à droite. Les quatre `--scene-frame-*` sont lus par le cadre
-   * (`reading-panel.module.css`) ET par la découpe de la couche de scène (`scene-mount.module.css`) :
-   * un seul rectangle, écrit une fois. La caméra, elle, MESURE le cadre (`SceneMount`).
+   * le cadre de la scène à droite, placé par les quatre `--scene-frame-*`
+   * (`reading-panel.module.css`). La caméra, les étiquettes et la découpe de la scène, elles,
+   * MESURENT le cadre (`SceneMount`) : aucun de ces nombres n'est recopié ailleurs.
    */
   --home-gutter: calc(var(--space-6) * 2 + 1px); /* le retrait de l'en-tête sur ordinateur */
   --home-column: clamp(24rem, 40vw, 37rem);

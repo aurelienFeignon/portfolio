@@ -19,22 +19,10 @@
 }
 
 /*
- * L'accueil sur ordinateur (D15, P8-25) : la scène est DÉCOUPÉE au cadre de droite
- * (`SceneFrame`, mêmes variables `--scene-frame-*`). `clip-path` découpe aussi le pointeur : hors
- * du cadre, ni survol ni clic n'atteignent la carte, et la présentation, à gauche, ne recouvre
- * jamais le WebGL. Sous le canvas transparent, c'est le halo du fond de page (`globals.css`).
- * Les étiquettes sont découpées de même : la caméra les pose dans le cadre, mais une étiquette
- * en bord de cadre ne doit pas déborder sur le texte.
+ * Le cadre de scène (D15, P8-25 — accueil et fiche d'expérience sur ordinateur) : la couche et
+ * les étiquettes sont découpées au cadre par un `clip-path` que pose `SceneMount`, depuis le cadre
+ * MESURÉ (`decoupe`) — le pointeur est découpé avec : hors du cadre, ni survol ni clic.
  */
-@media (min-width: 60rem) {
-  :global(body:has([data-scene-frame])) .decor,
-  :global(body:has([data-scene-frame])) .etiquettes {
-    clip-path: inset(
-      var(--scene-frame-top) var(--scene-frame-right) var(--scene-frame-bottom)
-        var(--scene-frame-left) round var(--radius-lg)
-    );
-  }
-}
 
 /*
  * La scène apparaît en fondu une fois ses shaders compilés (`ShaderWarmup`) :

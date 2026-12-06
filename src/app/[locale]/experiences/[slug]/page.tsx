@@ -34,7 +34,7 @@ import { breadcrumbStructuredData } from '../../structured-data'
 
 import extras from '@/ui/detail-extras.module.css'
 import page from '@/ui/page.module.css'
-import { ReadingPanel } from '@/ui/reading-panel'
+import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
 import styles from './page.module.css'
 
@@ -89,26 +89,30 @@ export default async function ExperiencePage({ params }: EntityParams) {
       variant="reading"
       back={{ href: sectionPath(locale, 'experiences'), label: messages.sections.experiences.name }}
       side={
-        <DetailFacts
-          label={facts.label}
-          facts={[
-            { label: facts.role, value: experience.role },
-            { label: facts.period, value: period },
-            ...(experience.setting ? [{ label: facts.setting, value: experience.setting }] : []),
-            ...(experience.codeAccess
-              ? [{ label: facts.codeAccess, value: experience.codeAccess }]
-              : []),
-          ]}
-          next={
-            following
-              ? {
-                  href: entityPath(locale, 'experiences', following.slug),
-                  label: facts.next,
-                  title: `${following.role} — ${following.company}`,
-                }
-              : null
-          }
-        />
+        <>
+          {/* La carte 3D, cadrée sur les expériences, celle-ci allumée (D15, P8-25). */}
+          <SceneFrame placement="inline" />
+          <DetailFacts
+            label={facts.label}
+            facts={[
+              { label: facts.role, value: experience.role },
+              { label: facts.period, value: period },
+              ...(experience.setting ? [{ label: facts.setting, value: experience.setting }] : []),
+              ...(experience.codeAccess
+                ? [{ label: facts.codeAccess, value: experience.codeAccess }]
+                : []),
+            ]}
+            next={
+              following
+                ? {
+                    href: entityPath(locale, 'experiences', following.slug),
+                    label: facts.next,
+                    title: `${following.role} — ${following.company}`,
+                  }
+                : null
+            }
+          />
+        </>
       }
     >
       {/* Le fil d'Ariane seul (P4-09) : il n'existe pas de type schema.org

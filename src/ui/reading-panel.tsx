@@ -71,11 +71,22 @@ export function ReadingPanel({
 }
 
 /**
- * Le cadre de la scène sur l'accueil (D15, P8-25) — un trait, rien d'autre : décoratif
- * (`aria-hidden`), transparent au pointeur. `data-scene-frame` est ce que lit `SceneMount` pour
- * cadrer la caméra et poser les étiquettes DEDANS ; la couche de scène est découpée au même
- * rectangle (`scene-mount.module.css`), par les mêmes variables (`--scene-frame-*`).
+ * Le cadre de la scène (D15, P8-25) — un trait, rien d'autre : décoratif (`aria-hidden`),
+ * transparent au pointeur. `data-scene-frame` est ce que mesure `SceneMount` pour cadrer la
+ * caméra, poser les étiquettes et découper la scène DEDANS.
+ *
+ * - `fixed` : l'accueil, la scène à droite de l'écran ;
+ * - `inline` : la colonne latérale d'une fiche, la carte au-dessus de « En bref » (maquette
+ *   `Augure`) — la carte 3D elle-même, pas un dessin.
+ *
+ * Masqué sous la largeur d'ordinateur : la scène y garde sa disposition de toujours.
  */
-export function SceneFrame() {
-  return <div data-scene-frame="" aria-hidden="true" className={styles.frame} />
+export function SceneFrame({ placement }: { readonly placement: 'fixed' | 'inline' }) {
+  return (
+    <div
+      data-scene-frame=""
+      aria-hidden="true"
+      className={placement === 'fixed' ? styles.frame : styles.frameInline}
+    />
+  )
 }
