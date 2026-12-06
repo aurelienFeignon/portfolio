@@ -229,25 +229,36 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
    * ils restent rendus au serveur, sans JavaScript à eux (ADR-0010). L'écoute est déléguée au
    * document, une fois, ici — le seul composant client qui en a l'usage.
    */
-  const [sectionDuDom, setSectionDuDom] = useState<Section | null>(null)
+  // Le pointeur et le focus sont suivis À PART : sortir le focus d'un lien n'éteint pas la zone
+  // que la souris survole encore, et inversement.
+  const [sectionPointee, setSectionPointee] = useState<Section | null>(null)
+  const [sectionFocalisee, setSectionFocalisee] = useState<Section | null>(null)
   useEffect(() => {
-    const lire = (event: Event) => {
+    const sectionDe = (target: EventTarget | null): Section | null => {
       const valeur =
-        event.target instanceof Element
-          ? event.target.closest('[data-scene-section]')?.getAttribute('data-scene-section')
+        target instanceof Element
+          ? target.closest('[data-scene-section]')?.getAttribute('data-scene-section')
           : null
-      setSectionDuDom(SECTIONS.find((section) => section === valeur) ?? null)
+      return SECTIONS.find((section) => section === valeur) ?? null
     }
-    const effacer = () => setSectionDuDom(null)
-    document.addEventListener('pointerover', lire)
-    document.addEventListener('focusin', lire)
-    document.addEventListener('focusout', effacer)
+    const pointer = (event: Event) => setSectionPointee(sectionDe(event.target))
+    // Le pointeur qui QUITTE la fenêtre ne déclenche aucun `pointerover` : il faut l'effacer.
+    const sortie = () => setSectionPointee(null)
+    const focus = (event: Event) => setSectionFocalisee(sectionDe(event.target))
+    const flou = () => setSectionFocalisee(null)
+    const racine = document.documentElement
+    document.addEventListener('pointerover', pointer)
+    racine.addEventListener('pointerleave', sortie)
+    document.addEventListener('focusin', focus)
+    document.addEventListener('focusout', flou)
     return () => {
-      document.removeEventListener('pointerover', lire)
-      document.removeEventListener('focusin', lire)
-      document.removeEventListener('focusout', effacer)
+      document.removeEventListener('pointerover', pointer)
+      racine.removeEventListener('pointerleave', sortie)
+      document.removeEventListener('focusin', focus)
+      document.removeEventListener('focusout', flou)
     }
   }, [])
+  const sectionDuDom = sectionPointee ?? sectionFocalisee
   // La section qu'avive la cible survolée de la carte : sa carte de navigation s'allume aussi.
   const sectionDeLaCarte = survol === null ? null : sectionOf(survol)
   // La section allumée dans la scène : celle de la carte d'abord, sinon celle du DOM.
