@@ -55,6 +55,7 @@ import type { SceneReadings } from '@/scene/state/diagnostics'
 
 import type { LabelElements } from './board/label-projector'
 import { SceneBoundary } from './scene-boundary'
+import { useVisitMotion } from './use-visit-motion'
 import styles from './scene-mount.module.css'
 
 const SceneCanvas = dynamic(() => import('./scene-canvas'), { ssr: false })
@@ -208,6 +209,44 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   // jamais en pratique : celle des `href` de la carte et du plan qu'elle charge.
   const localeAffichee = displayedLocale(chemin)
   const monte = etat.phase === 'mounted'
+  // Les animations d'accueil (P8-21) : seulement si la personne accepte le mouvement (`motion`).
+  const anime = etat.phase === 'mounted' && etat.capability.motion === 'animated'
+  const { booting, scrambled } = useVisitMotion(anime, {
+    experiences: labels.sections.experiences.name,
+    projects: labels.sections.projects.name,
+    skills: labels.sections.skills.name,
+  })
+  /*
+   * Le halo qui suit la souris (animation 5) : un calque DOM au-dessus du canevas, sans coût GPU.
+   * Sa position est écrite dans deux variables CSS, à l'image près (`requestAnimationFrame`),
+   * sans rendu React. Aucun halo sous mouvement réduit, ni au doigt.
+   */
+  const halo = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const calque = halo.current
+    if (!anime || calque === null) return
+    let image = 0
+    const suivre = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
+      cancelAnimationFrame(image)
+      image = requestAnimationFrame(() => {
+        calque.style.setProperty('--halo-x', `${event.clientX}px`)
+        calque.style.setProperty('--halo-y', `${event.clientY}px`)
+        calque.dataset['on'] = 'true'
+      })
+    }
+    const quitter = () => {
+      cancelAnimationFrame(image)
+      delete calque.dataset['on']
+    }
+    window.addEventListener('pointermove', suivre)
+    document.documentElement.addEventListener('pointerleave', quitter)
+    return () => {
+      cancelAnimationFrame(image)
+      window.removeEventListener('pointermove', suivre)
+      document.documentElement.removeEventListener('pointerleave', quitter)
+    }
+  }, [anime])
   /*
    * ⛔⛔ Le survol est EFFACÉ au premier rendu d'un autre chemin, pas seulement masqué. Masqué,
    * il revenait avec la page : processeur cliqué → fiche → retour arrière, et le processeur
@@ -372,7 +411,12 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
          * E2E y trouve un processeur sans connaître sa position à l'écran.
          */
         data-scene-hover={survol?.kind}
-        className={[styles.decor, visible ? '' : styles.cachee, cliquable ? styles.pointe : '']
+        className={[
+          styles.decor,
+          visible ? '' : styles.cachee,
+          cliquable ? styles.pointe : '',
+          booting ? styles.demarrage : '',
+        ]
           .filter(Boolean)
           .join(' ')}
       >
@@ -392,6 +436,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
             {...(diagnostics ? { onReadings: setReleves } : {})}
           />
         </SceneBoundary>
+        {anime && <div ref={halo} className={styles.halo} aria-hidden="true" />}
       </div>
       {/*
        * ⭐ Les étiquettes de la carte, HORS de `data-scene-root` : la racine de scène ne contient
@@ -424,7 +469,9 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
               data-eclipsed={eclipsee}
               className={styles.etiquette}
             >
-              <span className={styles.nom}>{labels.sections[section].name}</span>
+              <span className={styles.nom}>
+                {scrambled[section] ?? labels.sections[section].name}
+              </span>
               <span className={styles.accroche}>{labels.sections[section].tagline}</span>
             </p>
           )
