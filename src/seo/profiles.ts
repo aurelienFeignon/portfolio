@@ -1,10 +1,9 @@
 /**
  * Les profils publics de la personne que ce site décrit (P4-09).
  *
- * **Pourquoi ces adresses existent en un seul endroit.** Elles sont émises
- * aujourd'hui par le `sameAs` du `Person` des données structurées, et elles
- * seront demain le contenu des liens du pied de page (Q14, réponse par défaut
- * appliquée depuis la Phase 1, jamais rendue). Deux endroits qui écriraient la
+ * **Pourquoi ces adresses existent en un seul endroit.** Elles sont émises par
+ * le `sameAs` du `Person` des données structurées et par les liens du pied de
+ * page (D15, P8-18). Deux endroits qui écriraient la
  * même adresse finiraient par ne plus écrire la même : un `sameAs` qui désigne
  * un profil et un lien visible qui en désigne un autre est une contradiction que
  * rien ne signale.
@@ -39,14 +38,14 @@
  * l'utilisateur) : changer une adresse ici impose de la changer là-bas aussi.
  */
 
-/**
- * L'ordre est stable et sans signification : il est celui du HTML servi, et deux
- * builds ne doivent pas produire deux documents différents.
- */
 export const PROFILES = {
   github: 'https://github.com/aurelienFeignon',
   linkedin: 'https://www.linkedin.com/in/aurelien-feignon/',
 } as const
 
-/** Les mêmes, en liste : le `sameAs` des données structurées. */
+/**
+ * Les mêmes, en liste : le `sameAs` des données structurées. L'ordre est stable et sans
+ * signification : il est celui du HTML servi, et deux builds ne doivent pas produire deux
+ * documents différents.
+ */
 export const PROFILE_URLS: readonly string[] = [PROFILES.github, PROFILES.linkedin]

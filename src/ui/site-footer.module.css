@@ -93,7 +93,7 @@
   }
 }
 
-/* Le lien de confidentialité (P10-18) : une cible tactile, comme tout lien du site. */
+/* Les liens du pied de page : une cible tactile, comme tout lien du site. */
 .link {
   composes: tapTarget from './tap-target.module.css';
 
