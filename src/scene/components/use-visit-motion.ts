@@ -42,7 +42,7 @@ export function useVisitMotion(
   const [scrambled, setScrambled] = useState<Partial<Record<Section, string>>>({})
 
   useEffect(() => {
-    if (!animated || !claimVisitStart()) return
+    if (!animated) return
     const start = performance.now()
 
     const counters = [...document.querySelectorAll<HTMLElement>('[data-count]')].map((element) => ({
@@ -51,7 +51,17 @@ export function useVisitMotion(
     }))
     const locale = document.documentElement.lang || 'fr'
 
+    // Réclamé au premier tic, pas dans le corps de l'effet : le double passage de StrictMode
+    // (développement) le rendrait sinon déjà pris, et rien ne jouerait jamais en local.
+    let claimed = false
     const timer = window.setInterval(() => {
+      if (!claimed) {
+        if (!claimVisitStart()) {
+          window.clearInterval(timer)
+          return
+        }
+        claimed = true
+      }
       const elapsed = performance.now() - start
       const next: Partial<Record<Section, string>> = {}
       for (const [section, { delay, duration }] of Object.entries(SCRAMBLE) as [
