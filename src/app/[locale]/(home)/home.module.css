@@ -45,11 +45,42 @@
   color: var(--color-accent);
 }
 
-/* GitHub, en icône carrée (D15, P8-25) : la cible tactile dans les deux sens. */
+/* GitHub, en icône carrée sur ordinateur (D15, P8-25) : la cible tactile dans les deux sens. */
 .icon {
   justify-content: center;
+  gap: var(--space-2);
   min-width: var(--tap-target-min);
   padding-inline: var(--space-3);
+}
+
+/*
+ * Sur mobile (maquette `Mobile`) : le CV en pleine largeur, puis LinkedIn et GitHub en deux
+ * moitiés ; GitHub y porte son nom, l'icône seule ne revient qu'au-delà.
+ */
+@media (max-width: 59.999rem) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actions > li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .actions .action {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .icon svg {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .iconLabel {
+    display: none;
+  }
 }
 
 /*

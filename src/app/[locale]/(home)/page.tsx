@@ -100,6 +100,8 @@ export default async function HomePage({ params }: LocaleParams) {
             aria-label="GitHub"
           >
             <GitHubMark />
+            {/* Le nom en toutes lettres sur mobile (maquette `Mobile`), l'icône seule au-delà. */}
+            <span className={home.iconLabel}>GitHub</span>
           </a>
         </li>
       </ul>
@@ -117,6 +119,9 @@ export default async function HomePage({ params }: LocaleParams) {
           )
         })}
       </dl>
+
+      {/* Sur mobile, la carte après les chiffres, comme la maquette (P8-25). */}
+      <SceneFrame placement="flow" />
 
       <SectionGuide locale={locale} links={sectionLinks(locale)} />
 

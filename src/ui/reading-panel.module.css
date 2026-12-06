@@ -126,6 +126,38 @@
   composes: aside base glass;
 }
 
+/*
+ * L'accueil sur mobile (maquette `Mobile`, P8-25) : la présentation d'abord, sur le fond de la
+ * page — plus de bande de scène en haut ni de feuille qui la recouvre. La carte vient après les
+ * chiffres, dans son cadre (`SceneFrame` `flow`), réservé dès le rendu serveur : aucun décalage
+ * au montage de la scène.
+ */
+@media (max-width: 59.999rem) {
+  .home {
+    margin-top: 0;
+    padding-top: var(--space-6);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
+
+.frameFlow {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+}
+
+@media (min-width: 60rem) {
+  .frameFlow {
+    display: none;
+  }
+}
+
 @media (min-width: 60rem) {
   .home {
     position: relative;
