@@ -119,8 +119,11 @@
  * le fond de la page — la scène est découpée au cadre de droite, aucun texte ne la recouvre.
  * Dans le flux, et non fixe : le pied de page la suit, en pleine largeur.
  */
+/* ⛔ `aside base glass`, et non `aside` seul : la composition n'est pas transitive au build, et
+   sans `base` le panneau perdait son `z-index` — sur mobile, la scène passait DEVANT lui
+   (e2e mobile-safari de #145). */
 .home {
-  composes: aside;
+  composes: aside base glass;
 }
 
 @media (min-width: 60rem) {
