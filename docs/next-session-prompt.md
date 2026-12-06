@@ -73,6 +73,18 @@ P8-24** de la roadmap, une PR par tâche. « Senior » sort du site ; les chiffr
 utilisateurs Askor, 27 outils, ~3 000 tests) sont confirmés par l'utilisateur ; le bouton CV mène à
 `/[locale]/contact`.
 
+**État au 2026-12-06** : P8-16 à P8-23 en production (#135 à #142, une PR par tâche). P8-24 :
+bundle, polices et Lighthouse de la CI relevés (`performance-budget.md` §4.6 : performance de
+labo inchangée par la refonte), le chunk 3D relevé par la CI. ⚠️ Restent **à faire par
+l'utilisateur** : Core Web Vitals du site réel (production derrière Cloudflare Access), GPU sur un
+vrai appareil (`?debug=scene`). ⚠️ Une comparaison avec les maquettes (captures CI du 2026-12-06,
+branche `chore/comparaison-maquettes`) a montré des écarts nets : voir la roadmap.
+**Hypothèses de la refonte à valider** (roadmap, lignes P8-18 à P8-23) : nuances ambre des familles
+de compétences sur rendu réel ; textes anglais de la colonne latérale ; mini-carte SVG non reprise ;
+le lien de langue de l'en-tête mène au même endroit, pas à la même page ; démarrage par allumage
+plutôt que la séquence contour → pistes → processeurs ; transition carte → titre seulement sans la
+scène. Les autres fiches attendent leur texte (D15).
+
 ### Reprise du 2026-12-01 : P10-07 en production, CV reçu en boîte de réception
 
 **#120 (P10-07 + P10-16) fusionnée et déployée le 2026-12-01**, sur feu vert de `mma-c06-pilote`
@@ -252,7 +264,7 @@ URL, tout le reste rend toujours 302.
 
 | Relevé | Valeur | Seuil |
 |---|---|---|
-| Chunk 3D, socle partagé, JS par route | chiffres courants en **un seul endroit** : [`performance-budget.md`](./performance-budget.md) §4.5 | — |
+| Chunk 3D, socle partagé, JS par route | chiffres courants en **un seul endroit** : [`performance-budget.md`](./performance-budget.md) §4.6 (après la refonte D15 ; le chunk 3D est relevé par la CI à chaque build) | — |
 | Image de production | **281 Mo** | cible 250 · bloquant 400 |
 | Tests | **1380** verts (2026-11-17, après #109) ; couverture de `src/scene/state` : **100 %** sur les quatre axes (2026-10-31, après le retrait de NEXUS et de `closeUp`). Le chiffre global du dépôt n'a pas été relevé | ≥ 80 % |
 | E2E | **185** sur 5 profils (2026-11-17, rejoué après #109 ; relevé précédent 2026-11-02, contre l'image de production ; `panel-during-transition` et `content-once` échouent parfois sous la charge de la suite complète, verts en isolé) | — |

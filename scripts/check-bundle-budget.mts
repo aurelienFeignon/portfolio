@@ -10,10 +10,7 @@
  * Les scripts marqués `nomodule` ne sont servis qu'aux navigateurs anciens : ils
  * sont mesurés et affichés, mais hors budget (vision.md §5.6).
  */
-import { gzipSync } from 'node:zlib'
-import { readFileSync } from 'node:fs'
-
-import { firstVisitScripts, onDisk } from './first-visit-scripts.mts'
+import { firstVisitScripts, gzipKilobytes, onDisk } from './first-visit-scripts.mts'
 
 /**
  * Socle du framework mesuré le 2026-08-11 (Next 16.3.0 + React 19.2.8) sur une
@@ -37,21 +34,20 @@ const SHARED_TARGET_KB = BASELINE_KB + 10
 const ROUTE_TARGET_KB = 25
 const ROUTE_BLOCKING_KB = 40
 
-function gzipKilobytes(staticPath: string): number {
-  return gzipSync(readFileSync(onDisk(staticPath)), { level: 9 }).byteLength / 1024
-}
+/** Poids `gzip -9` d'un script référencé par le HTML (`/_next/…`). */
+const staticKb = (src: string): number => gzipKilobytes(onDisk(src))
 
 const routes = firstVisitScripts()
 
 // Socle partagé = scripts présents sur TOUTES les routes. Déduit des pages
 // réelles, jamais d'un champ de manifeste dont le sens peut changer.
 const shared = routes[0]!.modern.filter((src) => routes.every((r) => r.modern.includes(src)))
-const sharedKb = shared.reduce((sum, src) => sum + gzipKilobytes(src), 0)
-const legacyKb = routes[0]!.legacy.reduce((sum, src) => sum + gzipKilobytes(src), 0)
+const sharedKb = shared.reduce((sum, src) => sum + staticKb(src), 0)
+const legacyKb = routes[0]!.legacy.reduce((sum, src) => sum + staticKb(src), 0)
 
 console.log(`Socle partagé par les ${routes.length} routes prérendues :`)
-for (const src of [...shared].sort((a, b) => gzipKilobytes(b) - gzipKilobytes(a))) {
-  console.log(`  ${gzipKilobytes(src).toFixed(1).padStart(7)} Ko  ${src.replace('/_next/', '')}`)
+for (const src of [...shared].sort((a, b) => staticKb(b) - staticKb(a))) {
+  console.log(`  ${staticKb(src).toFixed(1).padStart(7)} Ko  ${src.replace('/_next/', '')}`)
 }
 console.log(`  ${legacyKb.toFixed(1).padStart(7)} Ko  (nomodule, hors budget)`)
 
@@ -65,7 +61,7 @@ console.log(`\n  JS propre à chaque route (hors socle) :`)
 const routeOverruns: string[] = []
 for (const route of routes) {
   const own = route.modern.filter((src) => !shared.includes(src))
-  const kb = own.reduce((sum, src) => sum + gzipKilobytes(src), 0)
+  const kb = own.reduce((sum, src) => sum + staticKb(src), 0)
   const verdict = kb > ROUTE_BLOCKING_KB ? '✗' : kb > ROUTE_TARGET_KB ? '⚠' : '✓'
   console.log(`    ${verdict} ${kb.toFixed(1).padStart(6)} Ko  ${route.name}`)
   if (kb > ROUTE_BLOCKING_KB) routeOverruns.push(`${route.name} (${kb.toFixed(1)} Ko)`)

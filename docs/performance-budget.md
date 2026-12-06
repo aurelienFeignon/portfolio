@@ -252,7 +252,8 @@ compte des composants `drei` de la §4.3 n'est toujours gardé par rien de budg�
 
 ### 4.5 Le chunk 3D de la carte mère — 2026-10-30 (P8-15i)
 
-Seul endroit des chiffres courants du site (les autres documents y renvoient). Mesuré par
+⚠️ Les chiffres courants sont désormais en §4.6 (après la refonte D15) ; cette section reste le
+relevé de référence du chunk 3D mesuré à la main. Mesuré par
 `make bundle`, `gzip -9` :
 
 | Relevé | Valeur | Seuil |
@@ -264,6 +265,48 @@ Seul endroit des chiffres courants du site (les autres documents y renvoient). M
 Le plan de la carte (un JSON par locale) est un chunk différé **à part**, que ces 249,0 Ko ne
 comptent pas ; son poids et les appels de dessin sont en [`carte-mere.md`](./carte-mere.md) §12.5,
 où la mesure GPU réelle reste aussi à faire par l'utilisateur.
+
+### 4.6 Après la refonte D15 — 2026-12-06 (P8-24)
+
+Relevé par la CI de `main` après #141 (run `47659438814`, `check-bundle-budget.mts`, `gzip -9`).
+⭐ Depuis P8-24, `check-scene-isolation.mts` relève aussi le **chunk 3D** à chaque build et refuse
+le build au-delà du seuil bloquant de 350 Ko : le chiffre ne dépend plus d'un `make bundle` à la main.
+
+| Relevé | Valeur | Avant (§4.5, 2026-10-30) | Seuil |
+|---|---|---|---|
+| Socle partagé | **128,6 Ko** | 128,7 Ko | cible 136 · bloquant 146 |
+| JS propre à chaque route | **20,6 Ko** | 14,4 Ko | cible 25 · bloquant 40 |
+| Chunk 3D différé | relevé par la CI à chaque build (ligne « Chunk 3D différé ») | 249,0 Ko | cible 300 · bloquant 350 |
+
+**+6,2 Ko par route** : c'est le prix de la refonte dans le seul composant client (`SceneMount`,
+ADR-0010) — le survol croisé (P8-20, #138) et les quatre animations d'accueil (P8-21, #140). Le
+JavaScript applicatif reste celui de `SceneMount` : les pages n'en ajoutent aucun (la langue de
+l'en-tête, la colonne latérale et la transition de P8-23 sont du HTML et du CSS). Marge restante :
+4,4 Ko avant la cible, 19,4 Ko avant le seuil bloquant.
+
+**Polices** (`src/ui/fonts.ts`, `next/font/local`, une seule graisse variable chacune) :
+
+| Fichier | Poids | Préchargée |
+|---|---|---|
+| `inter-latin-wght.woff2` | **47,1 Ko** | oui (texte courant, élément LCP) |
+| `jetbrains-mono-latin-wght.woff2` | **39,5 Ko** | non — mais la refonte l'affiche dès l'en-tête (« EN », étiquettes), donc chargée à la première visite |
+
+**Lighthouse de la CI** (contre l'image de production, `check-lighthouse.mts`, §3.1) — relevé
+avant la refonte (#135, run `47641173059`) et après (#142, run `47674279532`) :
+
+| Page | Performance mobile | Performance desktop | Accessibilité · SEO |
+|---|---|---|---|
+| `/fr` | 71 → **70–71** | 69 → **69** | 100 · 100 |
+| `/fr/experiences/askor` | 89 → **91–92** | 100 → **100** | 100 · 100 |
+
+La refonte (survol croisé, quatre animations, halo) ne déplace pas la performance de labo. ⚠️ Le
+69–71 de l'accueil n'est pas nouveau : c'est celui de la scène sur le runner partagé, relevé sans
+être bloquant (§3.1).
+
+⚠️ **Non mesuré par P8-24, et pourquoi** : les Core Web Vitals **du site réel** (la production est
+derrière Cloudflare Access : toute mesure externe se heurte à la redirection) ; le GPU (draw calls,
+triangles) après les couleurs par section et le halo, qui se lit sur un vrai appareil via
+`?debug=scene` (`carte-mere.md` §12.5). Les deux restent à relever, avec le protocole de §6.3.
 
 ## 5. Budget des assets 3D
 
