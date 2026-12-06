@@ -77,16 +77,13 @@ export function ReadingPanel({
  *
  * - `fixed` : l'accueil, la scène à droite de l'écran ;
  * - `inline` : la colonne latérale d'une fiche, la carte au-dessus de « En bref » (maquette
- *   `Augure`) — la carte 3D elle-même, pas un dessin.
+ *   `Augure`) — la carte 3D elle-même, pas un dessin ;
+ * - `flow` : l'accueil sur mobile (maquette `Mobile`), dans le fil de la page, après les chiffres.
  *
- * Masqué sous la largeur d'ordinateur : la scène y garde sa disposition de toujours.
+ * `fixed` et `inline` sont masqués sous la largeur d'ordinateur, `flow` au-dessus.
  */
-export function SceneFrame({ placement }: { readonly placement: 'fixed' | 'inline' }) {
-  return (
-    <div
-      data-scene-frame=""
-      aria-hidden="true"
-      className={placement === 'fixed' ? styles.frame : styles.frameInline}
-    />
-  )
+const FRAME_CLASS = { fixed: styles.frame, inline: styles.frameInline, flow: styles.frameFlow }
+
+export function SceneFrame({ placement }: { readonly placement: keyof typeof FRAME_CLASS }) {
+  return <div data-scene-frame="" aria-hidden="true" className={FRAME_CLASS[placement]} />
 }
