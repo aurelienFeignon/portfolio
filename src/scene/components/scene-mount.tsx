@@ -125,12 +125,16 @@ function zoneLibre(): Rect | null {
 }
 
 /**
- * Le cadre de scène affiché (D15, P8-25) : sur ordinateur, l'accueil et la fiche d'une expérience
- * montrent la carte DANS un cadre (`SceneFrame`). Absent ou masqué (mobile) : `null`.
+ * Le cadre de scène affiché (D15, P8-25) : l'accueil et, sur ordinateur, la fiche d'une
+ * expérience montrent la carte DANS un cadre (`SceneFrame`). Absent ou masqué : `null`.
  */
 function cadreDeScene(): Rect | null {
-  const cadre = document.querySelector<HTMLElement>('[data-scene-frame]')
-  if (cadre === null || getComputedStyle(cadre).display === 'none') return null
+  // Une page peut en porter deux — l'accueil : fixe sur ordinateur, dans le flux sur mobile — ;
+  // celui que la largeur affiche l'emporte.
+  const cadre = [...document.querySelectorAll<HTMLElement>('[data-scene-frame]')].find(
+    (element) => getComputedStyle(element).display !== 'none',
+  )
+  if (cadre === undefined) return null
   const { x, y, width, height } = cadre.getBoundingClientRect()
   return { x, y, width, height }
 }

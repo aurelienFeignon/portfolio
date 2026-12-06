@@ -24,6 +24,13 @@
   gap: var(--space-3);
 }
 
+/* Sur mobile, empilées en pleine largeur (maquette `Mobile`, P8-25) : plus de grille à trou. */
+@media (max-width: 59.999rem) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .card {
   composes: surface from './surface.module.css';
 
