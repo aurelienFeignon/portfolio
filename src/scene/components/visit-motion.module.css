@@ -1,0 +1,56 @@
+/*
+ * Les animations d'accueil (D15, P8-21) : le démarrage et le halo. À part de
+ * `scene-mount.module.css`, dont le banc de contraste des étiquettes (P8-08) lit chaque
+ * `opacity` et chaque `background` comme ceux d'une étiquette : un dégradé de halo y est une
+ * « forme illisible », et son opacité 0 passerait pour celle d'une étiquette cachée.
+ */
+
+/*
+ * Le démarrage (D15, P8-21, animation 2) : une fois par visite, la scène se révèle du centre
+ * vers les bords en ~1,2 s, par-dessus son fondu. La classe n'est posée que si la personne
+ * accepte le mouvement (`use-visit-motion.ts`) ; la règle ci-dessous la neutralise quand même.
+ */
+.demarrage {
+  animation: demarrage 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes demarrage {
+  from {
+    clip-path: inset(48% 48% 48% 48% round 12px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+/*
+ * Le halo qui suit la souris (animation 5) : un calque DOM, sans coût GPU, éteint tant que le
+ * pointeur n'a pas bougé. Il ne capte aucun événement : la carte reste survolable dessous.
+ */
+.halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    200px circle at var(--halo-x, -200px) var(--halo-y, -200px),
+    color-mix(in srgb, var(--color-accent) 10%, transparent),
+    transparent 70%
+  );
+  transition: opacity 300ms ease-out;
+}
+
+.halo[data-on='true'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demarrage {
+    animation: none;
+  }
+
+  .halo {
+    display: none;
+  }
+}

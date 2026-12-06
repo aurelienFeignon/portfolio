@@ -57,6 +57,7 @@ import type { LabelElements } from './board/label-projector'
 import { SceneBoundary } from './scene-boundary'
 import { useVisitMotion } from './use-visit-motion'
 import styles from './scene-mount.module.css'
+import visit from './visit-motion.module.css'
 
 const SceneCanvas = dynamic(() => import('./scene-canvas'), { ssr: false })
 
@@ -415,7 +416,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
           styles.decor,
           visible ? '' : styles.cachee,
           cliquable ? styles.pointe : '',
-          booting ? styles.demarrage : '',
+          booting ? visit.demarrage : '',
         ]
           .filter(Boolean)
           .join(' ')}
@@ -436,7 +437,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
             {...(diagnostics ? { onReadings: setReleves } : {})}
           />
         </SceneBoundary>
-        {anime && <div ref={halo} className={styles.halo} aria-hidden="true" />}
+        {anime && <div ref={halo} className={visit.halo} aria-hidden="true" />}
       </div>
       {/*
        * ⭐ Les étiquettes de la carte, HORS de `data-scene-root` : la racine de scène ne contient
