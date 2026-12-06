@@ -79,6 +79,14 @@ export const en: Messages = {
 
   experience: {
     highlights: 'Highlights',
+    facts: {
+      label: 'At a glance',
+      role: 'Role',
+      period: 'Period',
+      setting: 'Setting',
+      codeAccess: 'Source code',
+      next: 'Next experience',
+    },
   },
 
   skills: {

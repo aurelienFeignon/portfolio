@@ -47,6 +47,8 @@ highlights:
   - "Reliability and operations: backtesting engine and rolling indicators, proven backup and restore chain, Grafana observability."
   - Continuous integration on a self-hosted runner, unified Vitest and pytest test gate, 214 versioned migrations.
 tagline: Project lead · real-time predictive platform
+setting: Personal project
+codeAccess: Private repository
 figures:
   - value: '~30'
     label: RabbitMQ workers
