@@ -32,9 +32,9 @@ export const KEY_FIGURES: readonly KeyFigure[] = [
 export function formatKeyFigure(
   locale: Locale,
   figure: KeyFigure,
-  template: string | undefined,
+  text: Messages['home']['figures'][KeyFigureKey],
 ): string {
   const number = new Intl.NumberFormat(locale).format(figure.value)
   const shown = figure.approximate ? `~${number}` : number
-  return template ? template.replace('{n}', shown) : shown
+  return 'template' in text ? text.template.replace('{n}', shown) : shown
 }

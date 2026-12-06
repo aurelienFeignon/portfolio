@@ -11,10 +11,7 @@ const NARROW_NBSP = ' '
 
 function shown(locale: 'fr' | 'en') {
   const { figures } = getMessages(locale).home
-  return KEY_FIGURES.map((figure) => {
-    const text = figures[figure.key]
-    return formatKeyFigure(locale, figure, 'template' in text ? text.template : undefined)
-  })
+  return KEY_FIGURES.map((figure) => formatKeyFigure(locale, figure, figures[figure.key]))
 }
 
 describe('chiffres clés', () => {

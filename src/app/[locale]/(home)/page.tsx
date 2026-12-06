@@ -74,7 +74,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <JsonLd data={structuredData} />
       <div className={home.intro}>
         <p className={page.eyebrow}>{messages.home.eyebrow}</p>
-        <h1 className={home.display}>{messages.site.name}</h1>
+        <h1 className={page.display}>{messages.site.name}</h1>
         <p className={lead.lead}>{messages.site.intro}</p>
       </div>
 
@@ -103,9 +103,7 @@ export default async function HomePage({ params }: LocaleParams) {
           return (
             <div key={figure.key} className={home.figure}>
               <dt className={home.figureLabel}>{text.label}</dt>
-              <dd className={home.figureValue}>
-                {formatKeyFigure(locale, figure, 'template' in text ? text.template : undefined)}
-              </dd>
+              <dd className={home.figureValue}>{formatKeyFigure(locale, figure, text)}</dd>
             </div>
           )
         })}

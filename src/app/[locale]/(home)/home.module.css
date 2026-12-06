@@ -10,14 +10,6 @@
   gap: var(--space-3);
 }
 
-.display {
-  margin: 0;
-  font-size: var(--text-3xl);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
 /* Les liens principaux : le CV en plein cyan, les profils en contour. */
 .actions {
   composes: bareList from '../../../ui/bare-list.module.css';
