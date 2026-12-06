@@ -122,6 +122,5 @@
   composes: tapTarget from './tap-target.module.css';
 
   color: inherit;
-  text-decoration: underline;
   text-underline-offset: 0.2em;
 }

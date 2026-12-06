@@ -136,7 +136,6 @@
   padding-inline: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
-  text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
