@@ -116,9 +116,12 @@ export function SiteHeader({
           {...(current === 'contact' ? { 'aria-current': 'page' as const } : {})}
         >
           {/* L'espace HORS de l'enveloppe : dedans, le calcul du nom accessible le perd
-              (« Recevoir leCV »). */}
-          <span className={styles.resumeLead}>{messages.nav.resume.lead}</span>{' '}
-          {messages.nav.resume.short}
+              (« Recevoir leCV »). Et le tout dans un `span` : le lien est un conteneur flex, où
+              un espace entre deux éléments n'est pas dessiné — l'écran affichait « leCV ». */}
+          <span>
+            <span className={styles.resumeLead}>{messages.nav.resume.lead}</span>{' '}
+            {messages.nav.resume.short}
+          </span>
         </a>
       </div>
     </header>
