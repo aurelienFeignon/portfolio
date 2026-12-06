@@ -29,7 +29,7 @@ Statuts : `PROPOSÉ` · `ACCEPTÉ` · `REMPLACÉ PAR ADR-xxxx` · `ABANDONNÉ`
 
 | # | Titre | Statut | Phase d'application |
 |---|---|---|---|
-| [0010](./0010-styling-strategy.md) | Style : CSS Modules et tokens en variables CSS | ACCEPTÉ | 4 |
+| [0010](./0010-styling-strategy.md) | Style : CSS Modules et tokens en variables CSS | ACCEPTÉ, **amendé le 2026-12-04** (D15) | 4 |
 
 ## Décisions actées (Phase 5)
 
@@ -67,6 +67,7 @@ pas encore. Les instruire maintenant produirait une décision inventée plutôt 
 
 | Date | ADR | Nature du changement | Origine |
 |---|---|---|---|
+| 2026-12-04 | 0010 | Amendement (D15, refonte du design) : **décision maintenue** au déclencheur de réexamen « direction artistique dense » ; tokens aux valeurs des maquettes, **un accent par section**, Inter et JetBrains Mono **hébergées par le site** (`next/font/local`, aucune requête vers un tiers). ADR-0002, -0003, -0004, -0012 et -0016 **inchangés** : la scène 3D reste (option b). | Décision de l'utilisateur (D15) |
 | 2026-11-25 | 0006 | Confirmation (P10-11) : quota du plan **connu** (offre gratuite partagée avec Augure), plafond global **conservé** sans changement ; domaine Active, SPF et DKIM OK chez Mailjet. Mise en œuvre (P10-13) : **sous-compte `portfolio` pris**, l'offre gratuite l'incluant — c'est la condition que posait la décision, pas un changement ; domaine retiré du compte principal ; expéditeur `cv@aurelienfeignon.com`. Le cloisonnement du quota n'est pas établi : le plafond reste la protection. | Relevé et gestes de l'exploitant |
 | 2026-10-31 | 0012 | Révision (P8-15, #86) : ⛔ **le temps de transition ne se compte plus en images.** Chaque pas est borné par `TRANSITION_IMAGE_MAX_S` (0,5 s, `camera-motion.ts`) : en CI (WebGL logiciel, ~300 ms par image), une transition durait ~5 s et E2E-17 dépassait ses 30 s ; un appareil faible vivait le même défaut. Une durée annoncée en secondes ne se compte pas en images. | Défaut trouvé par la porte de la PR |
 | 2026-10-30 | 0004 | Amendement (D14, carte mère, P8-15h) : **une sérigraphie peinte est autorisée pour la seule décoration sans langue** — années, repères de composants (`U1`, `IC12`, `R3`), référence de la carte. Elle double une information présente dans le DOM ou n'en porte aucune ; tout nom (compétence, famille, employeur, projet) reste une étiquette HTML `aria-hidden`. Point 6 de la décision ; `carte-mere.md` §9. La composition NEXUS de D11 (univers, noyau, gros plans calculés autour du noyau) est retirée du code avec ses composants. | Décision de l'utilisateur (D14) |
