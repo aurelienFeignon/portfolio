@@ -23,9 +23,8 @@
  * visiteur **n'est nulle part** : rien n'y est marqué. Lui donner `'home'`
  * aurait annoncé « page courante » sur un lien qui mène ailleurs — la faute
  * exacte que la revue de P4-02 a relevée sur les pages de détail. La page de contact
- * (P10-06) non plus : elle n'est pas dans la navigation tant que l'envoi réel (P10-07) n'est pas
- * validé, donc rien n'y est marqué. La page de confidentialité (P10-18) n'est pas dans la
- * navigation non plus.
+ * (P10-06) n'est pas dans la navigation : c'est le bouton du CV (D15), qui y mène, qui y est
+ * marqué. La page de confidentialité (P10-18) n'est dans aucun des deux : rien n'y est marqué.
  *
  * Comme `SiteNav`, ce composant reçoit ses **liens tout faits** — `ui` ne peut
  * pas importer `routing` (`architecture.md` §1.2), et c'est ce qui le rend
@@ -91,7 +90,10 @@ export function SiteHeader({
           href={resumeHref}
           {...(current === 'contact' ? { 'aria-current': 'page' as const } : {})}
         >
-          {messages.nav.resume}
+          {/* L'espace HORS de l'enveloppe : dedans, le calcul du nom accessible le perd
+              (« Recevoir leCV »). */}
+          <span className={styles.resumeLead}>{messages.nav.resume.lead}</span>{' '}
+          {messages.nav.resume.short}
         </a>
       </div>
     </header>

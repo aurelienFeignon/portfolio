@@ -134,7 +134,7 @@
    * nombres n'est recopié en TypeScript.
    */
   --header-h: 4.25rem;
-  --footer-h: 3rem;
+  --footer-h: 4.5rem; /* le socle sur deux lignes, panneau le plus étroit (site-footer) */
   --panel-width: clamp(24rem, 38vw, 38rem);
   /*
    * P8-05 — bornée par la LARGEUR : la carte est en paysage, et sur un téléphone en portrait

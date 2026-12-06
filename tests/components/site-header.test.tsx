@@ -101,7 +101,7 @@ describe('en-tête du site', () => {
   it('porte le bouton du CV, qui mène à la page de contact (D15)', () => {
     renderHeader()
 
-    const resume = screen.getByRole('link', { name: 'Télécharger le CV' })
+    const resume = screen.getByRole('link', { name: 'Recevoir le CV' })
     expect(resume).toHaveAttribute('href', '/fr/contact')
     expect(resume).not.toHaveAttribute('aria-current')
   })
@@ -109,7 +109,7 @@ describe('en-tête du site', () => {
   it('marque le bouton du CV sur la page de contact', () => {
     renderHeader({ current: 'contact' })
 
-    expect(screen.getByRole('link', { name: 'Télécharger le CV' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Recevoir le CV' })).toHaveAttribute(
       'aria-current',
       'page',
     )

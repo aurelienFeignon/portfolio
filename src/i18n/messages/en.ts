@@ -15,7 +15,7 @@ export const en: Messages = {
 
   nav: {
     label: 'Main navigation',
-    resume: 'Download my CV',
+    resume: { lead: 'Get my', short: 'résumé' },
   },
 
   language: {

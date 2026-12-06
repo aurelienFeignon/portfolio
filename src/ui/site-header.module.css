@@ -102,8 +102,11 @@
 }
 
 /*
- * Le bouton « Télécharger le CV » (D15) : l'appel à l'action de l'en-tête, plein cyan. Texte
- * sombre sur cyan : 11,5:1. Il passe à la ligne avec la navigation sur un écran étroit.
+ * Le bouton « Recevoir le CV » (D15) : l'appel à l'action de l'en-tête, plein cyan. Texte
+ * sombre sur cyan : 11,5:1.
+ * ⚠️ L'en-tête tient sur UNE ligne (P8-05). Sous 60rem, le bouton se réduit à « CV » (le
+ * début du libellé reste lu, hors écran) ; sous 34rem, il disparaît, et le pied de page, qui
+ * est alors dans le flux, porte le même lien (`site-footer.module.css`).
  */
 .resume {
   composes: tapTarget from './tap-target.module.css';
@@ -125,4 +128,21 @@
 
 .resume:focus-visible {
   outline-offset: 3px;
+}
+
+@media (max-width: 59.999rem) {
+  /* Hors écran, comme `.name` : lu, jamais rogné ni retiré. */
+  .resumeLead {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    transform: translateY(-150%);
+  }
+}
+
+@media (max-width: 33.999rem) {
+  .resume {
+    display: none;
+  }
 }

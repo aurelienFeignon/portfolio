@@ -1,15 +1,10 @@
 /**
- * Pied de page du site (P4-02).
+ * Pied de page du site (P4-02) : la mention de droits, les profils publics LinkedIn et
+ * GitHub (D15), le lien de confidentialité (P10-18), et sur un téléphone le lien du CV, que
+ * l'en-tête n'a plus la place de porter. C'est aussi le point de repère `contentinfo`.
  *
- * Volontairement pauvre, et pour une raison : ce qu'un pied de page contient
- * d'ordinaire n'existe pas encore ici. Le sélecteur de langue dépend de la page
- * affichée — il ne peut pas vivre dans un layout qui ne la connaît pas — et la
- * page de contact est en Phase 10. Y poser des liens morts ou une mention
- * traduite que personne ne lit coûterait une clé de dictionnaire pour rien
- * (`fr.ts` : aucune clé n'est écrite en prévision d'un usage).
- *
- * Il reste donc la mention de droits, qui est la seule information réelle — et
- * le point de repère `contentinfo`, que l'audit de P4-10 vérifiera.
+ * Le sélecteur de langue n'y vit pas : il dépend de la page affichée, et un layout qui ne la
+ * connaît pas ne peut pas le construire.
  *
  * `year` est une prop plutôt qu'un `new Date()` interne : le composant reste
  * pur, donc testable sans figer l'horloge, et la valeur est de toute façon
@@ -24,12 +19,15 @@ export function SiteFooter({
   locale,
   year,
   privacyHref,
+  resumeHref,
   profiles,
 }: {
   readonly locale: Locale
   readonly year: number
   /** Construite par l'appelant : `ui` ne dépend pas de `routing` (`architecture.md` §1.2). */
   readonly privacyHref: string
+  /** La page de contact, qui envoie le CV (D15) ; lien visible sur téléphone seulement. */
+  readonly resumeHref: string
   /** Les profils publics (D15) ; leurs adresses vivent dans `src/seo/profiles.ts`. */
   readonly profiles: { readonly github: string; readonly linkedin: string }
 }) {
@@ -52,6 +50,11 @@ export function SiteFooter({
           <li>
             <a className={styles.link} href={profiles.github} rel="me">
               GitHub
+            </a>
+          </li>
+          <li className={styles.phoneOnly}>
+            <a className={styles.link} href={resumeHref}>
+              {messages.nav.resume.lead} {messages.nav.resume.short}
             </a>
           </li>
           <li>
