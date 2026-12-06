@@ -60,5 +60,5 @@
   // ⚠️ Un répertoire exclu ne se vérifie plus tout seul — même trou que les
   // `.mts` de `scripts/` (phase-4-log §20.7). Chaque harnais porte donc sa
   // propre recette de vérification : voir `tools/compat-3d/README.md`.
-  "exclude": ["node_modules", "tools"]
+  "exclude": ["node_modules", "tools", ".worktrees"]
 }
