@@ -28,7 +28,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { hexToRgb } from '@/scene/state/board-render/geometry'
-import { PALETTE, TONES } from '@/scene/state/layout'
+import { PALETTE, SKILL_TONE_HEX, TONES } from '@/scene/state/layout'
 
 /** WCAG 2.2, 1.4.3 (AA) : le texte des étiquettes est petit (`--text-sm`, 0,75 rem pour un repère). */
 const AA_TEXT = 4.5
@@ -148,6 +148,8 @@ const STYLE = readLabelStyle()
 const BACKDROPS: Record<string, string> = {
   white: '#FFFFFF',
   ...Object.fromEntries(TONES.map((tone) => [tone, PALETTE[tone]])),
+  // Les nuances ambre des familles (D15, P8-20) : la carte les émet aussi.
+  ...Object.fromEntries(TONES.map((tone) => [`compétences/${tone}`, SKILL_TONE_HEX[tone]])),
 }
 
 describe('P8-08 — contraste des étiquettes de la carte sur la scène', () => {

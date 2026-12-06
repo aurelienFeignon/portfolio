@@ -38,12 +38,12 @@ import {
   hexToLinear,
   instances,
   type Ribbons,
-  routeTones,
+  routeColors,
   type Shape,
   traceRibbons,
   traceWidth,
 } from '@/scene/state/board-render/geometry'
-import { BOARD_DENSITY, type DensityTier, PALETTE } from '@/scene/state/layout'
+import { BOARD_DENSITY, type DensityTier, SECTION_HEX } from '@/scene/state/layout'
 import { type PulsePath, pulseFrame, pulsePaths } from '@/scene/state/board-render/pulses'
 import {
   instanceLevels,
@@ -279,7 +279,7 @@ export function buildBoard(file: BoardFile, tier: DensityTier, anisotropy: numbe
   geometries.push(silkGeometry)
 
   // Les pistes : une géométrie, une teinte par route.
-  const tones = routeTones(plan).map((tone) => hexToLinear(PALETTE[tone]))
+  const tones = routeColors(plan).map(hexToLinear)
   const traces = traceRibbons(plan.traces.routes, traceWidth)
   const traceLevel = new Float32Array(traces.routeIndex.length).fill(1)
   const traceGeometry = ribbonGeometry(
@@ -294,7 +294,8 @@ export function buildBoard(file: BoardFile, tier: DensityTier, anisotropy: numbe
   geometries.push(traceGeometry)
 
   // Le bus : une géométrie, une teinte par tronçon, les années éteintes en gris.
-  const segmentTones = plan.timeline.segments.map((s) => hexToLinear(PALETTE[s.tone]))
+  // Un seul cyan pour toutes les expériences (D15) ; les années éteintes restent grises.
+  const segmentTones = plan.timeline.segments.map(() => hexToLinear(SECTION_HEX.experiences))
   const bus = busRibbons(plan.timeline)
   const busLevel = new Float32Array(bus.segmentIndex.length).fill(1)
   const busGeometry = ribbonGeometry(
