@@ -32,14 +32,10 @@
 }
 
 /*
- * Un accent par section (D15). Expériences garde le cyan du site ; Projets et Compétences
- * redéfinissent `--color-accent`, que la bordure au survol (`surface`), le lien
+ * Un accent par section (D15). Expériences garde le cyan du site (pas de classe) ; Projets et
+ * Compétences redéfinissent `--color-accent`, que la bordure au survol (`surface`), le lien
  * (`accentLink`) et le carré lisent déjà. Le violet est le ton clair, lisible en texte.
  */
-.experiences {
-  /* rien : `--color-accent` est déjà le cyan des Expériences */
-}
-
 .projects {
   --color-accent: var(--color-violet-text);
 }
