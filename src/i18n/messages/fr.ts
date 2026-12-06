@@ -139,17 +139,17 @@ export const fr = {
   sections: {
     experiences: {
       name: 'Expériences',
-      description: 'Parcours professionnel : postes, missions et réalisations.',
+      description: 'EVEA Conseil, Augure : postes et réalisations.',
       tagline: 'Postes et missions',
     },
     projects: {
       name: 'Projets',
-      description: 'Projets personnels, professionnels et open source.',
+      description: 'Augure, Dedale, outils open source.',
       tagline: 'Applications et open source',
     },
     skills: {
       name: 'Compétences',
-      description: 'Langages, frameworks, outillage, infrastructure et pratiques.',
+      description: 'Stack, IA, infrastructure, pratiques.',
       tagline: 'Stack et architecture',
     },
   },

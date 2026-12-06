@@ -106,6 +106,56 @@
   }
 }
 
+/* ------------------------------------------------------------------- home */
+
+/* Le cadre de la scène (`SceneFrame`) : invisible sur mobile, où la scène garde sa bande en haut. */
+.frame {
+  display: none;
+}
+
+/*
+ * L'accueil (D15, P8-25). Sur mobile, la feuille d'`aside`, à l'identique (le mobile est repris à
+ * part). Sur ordinateur, la maquette : la présentation posée librement à gauche, sans verre, sur
+ * le fond de la page — la scène est découpée au cadre de droite, aucun texte ne la recouvre.
+ * Dans le flux, et non fixe : le pied de page la suit, en pleine largeur.
+ */
+/* ⛔ `aside base glass`, et non `aside` seul : la composition n'est pas transitive au build, et
+   sans `base` le panneau perdait son `z-index` — sur mobile, la scène passait DEVANT lui
+   (e2e mobile-safari de #145). */
+.home {
+  composes: aside base glass;
+}
+
+@media (min-width: 60rem) {
+  .home {
+    position: relative;
+    top: auto;
+    left: auto;
+    justify-content: center;
+    width: calc(var(--home-column) + var(--home-gutter));
+    max-height: none;
+    min-height: calc(100svh - var(--header-h) - var(--footer-h));
+    padding: var(--space-8) 0 var(--space-8) var(--home-gutter);
+    gap: var(--space-6);
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .frame {
+    position: fixed;
+    inset: var(--scene-frame-top) var(--scene-frame-right) var(--scene-frame-bottom)
+      var(--scene-frame-left);
+    display: block;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+  }
+}
+
 /* ---------------------------------------------------------------- reading */
 
 /* Une fiche : une colonne de lecture centrée, sans scène derrière. */

@@ -19,6 +19,24 @@
 }
 
 /*
+ * L'accueil sur ordinateur (D15, P8-25) : la scène est DÉCOUPÉE au cadre de droite
+ * (`SceneFrame`, mêmes variables `--scene-frame-*`). `clip-path` découpe aussi le pointeur : hors
+ * du cadre, ni survol ni clic n'atteignent la carte, et la présentation, à gauche, ne recouvre
+ * jamais le WebGL. Sous le canvas transparent, c'est le halo du fond de page (`globals.css`).
+ * Les étiquettes sont découpées de même : la caméra les pose dans le cadre, mais une étiquette
+ * en bord de cadre ne doit pas déborder sur le texte.
+ */
+@media (min-width: 60rem) {
+  :global(body:has([data-scene-frame])) .decor,
+  :global(body:has([data-scene-frame])) .etiquettes {
+    clip-path: inset(
+      var(--scene-frame-top) var(--scene-frame-right) var(--scene-frame-bottom)
+        var(--scene-frame-left) round var(--radius-lg)
+    );
+  }
+}
+
+/*
  * La scène apparaît en fondu une fois ses shaders compilés (`ShaderWarmup`) :
  * jusque-là le canvas ne rend rien, et c'est le halo CSS du fond qui tient lieu
  * de scène.
@@ -98,8 +116,9 @@
   --tone: var(--color-violet);
 }
 
+/* D15 (P8-25) : Compétences en ambre, comme sa zone et sa carte de navigation. */
 .etiquette[data-section='skills'] {
-  --tone: var(--color-sky);
+  --tone: var(--color-amber);
 }
 
 /*
@@ -118,7 +137,7 @@
 
 .etiquette[data-board-label^='family:'],
 .etiquette[data-board-label^='skill:'] {
-  --tone: var(--color-sky);
+  --tone: var(--color-amber);
 }
 
 .etiquette[data-board-label^='project:'] {

@@ -10,6 +10,13 @@
   gap: var(--space-3);
 }
 
+/* Sur ordinateur, le nom prend la taille de la maquette : la présentation n'a plus de panneau. */
+@media (min-width: 60rem) {
+  .intro h1 {
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+  }
+}
+
 /* Les liens principaux : le CV en plein cyan, les profils en contour. */
 .actions {
   composes: bareList from '../../../ui/bare-list.module.css';
@@ -36,6 +43,13 @@
 .action:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+/* GitHub, en icône carrée (D15, P8-25) : la cible tactile dans les deux sens. */
+.icon {
+  justify-content: center;
+  min-width: var(--tap-target-min);
+  padding-inline: var(--space-3);
 }
 
 /*
