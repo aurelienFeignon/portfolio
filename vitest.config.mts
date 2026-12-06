@@ -81,12 +81,10 @@ export default defineConfig({
         // donc d'introduire le mock comme pratique du dépôt — pour deux lignes.
         'src/app/**/error.tsx',
         'src/app/global-error.tsx',
-        // Routes de **métadonnée** de l'App Router (P4-08) : `icon.tsx` et
-        // `opengraph-image.tsx` ne rendent pas du HTML mais une image, et leur
-        // corps est de la composition — une seule décision les habitait, les
-        // initiales d'un nom, et elle en a été **sortie** (`src/ui/initials.ts`,
-        // couverte à 100 %). C'est la même règle que pour les pages, appliquée
-        // telle qu'elle est écrite.
+        // Route de **métadonnée** de l'App Router (P4-08) : `opengraph-image.tsx`
+        // ne rend pas du HTML mais une image, et son corps est de la composition.
+        // C'est la même règle que pour les pages, appliquée telle qu'elle est
+        // écrite.
         //
         // Elles sont exercées par les parcours E2E contre l'image de production,
         // qui vérifient que l'adresse annoncée répond réellement une image — ce
@@ -96,7 +94,6 @@ export default defineConfig({
         // parcours entier, et toutes ses branches, est `requestResume` (`src/features/resume`,
         // seuil de 95 %) ; l'action est exercée par les parcours E2E sans JavaScript (P10-10).
         'src/app/**/actions.ts',
-        'src/app/icon.tsx',
         // Types purs et déclarations : rien à exécuter.
         'src/**/*.d.ts',
         'src/**/types.ts',
