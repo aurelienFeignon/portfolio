@@ -99,6 +99,11 @@ export function SiteHeader({
             ? {}
             : { current })}
         />
+        {/* La langue affichée, sur ordinateur (maquette : « | FR EN », D15, P8-25) : un repère
+            visuel, pas un lien — décoratif, le lien d'à côté porte seul l'information utile. */}
+        <span className={styles.currentLanguage} aria-hidden="true">
+          {locale.toUpperCase()}
+        </span>
         {/* « EN » à l'œil, « EN English » au lecteur d'écran : le nom accessible CONTIENT le
             texte visible (WCAG 2.5.3). `lang` pour la prononciation, `hrefLang` pour la cible. */}
         <a

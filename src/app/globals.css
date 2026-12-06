@@ -148,6 +148,19 @@
   --scene-band: min(42svh, 78vw);
 
   /*
+   * L'accueil sur ordinateur (D15, P8-25) : la présentation à gauche, alignée sur l'en-tête, et
+   * le cadre de la scène à droite. Les quatre `--scene-frame-*` sont lus par le cadre
+   * (`reading-panel.module.css`) ET par la découpe de la couche de scène (`scene-mount.module.css`) :
+   * un seul rectangle, écrit une fois. La caméra, elle, MESURE le cadre (`SceneMount`).
+   */
+  --home-gutter: calc(var(--space-6) * 2 + 1px); /* le retrait de l'en-tête sur ordinateur */
+  --home-column: clamp(24rem, 40vw, 37rem);
+  --scene-frame-top: calc(var(--header-h) + var(--space-8));
+  --scene-frame-right: var(--home-gutter);
+  --scene-frame-bottom: calc(var(--footer-h) + var(--space-8));
+  --scene-frame-left: calc(var(--home-gutter) + var(--home-column) + var(--space-8) * 2);
+
+  /*
    * Cible tactile minimale : 44 px (WCAG 2.2 — 2.5.8 exige 24, les
    * recommandations mobiles 44). Nommée parce que P4-11 la vérifiera.
    */

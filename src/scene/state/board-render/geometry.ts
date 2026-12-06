@@ -532,7 +532,9 @@ export function instances(plan: BoardPlan, tier: DensityTier): BoardInstances {
     const lidSize = cpu.size * DIM.lid
     w.lids.add(x, body + lid / 2, z, lidSize, lid, lidSize)
     addPins(w.processorPins, cpu.center, cpu.size, DIM.cpuPin, 6)
-    const glow = scaled(hexToLinear(SECTION_HEX.projects), cpu.primary ? 1 : 0.55)
+    // D15 (P8-25) : chaque processeur porte franchement le violet des projets, le principal un cran
+    // au-dessus.
+    const glow = scaled(hexToLinear(SECTION_HEX.projects), cpu.primary ? 1 : 0.8)
     const g = cpu.size * DIM.cpuGlow
     w.glows.add(x, 0.003, z, g, 1, g, 0, glow)
   }

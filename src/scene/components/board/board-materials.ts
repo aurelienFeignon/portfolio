@@ -261,10 +261,11 @@ export function chipBodyMaterial(): MeshStandardMaterial & { userData: { rim: IU
 /**
  * Le capot métallique d'un processeur : aluminium brossé — un reflet en biais, une gorge gravée
  * à distance du bord, et une arête qui rougeoie de violet, avivée quand la vue est celle des
- * projets (`uGlow`).
+ * projets (`uGlow`). D15 (P8-25) : l'aluminium tire sur le violet, et l'arête rougeoie plus
+ * fort — sur la vue d'ensemble, le quartier des projets se lisait gris au milieu de l'ambre.
  */
 export function lidMaterial(): MeshStandardMaterial & { userData: { glow: IUniform<number> } } {
-  const material = new MeshStandardMaterial({ color: '#7A8494', roughness: 0.46, metalness: 0.55 })
+  const material = new MeshStandardMaterial({ color: '#8A82B4', roughness: 0.46, metalness: 0.55 })
   const glow: IUniform<number> = { value: 1 }
   material.userData['glow'] = glow
   withLocalFrame(
@@ -277,7 +278,7 @@ export function lidMaterial(): MeshStandardMaterial & { userData: { glow: IUnifo
     float sheen = top * clamp(0.5 - 0.6 * (vLocal.x - vLocal.z), 0.0, 1.0);
     totalEmissiveRadiance += vec3(0.05, 0.055, 0.07) * sheen;
     float arete = 1.0 - smoothstep(0.0, 0.03, top > 0.5 ? edge : fromTop);
-    totalEmissiveRadiance += uGlowColor * arete * 0.55 * uGlow;`,
+    totalEmissiveRadiance += uGlowColor * arete * 0.9 * uGlow;`,
     // La teinte d'instance (blanc au repos) porte le niveau de survol : le capot s'éclaircit
     // ou s'assombrit avec son processeur (P8-15f).
     { keepInstanceColor: true },
