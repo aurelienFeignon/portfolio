@@ -41,3 +41,8 @@ Thumbs.db
 
 # Extractions jetables (texte des PDF du CV, sondes) : jamais versionnées.
 .tmp/
+
+# Worktrees git, rangés DANS le dépôt (`git worktree add .worktrees/<nom>`)
+# plutôt qu'éparpillés dans le home : chacun est un arbre complet, à ne jamais
+# versionner ni analyser depuis le tronc.
+.worktrees/
