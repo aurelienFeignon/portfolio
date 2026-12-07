@@ -48,7 +48,7 @@ jobs:
       node: ${{ steps.read.outputs.node }}
       pnpm: ${{ steps.read.outputs.pnpm }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: read
         run: |
           node_version="$(grep -oP '^ARG NODE_VERSION=\K.*' Dockerfile)"
@@ -79,13 +79,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: versions
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: ${{ needs.versions.outputs.pnpm }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ needs.versions.outputs.node }}
           cache: pnpm
@@ -103,7 +103,7 @@ jobs:
 
       - name: Publier le rapport de couverture
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/
@@ -120,7 +120,7 @@ jobs:
     env:
       COMPOSE_PROD_CI: docker compose -f docker-compose.prod.yml -f docker-compose.ci.yml
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # L'image Playwright (~2 Go) se tire PENDANT la construction, qui ne
       # l'attend pas ; l'étape « Image Playwright disponible » en recueille
@@ -134,10 +134,10 @@ jobs:
             done; exit 1 ) > /tmp/playwright-pull.log 2>&1 &
           echo $! > /tmp/playwright-pull.pid
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       - name: Construire l'étage runner
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: runner
@@ -197,11 +197,11 @@ jobs:
           docker image tag portfolio:ci portfolio:local
           make check-image-size 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: ${{ needs.versions.outputs.pnpm }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ needs.versions.outputs.node }}
           cache: pnpm
@@ -251,7 +251,7 @@ jobs:
 
       - name: Publier le rapport Playwright
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/
@@ -276,9 +276,9 @@ jobs:
     outputs:
       image: ${{ steps.ref.outputs.image }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       # GHCR n'accepte que des minuscules, or le propriétaire du dépôt porte une
       # majuscule. Dérivé de `github.repository` plutôt qu'écrit en dur : le nom
@@ -286,14 +286,14 @@ jobs:
       - id: ref
         run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Construire et pousser
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           target: runner
