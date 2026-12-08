@@ -35,7 +35,12 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 
-import { sourcesModulePlanPur, sourcesPlanGenere } from './scene-isolation-rules.mts'
+import {
+  type SourceMapLue,
+  sourcesDeLaMap,
+  sourcesModulePlanPur,
+  sourcesPlanGenere,
+} from './scene-isolation-rules.mts'
 import { NEXT_DIR, firstVisitScripts, gzipKilobytes, onDisk } from './first-visit-scripts.mts'
 
 const CHUNKS_DIR = join(NEXT_DIR, 'static', 'chunks')
@@ -70,7 +75,7 @@ function analyser(chemin: string): Analyse {
   // On retombe sur le repli, qui s'affiche — un instrument dégradé se voit.
   const map = lien === undefined ? undefined : join(dirname(chemin), lien)
   if (map !== undefined && existsSync(map)) {
-    const sources = (JSON.parse(readFileSync(map, 'utf8')) as { sources?: string[] }).sources ?? []
+    const sources = sourcesDeLaMap(JSON.parse(readFileSync(map, 'utf8')) as SourceMapLue)
     return {
       script,
       modules: sources.filter((source) => MODULE_3D.test(source)),
