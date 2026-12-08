@@ -44,7 +44,8 @@ Dockerfile
 1. Le code source est **bind-mounté** ; `node_modules`, `.next` et les caches sont des **volumes
    nommés**, jamais visibles depuis l'hôte (évite l'écrasement par des binaires incompatibles).
 2. Le conteneur tourne avec l'**UID/GID de l'hôte**, pour qu'aucun fichier `root` n'apparaisse dans
-   le dépôt.
+   le dépôt. Sous Docker **rootless**, l'utilisateur de l'hôte correspond à l'UID 0 du conteneur :
+   `HOST_UID=0` / `HOST_GID=0` dans `.env` (lus par le Makefile) préservent alors la même règle.
 3. La version de Node est définie **en un seul endroit** (argument du Dockerfile), et répliquée
    dans `engines` et dans la CI.
 4. Un **Makefile** expose une interface de commandes stable (`make up`, `make test`, `make e2e`,

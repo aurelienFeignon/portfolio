@@ -17,8 +17,17 @@ COMPOSE_PROD := docker compose -f docker-compose.prod.yml
 # `id -g` renverrait le groupe *effectif*, qui n'est pas le bon sous `newgrp` ou
 # `sg` (il vaut alors `docker`). On lit le groupe primaire déclaré pour
 # l'utilisateur : c'est celui qui doit posséder les fichiers du dépôt.
-export HOST_UID := $(shell id -u)
-export HOST_GID := $(shell id -g $$(id -un))
+#
+# ⚠️ Docker **rootless** : l'UID 0 du conteneur EST l'utilisateur de l'hôte, et
+# l'UID 1000 du conteneur devient un UID subordonné (100999…) qui ne peut pas
+# écrire dans le dépôt. On y fixe donc `HOST_UID=0` / `HOST_GID=0` dans `.env`.
+# Seules ces deux lignes en sont lues (`sed`, pas `include`) : Make interpréterait
+# sinon tout le fichier, `$` et `#` des secrets compris. Une variable passée sur
+# la ligne de commande (`make up HOST_UID=…`) l'emporte toujours.
+ENV_UID := $(shell sed -n 's/^HOST_UID=//p' .env 2>/dev/null)
+ENV_GID := $(shell sed -n 's/^HOST_GID=//p' .env 2>/dev/null)
+export HOST_UID := $(or $(ENV_UID),$(shell id -u))
+export HOST_GID := $(or $(ENV_GID),$(shell id -g $$(id -un)))
 
 # Commande ponctuelle dans un conteneur jetable.
 RUN := $(COMPOSE) run --rm web
