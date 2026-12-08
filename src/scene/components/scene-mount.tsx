@@ -117,8 +117,8 @@ const largeurOrdinateur = (): boolean => largeur().matches
 const largeurInconnue = (): null => null
 
 /**
- * Le cadre de scène affiché (D15, P8-25, P8-27) : l'accueil, les sections et la fiche d'une
- * expérience montrent la carte DANS un cadre (`SceneFrame`) — lu dans le DOM, jamais recopié de
+ * Le cadre de scène affiché (D15, P8-25, P8-27) : l'accueil, les sections et les fiches
+ * montrent la carte DANS un cadre (`SceneFrame`) — lu dans le DOM, jamais recopié de
  * la feuille de style. ⭐ La scène n'apparaît que là : sans cadre affiché (`null`), elle est cachée.
  */
 function cadreDeScene(): Rect | null {
@@ -152,8 +152,8 @@ const memeRect = (a: Rect | null, b: Rect | null): boolean =>
     a.height === b.height)
 
 /**
- * Les pages de la carte : l'accueil, les sections, les fiches (qui portent un cadre, ou le
- * porteront — la fiche de projet, P8-27). Ailleurs — contact, confidentialité, page
+ * Les pages de la carte : l'accueil, les sections, les fiches — toutes portent un cadre (P8-27).
+ * Ailleurs — contact, confidentialité, page
  * introuvable —, une page de lecture sans carte : arrivé par elle, rien de la 3D n'est chargé
  * tant qu'on n'en sort pas.
  */
@@ -343,8 +343,8 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   // Le pointeur de lien seulement sur ce qui mène quelque part (une année n'allume que).
   const cliquable = survol !== null && hrefOf(survol, localeAffichee) !== null
   /*
-   * ⭐ La scène n'apparaît que dans un cadre (P8-27) : sans cadre affiché — page de lecture, fiche
-   * de projet, ou fenêtre sous 60rem (D16) —, elle reste montée, CACHÉE, et ne calcule rien.
+   * ⭐ La scène n'apparaît que dans un cadre (P8-27) : sans cadre affiché — page de lecture, ou
+   * fenêtre sous 60rem (D16) —, elle reste montée, CACHÉE, et ne calcule rien.
    * ⛔ Cachée, et non démontée : démonter le canevas rend son contexte WebGL, ce que l'écouteur de
    * perte de contexte lit comme une panne — la scène tombait en `none` pour la session et ne
    * revenait jamais (trouvé par `scene-width.spec.ts`).
@@ -436,7 +436,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
    * n'a bougé : défiler une page sans cadre ne rend rien.
    * ⛔ La mesure d'une NOUVELLE route est faite AVANT la peinture (`useLayoutEffect`) : la
    * visibilité suit le cadre, et le cadre de la route quittée, une image de plus, montrait la
-   * scène en mouvement derrière le texte de la page suivante (contact, fiche de projet).
+   * scène en mouvement derrière le texte de la page suivante (contact, confidentialité).
    */
   useLayoutEffect(() => {
     // Rien à mesurer pour une scène cachée sous 60rem (D16) ; remesurée à l'élargissement.

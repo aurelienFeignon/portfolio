@@ -89,6 +89,22 @@ export const en: Messages = {
     },
   },
 
+  project: {
+    facts: {
+      label: 'At a glance',
+      setting: 'Setting',
+      period: 'Period',
+      origin: 'Origin',
+      code: 'Source code',
+      next: 'Next project',
+      types: {
+        personal: 'Personal project',
+        professional: 'Professional project',
+        'open-source': 'Open source',
+      },
+    },
+  },
+
   skills: {
     categories: {
       language: 'Languages',

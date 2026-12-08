@@ -225,7 +225,7 @@ export function CameraRig({
     /*
      * ⭐ Pour le banc E2E, sans pixel : l'état que le rig a REÇU — il diverge de
      * l'URL si le rig devient sourd — et la transition de route seule, orbite et
-     * parallaxe exclues. ⚠️ Sur une fiche (`never`), ils gardent la dernière image.
+     * parallaxe exclues. ⚠️ Scène cachée (`never`), ils gardent la dernière image.
      */
     const dataset = get().gl.domElement.dataset
     if (dataset['cameraFocus'] !== state.focus) dataset['cameraFocus'] = state.focus
