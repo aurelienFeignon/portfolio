@@ -1,18 +1,16 @@
 /**
- * La même page dans les autres langues (P3-07, P3-08, P3-09).
+ * La même page dans les autres langues (P3-07, P3-08).
  *
- * **Une seule fonction pour trois usages**, parce qu'ils posent la même question
+ * **Une seule fonction pour deux usages**, parce qu'ils posent la même question
  * et qu'ils doivent y répondre pareil :
  *
  * | Consommateur | Ce qu'il lit |
  * |---|---|
  * | `hreflang` (P3-07) | `path`, en ignorant les `null` — R-07 |
  * | `sitemap.xml` (P3-08) | idem |
- * | Sélecteur de langue (P3-09) | `path ?? fallbackPath`, et `translated` pour le dire |
  *
- * Si ces trois-là calculaient chacun leur réponse, le jour où l'un dérive le
- * `hreflang` annoncerait une page que le sitemap ignore et que le sélecteur
- * n'atteint pas. C'est exactement la panne que le risque R-07 décrit : une
+ * S'ils calculaient chacun leur réponse, le jour où l'un dérive le `hreflang`
+ * annoncerait une page que le sitemap ignore. C'est exactement la panne que le risque R-07 décrit : une
  * promesse fausse faite à un moteur de recherche.
  *
  * La fonction est **pure**. Les locales réellement disponibles lui sont données
@@ -21,7 +19,7 @@
  */
 import { LOCALES, type Locale } from '../i18n/locales.ts'
 
-import { fallbackLocation, pathFor, type PageLocation } from './paths.ts'
+import { pathFor, type PageLocation } from './paths.ts'
 
 export interface LocaleAlternate {
   readonly locale: Locale
@@ -30,9 +28,6 @@ export interface LocaleAlternate {
    * pas. Un `null` ne doit jamais devenir un `hreflang`.
    */
   readonly path: string | null
-  /** Toujours atteignable : la page elle-même, ou sa section (voir `fallbackLocation`). */
-  readonly fallbackPath: string
-  readonly translated: boolean
 }
 
 /**
@@ -55,18 +50,10 @@ export function localeAlternates(
   // L'ordre est celui de `LOCALES`, jamais celui de `availableLocales` : un
   // sitemap ou un jeu de balises `hreflang` ne doit pas changer d'ordre d'un
   // build à l'autre, sinon chaque déploiement produit un diff qui ne dit rien.
-  return LOCALES.map((locale) => {
-    const path = availableLocales.includes(locale) ? pathFor(locale, location) : null
-    return {
-      locale,
-      path,
-      // Quand la page existe, elle **est** son propre repli : l'écrire par un
-      // second calcul laisserait les deux valeurs diverger sans que rien ne
-      // l'empêche.
-      fallbackPath: path ?? pathFor(locale, fallbackLocation(location)),
-      translated: path !== null,
-    }
-  })
+  return LOCALES.map((locale) => ({
+    locale,
+    path: availableLocales.includes(locale) ? pathFor(locale, location) : null,
+  }))
 }
 
 /** Les seules locales qu'un `hreflang` ou un sitemap a le droit d'annoncer (R-07). */

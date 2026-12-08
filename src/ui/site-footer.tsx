@@ -3,15 +3,14 @@
  * GitHub (D15), le lien de confidentialité (P10-18), et sur un téléphone le lien du CV, que
  * l'en-tête n'a plus la place de porter. C'est aussi le point de repère `contentinfo`.
  *
- * Le sélecteur de langue n'y vit pas : il dépend de la page affichée, et un layout qui ne la
- * connaît pas ne peut pas le construire.
- *
  * `year` est une prop plutôt qu'un `new Date()` interne : le composant reste
  * pur, donc testable sans figer l'horloge, et la valeur est de toute façon
  * gravée au build puisque toutes les routes sont prérendues.
  */
 import { type Locale } from '../i18n/locales.ts'
 import { getMessages } from '../i18n/messages/index.ts'
+
+import { externalLink } from './external-link.ts'
 
 import styles from './site-footer.module.css'
 
@@ -40,15 +39,15 @@ export function SiteFooter({
           © {year} {messages.site.name}
         </small>
         {/* LinkedIn et GitHub sont des noms propres, identiques dans les deux langues.
-            `rel="me"` : ces profils sont ceux de l'auteur du site (D15). */}
+            `me` : ces profils sont ceux de l'auteur du site (D15) ; `externalLink` : un lien qui sort. */}
         <ul className={styles.links} role="list">
           <li>
-            <a className={styles.link} href={profiles.linkedin} rel="me">
+            <a className={styles.link} href={profiles.linkedin} {...externalLink('me')}>
               LinkedIn
             </a>
           </li>
           <li>
-            <a className={styles.link} href={profiles.github} rel="me">
+            <a className={styles.link} href={profiles.github} {...externalLink('me')}>
               GitHub
             </a>
           </li>

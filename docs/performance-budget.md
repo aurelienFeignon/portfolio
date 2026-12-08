@@ -171,7 +171,7 @@ build en annonçait 20. Corrigé par un parcours récursif.
 
 **Relevé après correction (2026-08-14)** : **18 routes HTML** mesurées, socle partagé **129,5 Ko**
 (inchangé depuis la Phase 1, dont +3,5 Ko applicatifs), et **0,0 Ko de JS propre sur les 18**. Le
-site n'a toujours aucun composant client : la navigation et le sélecteur de langue sont des balises
+site n'a toujours aucun composant client : la navigation et le lien de langue sont des balises
 `<a>`, ce qui rend le profil `no-js` vrai par construction.
 
 ---

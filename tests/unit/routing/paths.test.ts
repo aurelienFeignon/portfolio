@@ -7,7 +7,6 @@ import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
 import {
   displayedLocale,
   entityPath,
-  fallbackLocation,
   homePath,
   localeFromPathname,
   parsePagePath,
@@ -137,33 +136,6 @@ describe('locale portée par un chemin', () => {
       expect(displayedLocale('/rien')).toBe(DEFAULT_LOCALE)
       expect(displayedLocale('/')).toBe(DEFAULT_LOCALE)
     })
-  })
-})
-
-describe('page la plus proche quand une langue manque', () => {
-  it('replie une entité sur sa section', () => {
-    expect(fallbackLocation({ kind: 'entity', section: 'projects', slug: 'augure' })).toEqual({
-      kind: 'section',
-      section: 'projects',
-    })
-  })
-
-  it('laisse une section et l’accueil inchangés : ils existent dans toutes les langues', () => {
-    const section = { kind: 'section', section: 'skills' } as const
-    const home = { kind: 'home' } as const
-
-    expect(fallbackLocation(section)).toBe(section)
-    expect(fallbackLocation(home)).toBe(home)
-  })
-
-  it('rend un emplacement toujours constructible', () => {
-    for (const location of [
-      { kind: 'home' },
-      { kind: 'section', section: 'projects' },
-      { kind: 'entity', section: 'projects', slug: 'augure' },
-    ] as const) {
-      expect(pathFor('en', fallbackLocation(location))).toMatch(/^\/en/)
-    }
   })
 })
 

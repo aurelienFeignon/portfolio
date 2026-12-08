@@ -194,21 +194,6 @@ export function pathFor(locale: Locale, location: PageLocation): string {
   }
 }
 
-/**
- * La page existante la plus proche, quand celle-ci n'existe pas dans une langue.
- *
- * Une entité non traduite se replie sur **sa section**, qui existe toujours :
- * `/en/projects/augure` absent renvoie vers `/en/projects`. Un repli vers
- * l'accueil ferait perdre le contexte, et un lien absent priverait le visiteur du
- * seul moyen de changer de langue sur cette page.
- *
- * L'accueil et les sections sont leur propre repli : ils existent dans toutes les
- * locales, une liste vide restant une page valide (R-07).
- */
-export function fallbackLocation(location: PageLocation): PageLocation {
-  return location.kind === 'entity' ? { kind: 'section', section: location.section } : location
-}
-
 /** Ce qu'une URL de page désigne : sa langue, et l'endroit. */
 export interface ParsedPage {
   readonly locale: Locale

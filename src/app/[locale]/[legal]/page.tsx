@@ -18,13 +18,12 @@ import { getMessages } from '@/i18n/messages'
 import { homePath, privacySegment, type PageLocation } from '@/routing/paths'
 import { pageMetadata } from '@/seo/metadata'
 import accentLink from '@/ui/accent-link.module.css'
+import { externalLink } from '@/ui/external-link'
 import { JsonLd } from '@/ui/json-ld'
-import { LanguageSwitcher } from '@/ui/language-switcher'
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
 import { ReadingPanel } from '@/ui/reading-panel'
 
-import { languageOptions } from '../language-options'
 import { readLocale } from '../locale-param'
 import { privacyStructuredData } from '../structured-data'
 
@@ -89,13 +88,11 @@ export default async function PrivacyPage({ params }: LegalParams) {
       </p>
       <p>
         {privacy.rights.complaint}{' '}
-        <a className={accentLink.textLink} href={CNIL_URL}>
+        <a className={accentLink.textLink} href={CNIL_URL} {...externalLink()}>
           cnil.fr
         </a>
         .
       </p>
-
-      <LanguageSwitcher current={locale} options={languageOptions(LOCATION, LOCALES)} />
     </ReadingPanel>
   )
 }
