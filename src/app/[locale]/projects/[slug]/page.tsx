@@ -26,6 +26,7 @@ import { getMessages } from '@/i18n/messages'
 import { entityPath, sectionPath, type PageLocation } from '@/routing/paths'
 import links from '@/ui/accent-link.module.css'
 import { DateRange } from '@/ui/date-range'
+import { externalLink } from '@/ui/external-link'
 import {
   DetailAchievements,
   DetailFacts,
@@ -131,7 +132,11 @@ export default async function ProjectPage({ params }: EntityParams) {
                     {
                       label: facts.code,
                       value: (
-                        <a className={links.textLink} href={project.links.repository}>
+                        <a
+                          className={links.textLink}
+                          href={project.links.repository}
+                          {...externalLink()}
+                        >
                           {messages.projectRepository}
                         </a>
                       ),

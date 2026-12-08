@@ -13,6 +13,8 @@
 import { type Locale } from '../i18n/locales.ts'
 import { getMessages } from '../i18n/messages/index.ts'
 
+import { externalLink } from './external-link'
+
 import styles from './site-footer.module.css'
 
 export function SiteFooter({
@@ -43,12 +45,12 @@ export function SiteFooter({
             `rel="me"` : ces profils sont ceux de l'auteur du site (D15). */}
         <ul className={styles.links} role="list">
           <li>
-            <a className={styles.link} href={profiles.linkedin} rel="me">
+            <a className={styles.link} href={profiles.linkedin} {...externalLink('me')}>
               LinkedIn
             </a>
           </li>
           <li>
-            <a className={styles.link} href={profiles.github} rel="me">
+            <a className={styles.link} href={profiles.github} {...externalLink('me')}>
               GitHub
             </a>
           </li>
