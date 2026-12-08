@@ -120,9 +120,6 @@ export default async function HomePage({ params }: LocaleParams) {
         })}
       </dl>
 
-      {/* Sur mobile, la carte après les chiffres, comme la maquette (P8-25). */}
-      <SceneFrame placement="flow" />
-
       <SectionGuide locale={locale} links={sectionLinks(locale)} />
 
       <LanguageSwitcher current={locale} options={languageOptions(LOCATION, LOCALES)} />
