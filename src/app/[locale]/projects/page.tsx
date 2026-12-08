@@ -10,7 +10,7 @@ import { EntityList } from '@/ui/entity-list'
 import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import page from '@/ui/page.module.css'
-import { ReadingPanel } from '@/ui/reading-panel'
+import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
 import { languageOptions } from '../language-options'
 import { readLocale, type LocaleParams } from '../locale-param'
@@ -35,8 +35,14 @@ export default async function ProjectsPage({ params }: LocaleParams) {
   const projects = await contentRepository.getAllProjects(locale)
 
   return (
-    <ReadingPanel variant="aside" back={{ href: homePath(locale), label: messages.overview }}>
+    <ReadingPanel
+      variant="stage"
+      accent={SECTION}
+      back={{ href: homePath(locale), label: messages.overview }}
+    >
+      <SceneFrame placement="fixed" />
       <JsonLd data={breadcrumbStructuredData(locale, SECTION)} />
+      <p className={page.eyebrow}>{messages.sections[SECTION].tagline}</p>
       <h1 className={page.title} data-transition-title={SECTION}>
         {messages.sections[SECTION].name}
       </h1>

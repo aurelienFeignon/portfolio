@@ -67,7 +67,7 @@ export default async function PrivacyPage({ params }: LegalParams) {
   const { privacy } = messages
 
   return (
-    <ReadingPanel variant="aside" back={{ href: homePath(locale), label: messages.overview }}>
+    <ReadingPanel variant="reading" back={{ href: homePath(locale), label: messages.overview }}>
       <JsonLd data={privacyStructuredData(locale)} />
       <h1 className={page.title}>{privacy.title}</h1>
       <p className={lead.lead}>{privacy.intro}</p>

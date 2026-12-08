@@ -21,7 +21,7 @@ import { sectionMetadata } from '../page-metadata'
 import { breadcrumbStructuredData } from '../structured-data'
 
 import styles from '@/ui/page.module.css'
-import { ReadingPanel } from '@/ui/reading-panel'
+import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
 /*
  * ⭐ La section est nommée **une fois** par route. Elle l'était trois fois —
@@ -41,8 +41,14 @@ export default async function ExperiencesPage({ params }: LocaleParams) {
   const experiences = await contentRepository.getAllExperiences(locale)
 
   return (
-    <ReadingPanel variant="aside" back={{ href: homePath(locale), label: messages.overview }}>
+    <ReadingPanel
+      variant="stage"
+      accent={SECTION}
+      back={{ href: homePath(locale), label: messages.overview }}
+    >
+      <SceneFrame placement="fixed" />
       <JsonLd data={breadcrumbStructuredData(locale, SECTION)} />
+      <p className={styles.eyebrow}>{messages.sections[SECTION].tagline}</p>
       <h1 className={styles.title} data-transition-title={SECTION}>
         {messages.sections[SECTION].name}
       </h1>

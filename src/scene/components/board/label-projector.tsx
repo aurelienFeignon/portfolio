@@ -5,7 +5,7 @@
  *
  * Les étiquettes sont du HTML, rendu par `SceneMount` **hors** de la racine de scène (ADR-0003,
  * ADR-0004 : aucun texte peint). Ce composant ne fait que les **placer** : la vue dit lesquelles
- * montrer (`labelsForView`), chaque image projette leurs ancres, ramène dans la zone libre celles
+ * montrer (`labelsForView`), chaque image projette leurs ancres, ramène dans le cadre celles
  * dont l'ancre y est, écarte les autres et les moins prioritaires d'un chevauchement
  * (`placeLabels`, avec hystérésis), et écrit position et visibilité dans le DOM.
  *

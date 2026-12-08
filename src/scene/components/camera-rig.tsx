@@ -17,9 +17,9 @@
  *    sans glisser — le tout dans `ORBIT_LIMITS`. C'est un état de présentation :
  *    l'orbite revient à zéro à chaque changement de route, et rien n'entre
  *    jamais dans l'URL.
- * 3. **Le cadrage dans la zone libre** : le panneau de lecture occupe une partie
- *    de l'écran, la scène se centre dans le reste (`framingFor`), et chaque vue
- *    cadre son rectangle dans CE reste (`boardCameras(plan, zone)`, P8-05).
+ * 3. **Le cadrage dans le cadre** : la scène se centre dans le cadre que la page
+ *    lui donne (`SceneFrame`, P8-25, P8-27 ; `framingFor`), et chaque vue cadre
+ *    son rectangle dans CE cadre (`boardCameras(plan, zone)`, P8-05).
  */
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
@@ -59,7 +59,7 @@ export function CameraRig({
   orbit,
 }: {
   readonly state: SceneState
-  /** Le plan de carte de la locale (P8-15c) : les cadrages en sont calculés pour la zone libre. */
+  /** Le plan de carte de la locale (P8-15c) : les cadrages en sont calculés pour le cadre. */
   readonly plan: BoardPlan
   readonly free: Rect | null
   readonly animated: boolean
