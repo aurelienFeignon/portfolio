@@ -53,7 +53,7 @@ export default async function NotFoundPage({ params }: LocaleParams) {
   const messages = getMessages(locale)
 
   return (
-    <ReadingPanel variant="aside">
+    <ReadingPanel variant="reading">
       <h1 className={page.title}>{messages.notFound.title}</h1>
       <p className={lead.lead}>{messages.notFound.message}</p>
 

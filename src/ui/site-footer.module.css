@@ -48,56 +48,15 @@
 }
 
 /*
- * Sur ordinateur, quand le panneau de lecture est une colonne fixe, le pied de
- * page devient son socle : même largeur, même bord gauche, sous lui. Sans cela,
- * il traverserait l'écran en bas — par-dessus la scène.
- *
- * ⭐ `:has()` lit la disposition dans le DOM : le layout racine ne sait pas quelle
- * page il enveloppe, et ne doit pas l'apprendre.
+ * Sur ordinateur (D15, P8-25, P8-27) : une barre pleine largeur, comme la maquette, alignée sur
+ * l'en-tête, sur toutes les pages. ⚠️ Sa hauteur tient dans `--footer-h`, que le cadre de la scène
+ * réserve en bas.
  */
 @media (min-width: 60rem) {
-  :global(body:has([data-reading-panel='aside'])) .footer {
-    position: fixed;
-    bottom: var(--space-4);
-    left: var(--space-6);
-    width: var(--panel-width);
-    min-height: var(--footer-h);
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-panel-glass);
-    backdrop-filter: blur(16px);
-    box-shadow: var(--glow-edge);
-  }
-
-  :global(body:has([data-reading-panel='aside'])) .inner {
-    row-gap: 0;
-    padding-block: var(--space-2);
-    padding-inline: var(--space-6);
-  }
-}
-
-/*
- * L'accueil sur ordinateur (D15, P8-25) : une barre pleine largeur, comme la maquette, alignée
- * sur l'en-tête. ⚠️ Sa hauteur tient dans `--footer-h`, que le cadre de la scène réserve en bas.
- */
-@media (min-width: 60rem) {
-  :global(body:has([data-reading-panel='home'])) .inner {
+  .inner {
     max-width: none;
     padding-block: var(--space-3);
-    padding-inline: var(--home-gutter);
-  }
-}
-
-/*
- * ⚠️ Socle du panneau : sa hauteur doit tenir dans `--footer-h`, que le panneau réserve. Le
- * panneau le plus étroit (24rem) met la mention et les liens sur deux lignes ; à la souris,
- * des liens à la hauteur du texte (la cible tactile n'a pas lieu d'être) les y font tenir.
- */
-@media (min-width: 60rem) and (pointer: fine) {
-  :global(body:has([data-reading-panel='aside'])) .link {
-    min-height: auto;
+    padding-inline: var(--stage-gutter);
   }
 }
 

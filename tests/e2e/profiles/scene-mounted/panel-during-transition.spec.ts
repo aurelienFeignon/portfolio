@@ -17,7 +17,7 @@ import { expect, test } from '../../support/test'
  *
  * ⭐ Décision de l'utilisateur, le 2026-10-28 (ADR-0004, révision). Le masquage
  * que l'ADR prévoyait cachait le décalage d'un panneau PROJETÉ sur un écran 3D ;
- * depuis D11 le panneau est fixe, et le cacher 1,6 s ne ferait que retarder le
+ * depuis D11 le panneau n'est plus projeté, et le cacher 1,6 s ne ferait que retarder le
  * contenu — au moment même où le focus revient au début du document (P7-05).
  *
  * ⛔⛔ **Relevé à CHAQUE image du mouvement, dans la page.** Un échantillonneur

@@ -25,7 +25,14 @@
  */
 import dynamic from 'next/dynamic'
 import { usePathname, useRouter } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 
 import { resetFocusToDocumentStart } from '@/routing/focus-reset'
 import { displayedLocale, homePath, localeFromPathname, parsePagePath } from '@/routing/paths'
@@ -110,35 +117,9 @@ const largeurOrdinateur = (): boolean => largeur().matches
 const largeurInconnue = (): null => null
 
 /**
- * La zone de l'écran que le panneau de lecture laisse à la scène — lue dans le
- * DOM, jamais recopiée de la feuille de style : un panneau élargi en CSS déplace
- * le cadrage sans qu'aucun nombre soit à tenir à jour ici.
- *
- * - **cadre de scène** affiché (accueil sur ordinateur, D15, P8-25) : l'intérieur du cadre ;
- * - panneau **fixe** (ordinateur) : tout ce qui est à sa droite, sous l'en-tête.
- *
- * Panneau dans le flux (mobile) : `null` — sous 60rem, la scène est cachée (D16).
- */
-const hauteurEntete = (): number =>
-  document.querySelector('header')?.getBoundingClientRect().height ?? 0
-
-function zoneLibre(): Rect | null {
-  const panneau = document.querySelector<HTMLElement>('[data-reading-panel]')
-  if (panneau === null) return null
-  if (getComputedStyle(panneau).position !== 'fixed') return null
-  const entete = hauteurEntete()
-  const { right } = panneau.getBoundingClientRect()
-  return {
-    x: right,
-    y: entete,
-    width: window.innerWidth - right,
-    height: window.innerHeight - entete,
-  }
-}
-
-/**
- * Le cadre de scène affiché (D15, P8-25) : l'accueil et, sur ordinateur, la fiche d'une
- * expérience montrent la carte DANS un cadre (`SceneFrame`). Absent ou masqué : `null`.
+ * Le cadre de scène affiché (D15, P8-25, P8-27) : l'accueil, les sections et la fiche d'une
+ * expérience montrent la carte DANS un cadre (`SceneFrame`) — lu dans le DOM, jamais recopié de
+ * la feuille de style. ⭐ La scène n'apparaît que là : sans cadre affiché (`null`), elle est cachée.
  */
 function cadreDeScene(): Rect | null {
   const cadre = document.querySelector<HTMLElement>('[data-scene-frame]')
@@ -161,7 +142,7 @@ function decoupe(cadre: Rect): string {
   return `inset(${cadre.y}px ${droite}px ${bas}px ${cadre.x}px round var(--radius-lg))`
 }
 
-const memeZone = (a: Rect | null, b: Rect | null): boolean =>
+const memeRect = (a: Rect | null, b: Rect | null): boolean =>
   a === b ||
   (a !== null &&
     b !== null &&
@@ -171,14 +152,14 @@ const memeZone = (a: Rect | null, b: Rect | null): boolean =>
     a.height === b.height)
 
 /**
- * Où les étiquettes peuvent se poser : la zone libre, ou sans panneau l'écran
- * **sous l'en-tête** — qui passe au-dessus d'elles et les couperait.
- * ⛔ Pas la même règle que le cadrage, qui centre la scène sur l'écran entier.
+ * Les pages de la carte : l'accueil, les sections, les fiches (qui portent un cadre, ou le
+ * porteront — la fiche de projet, P8-27). Ailleurs — contact, confidentialité, page
+ * introuvable —, une page de lecture sans carte : arrivé par elle, rien de la 3D n'est chargé
+ * tant qu'on n'en sort pas.
  */
-function zoneEtiquettes(libre: Rect | null): Rect {
-  if (libre !== null && libre.width > 0 && libre.height > 0) return libre
-  const entete = hauteurEntete()
-  return { x: 0, y: entete, width: window.innerWidth, height: window.innerHeight - entete }
+function porteUneCarte(chemin: string): boolean {
+  const kind = parsePagePath(chemin)?.location.kind
+  return kind === 'home' || kind === 'section' || kind === 'entity'
 }
 
 /**
@@ -226,13 +207,8 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   // Le survol est rattaché au chemin où il a eu lieu : il ne survit pas à une navigation.
   // ⭐ Review Focus 4 : une cible restée allumée ne survit pas à un changement de route.
   const [survolAt, setSurvolAt] = useState<{ cible: BoardTarget; chemin: string } | null>(null)
-  // La zone libre et celle des étiquettes, qui en découle : mesurées ensemble, posées ensemble.
-  const [zones, setZones] = useState<{
-    readonly libre: Rect | null
-    readonly etiquettes: Rect
-    /** Le cadre de scène et sa découpe, quand la page en affiche un (P8-25). */
-    readonly cadre: { readonly rect: Rect; readonly decoupe: string } | null
-  } | null>(null)
+  // Le cadre de scène affiché et sa découpe : la caméra s'y cadre, les étiquettes s'y posent.
+  const [cadre, setCadre] = useState<{ readonly rect: Rect; readonly decoupe: string } | null>(null)
   // Les étiquettes, par identifiant, que la scène place à chaque image (`LabelProjector`).
   const ancres = useRef<LabelElements>(new Map())
   // ⭐ Une seule fonction, stable : l'élément dit lui-même son identifiant (`idDeLEtiquette`).
@@ -259,9 +235,17 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   // jamais en pratique : celle des `href` de la carte et du plan qu'elle charge.
   const localeAffichee = displayedLocale(chemin)
   const ordinateur = useSyncExternalStore(abonnerLargeur, largeurOrdinateur, largeurInconnue)
-  const monte = etat.phase === 'mounted'
+  /*
+   * ⭐ P8-27 : la capacité est lue sur toute page (son palier annoncé, `tier-mark.ts`), mais le
+   * canevas — et le chunk de three avec lui — n'est rendu qu'à partir de la première page qui
+   * porte une carte. Une visite qui ne quitte pas le contact ne télécharge rien de la 3D.
+   * Ajusté pendant le rendu, comme le survol plus bas : jamais remis à faux.
+   */
+  const [carteVue, setCarteVue] = useState(false)
+  if (!carteVue && porteUneCarte(chemin)) setCarteVue(true)
+  const monte = etat.phase === 'mounted' && carteVue
   // Les animations d'accueil (P8-21) : seulement si la personne accepte le mouvement (`motion`).
-  const anime = etat.phase === 'mounted' && etat.capability.motion === 'animated'
+  const anime = monte && etat.capability.motion === 'animated'
   const { booting, scrambled } = useVisitMotion(anime, {
     experiences: labels.sections.experiences.name,
     projects: labels.sections.projects.name,
@@ -359,17 +343,13 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   // Le pointeur de lien seulement sur ce qui mène quelque part (une année n'allume que).
   const cliquable = survol !== null && hrefOf(survol, localeAffichee) !== null
   /*
-   * Une fiche se lit sans scène : elle reste montée, cachée, et ne calcule rien — SAUF si elle
-   * affiche un cadre de scène (fiche d'expérience sur ordinateur, P8-25) : la carte y est, cadrée
-   * sur la section, l'expérience de la fiche allumée.
+   * ⭐ La scène n'apparaît que dans un cadre (P8-27) : sans cadre affiché — page de lecture, fiche
+   * de projet, ou fenêtre sous 60rem (D16) —, elle reste montée, CACHÉE, et ne calcule rien.
+   * ⛔ Cachée, et non démontée : démonter le canevas rend son contexte WebGL, ce que l'écouteur de
+   * perte de contexte lit comme une panne — la scène tombait en `none` pour la session et ne
+   * revenait jamais (trouvé par `scene-width.spec.ts`).
    */
-  /*
-   * ⭐ D16 : sous 60rem, la scène montée est CACHÉE comme sur une fiche — elle ne calcule plus
-   * rien — et non démontée. ⛔ Démonter le canevas rend son contexte WebGL, ce que l'écouteur de
-   * perte de contexte lit comme une panne : la scène tombait en `none` pour la session et ne
-   * revenait jamais à la largeur d'ordinateur (trouvé par `scene-width.spec.ts`).
-   */
-  const visible = ordinateur === true && (scene.detail === null || (zones?.cadre ?? null) !== null)
+  const visible = ordinateur === true && cadre !== null
   const cibleDeLaPage: BoardTarget | null =
     scene.detail === null
       ? null
@@ -451,32 +431,34 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   }, [ordinateur])
 
   /*
-   * La zone libre se remesure à chaque route et à chaque redimensionnement — et au défilement,
-   * pour le cadre d'une fiche, qui suit sa colonne collante (P8-25). Rien n'est posé tant que
-   * rien n'a bougé : défiler une page sans cadre ne rend rien.
+   * Le cadre se remesure à chaque route et à chaque redimensionnement — et au défilement, pour
+   * le cadre d'une fiche, qui suit sa colonne collante (P8-25). Rien n'est posé tant que rien
+   * n'a bougé : défiler une page sans cadre ne rend rien.
+   * ⛔ La mesure d'une NOUVELLE route est faite AVANT la peinture (`useLayoutEffect`) : la
+   * visibilité suit le cadre, et le cadre de la route quittée, une image de plus, montrait la
+   * scène en mouvement derrière le texte de la page suivante (contact, fiche de projet).
    */
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Rien à mesurer pour une scène cachée sous 60rem (D16) ; remesurée à l'élargissement.
     if (!monte || ordinateur !== true) return
-    let derniere: { libre: Rect | null; cadre: Rect | null } | null = null
+    let dernier: Rect | null | undefined
     const mesurer = () => {
-      const cadre = cadreDeScene()
-      const libre = cadre ?? zoneLibre()
-      if (derniere && memeZone(derniere.libre, libre) && memeZone(derniere.cadre, cadre)) return
-      derniere = { libre, cadre }
-      setZones({
-        libre,
-        etiquettes: zoneEtiquettes(libre),
-        cadre: cadre === null ? null : { rect: cadre, decoupe: decoupe(cadre) },
-      })
+      const rect = cadreDeScene()
+      if (dernier !== undefined && memeRect(dernier, rect)) return
+      dernier = rect
+      setCadre(rect === null ? null : { rect, decoupe: decoupe(rect) })
     }
-    let image = requestAnimationFrame(mesurer)
+    mesurer()
+    let image = 0
     const auProchainRendu = () => {
       cancelAnimationFrame(image)
       image = requestAnimationFrame(mesurer)
     }
     window.addEventListener('resize', auProchainRendu)
-    window.addEventListener('scroll', auProchainRendu, { passive: true })
+    // Seul un cadre dans le flux (la colonne collante d'une fiche) bouge au défilement.
+    const cadre = document.querySelector<HTMLElement>('[data-scene-frame]')
+    const suitLeDefilement = cadre !== null && getComputedStyle(cadre).position !== 'fixed'
+    if (suitLeDefilement) window.addEventListener('scroll', auProchainRendu, { passive: true })
     return () => {
       cancelAnimationFrame(image)
       window.removeEventListener('resize', auProchainRendu)
@@ -529,7 +511,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
    * donnerait un palier `none` qui ne ressemble pas à celui d'un visiteur sans
    * WebGL — et le banc qui prouve l'absence désigne précisément cette enveloppe.
    */
-  if (etat.phase !== 'mounted') return null
+  if (!monte) return null
 
   return (
     <>
@@ -563,19 +545,19 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
         ]
           .filter(Boolean)
           .join(' ')}
-        style={zones?.cadre ? { clipPath: zones.cadre.decoupe } : undefined}
+        style={cadre ? { clipPath: cadre.decoupe } : undefined}
       >
         <SceneBoundary onFailure={abandonner}>
           <SceneCanvas
             capability={etat.capability}
             locale={localeAffichee}
             state={scene}
-            free={zones?.libre ?? null}
+            free={cadre?.rect ?? null}
             visible={visible}
             hovered={allumee}
             hoveredSection={sectionSurvolee}
             labelElements={ancres}
-            labelZone={zones?.etiquettes ?? null}
+            labelZone={cadre?.rect ?? null}
             onHover={survoler}
             onSelect={naviguer}
             onContextLost={surPerteDeContexte}
@@ -599,7 +581,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
         aria-hidden="true"
         data-scene-labels
         className={[styles.etiquettes, visible ? '' : styles.cachee].filter(Boolean).join(' ')}
-        style={zones?.cadre ? { clipPath: zones.cadre.decoupe } : undefined}
+        style={cadre ? { clipPath: cadre.decoupe } : undefined}
       >
         {SECTIONS.map((section) => {
           /*

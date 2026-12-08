@@ -12,8 +12,11 @@ import { expect } from './test'
 export const RACINE = '[data-scene-root]'
 export const CANVAS = `${RACINE} canvas`
 
-/** Le panneau de lecture, que `SceneMount` mesure pour cadrer la scène (`reading-panel.tsx`). */
+/** Le panneau de lecture (`reading-panel.tsx`). */
 export const PANNEAU = '[data-reading-panel]'
+
+/** Le cadre de la scène, que `SceneMount` mesure pour y cadrer et découper la carte (P8-27). */
+export const CADRE = '[data-scene-frame]'
 
 /** Les étiquettes de la carte : hors de la racine, `aria-hidden` (`scene-mount.tsx`). */
 export const ETIQUETTES = '[data-scene-labels]'

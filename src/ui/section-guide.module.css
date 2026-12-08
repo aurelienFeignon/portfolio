@@ -39,19 +39,6 @@
 }
 
 /*
- * Un accent par section (D15). Expériences garde le cyan du site (pas de classe) ; Projets et
- * Compétences redéfinissent `--color-accent`, que la bordure au survol (`surface`), le lien
- * (`accentLink`) et le carré lisent déjà. Le violet est le ton clair, lisible en texte.
- */
-.projects {
-  --color-accent: var(--color-violet-text);
-}
-
-.skills {
-  --color-accent: var(--color-amber);
-}
-
-/*
  * Survol croisé (D15, P8-20) : la zone survolée DANS LA SCÈNE allume sa carte, comme le survol
  * de la carte elle-même. La scène publie la section sur sa racine (`data-scene-hover-section`,
  * `scene-mount.tsx`) ; `:has()` la lit d'ici, sans JavaScript dans les cartes.

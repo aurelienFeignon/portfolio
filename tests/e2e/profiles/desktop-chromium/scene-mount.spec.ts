@@ -61,7 +61,13 @@ test.describe('montage de la scène', () => {
       const panneau = document.querySelector('[data-reading-panel]') as HTMLElement
       const cadre = panneau.getBoundingClientRect()
       const auPanneau = document.elementFromPoint(cadre.left + cadre.width / 2, cadre.top + 40)
-      const aLaScene = document.elementFromPoint(window.innerWidth - 60, window.innerHeight / 2)
+      const scene = (
+        document.querySelector('[data-scene-frame]') as HTMLElement
+      ).getBoundingClientRect()
+      const aLaScene = document.elementFromPoint(
+        scene.left + scene.width / 2,
+        scene.top + scene.height / 2,
+      )
       return {
         panneauTouche: auPanneau !== null && panneau.contains(auPanneau),
         sceneTouchee: aLaScene?.closest('[data-scene-root]') !== null && aLaScene !== null,
