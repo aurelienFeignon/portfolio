@@ -26,7 +26,7 @@ import { expect, test } from '../../support/test'
 
 /**
  * L'état de scène exposé — et, scène montrée, celui que la caméra a reçu. Une
- * fiche arrête la boucle (`never`) : rien n'y est rendu côté caméra.
+ * page sans carte arrête la boucle (`never`) : rien n'y est rendu côté caméra.
  */
 async function etatDeScene(page: Page, focus: string, visible: boolean) {
   await expect(page.locator(RACINE)).toHaveAttribute('data-scene-focus', focus)
@@ -52,10 +52,10 @@ test.describe('état de scène', () => {
     await expect(page).toHaveURL(/\/fr\/projects$/)
     await etatDeScene(page, 'projects', true)
 
-    // Une fiche se lit sans scène : le focus reste celui de sa section.
+    // La fiche montre la carte dans son cadre (P8-27), cadrée sur sa section.
     await page.locator(`main a[href="${fiche}"]`).first().click()
     await expect(page).toHaveURL((url) => url.pathname === fiche)
-    await etatDeScene(page, 'projects', false)
+    await etatDeScene(page, 'projects', true)
 
     await page.goBack()
     await expect(page).toHaveURL(/\/fr\/projects$/)
@@ -71,7 +71,7 @@ test.describe('état de scène', () => {
 
     await page.goForward()
     await expect(page).toHaveURL((url) => url.pathname === fiche)
-    await etatDeScene(page, 'projects', false)
+    await etatDeScene(page, 'projects', true)
 
     await expect(page.locator(TEMOIN)).toBeAttached()
   })
@@ -89,32 +89,37 @@ test.describe('état de scène', () => {
       await etatDeScene(page, focus, true)
     }
 
-    // Une fiche ouverte directement : la section de la fiche, scène cachée.
+    // Une fiche ouverte directement : la section de la fiche, carte dans son cadre (P8-27).
     await monterLaScene(page, await detailPath(page.request, 'fr', 'projects'))
-    await etatDeScene(page, 'projects', false)
+    await etatDeScene(page, 'projects', true)
   })
 
   /*
    * ⛔⛔ Le défaut que P6-11 a trouvé : R3F remet son horloge à zéro à chaque
-   * changement de boucle, et une fiche fait passer la boucle par `never`. Le rig
+   * changement de boucle, et une scène cachée fait passer la boucle par `never`. Le rig
    * lisait ses transitions sur cette horloge : au retour, une transition finie
    * repartait de zéro et la caméra la rejouait.
    * ⚠️ La valeur se lit TOUT DE SUITE, sans l'attente de `toHaveAttribute` : elle
    * patienterait jusqu'à la fin de la transition rejouée, et passerait sur le défaut.
    */
-  test('revenir d’une fiche ne rejoue pas une transition finie', async ({ page }) => {
-    const fiche = await detailPath(page.request, 'fr', 'projects')
+  test('une scène cachée puis remontrée ne rejoue pas une transition finie', async ({ page }) => {
     await monterLaScene(page, '/fr/projects')
     const canvas = page.locator(CANVAS)
     await expect(canvas).toHaveAttribute('data-camera-transition', 'false', {
       timeout: PREMIERE_IMAGE_MS,
     })
 
-    await page.locator(`main a[href="${fiche}"]`).first().click()
+    /*
+     * P8-27 : les fiches montrent la carte, et une page de lecture change la vue (`overview`) —
+     * une transition au retour y serait légitime. La scène est donc cachée SANS changer de vue :
+     * la fenêtre passe sous 60rem (D16), puis revient.
+     */
+    const largeur = page.viewportSize()!
+    await page.setViewportSize({ width: 800, height: largeur.height })
     await expect(page.locator(RACINE)).toHaveAttribute('data-scene-visible', 'false')
     await ecouterLesTransitions(page)
 
-    await page.goBack()
+    await page.setViewportSize(largeur)
     await expect(page.locator(RACINE)).toHaveAttribute('data-scene-visible', 'true')
     // Dix images rendues après le retour : de quoi lancer une transition rejouée.
     await page.evaluate(
