@@ -1,7 +1,7 @@
 /**
  * Les liens vers les trois sections, pour une locale (P4-03).
  *
- * Composition pure, comme `language-options.ts` : `src/routing` sait construire
+ * Composition pure : `src/routing` sait construire
  * un chemin, `src/ui` sait afficher un lien, et ni l'un ni l'autre n'a le droit
  * de connaître l'autre (`architecture.md` §1.2). `src/app` est le seul endroit
  * où les deux se rencontrent — c'est sa raison d'être.

@@ -109,7 +109,7 @@ Ouverture directe de /fr/projects/augure
 **PU-04 — Bascule de langue**
 
 ```text
-/fr/projects/augure  →  sélecteur de langue  →  /en/projects/augure
+/fr/projects/augure  →  lien de langue de l'en-tête  →  /en/projects
      →  même entité, contenu anglais, état de scène inchangé
      →  si la traduction n'existe pas : repli argumenté (voir §5, R-07)
 ```

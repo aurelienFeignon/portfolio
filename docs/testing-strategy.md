@@ -152,7 +152,7 @@ getRouteForScreen('skills', 'en')            → '/en/skills'
 
 - Listes et pages de détail : rendu des données, états vides.
 - Navigation : liens présents, `href` corrects, état actif.
-- Sélecteur de langue : cible correcte, conservation de l'entité courante, cas sans traduction.
+- Lien de langue de l'en-tête : cible correcte — l'endroit équivalent (une fiche mène à sa section).
 - Formulaire CV : états `idle` / `pending` / `succès` / `erreur` / `limité`, messages associés à
   leur champ (`aria-describedby`), focus déplacé sur le message de résultat.
 - Fallback WebGL : rendu complet du contenu documentaire quand la scène n'est pas montée.
@@ -195,7 +195,7 @@ Scénarios minimaux exigés :
 ```text
 E2E-01  Accueil → Projets → un projet → retour → Compétences → Expériences
 E2E-02  Deep link /fr/projects/augure : contenu, URL, état de scène cohérents
-E2E-03  Bascule fr ↔ en sur une page de détail
+E2E-03  Bascule fr ↔ en depuis une page de détail → sa section (2026-12-08)
 E2E-04  CV : adresse valide → confirmation
 E2E-05  CV : adresse invalide → erreur associée au champ
 E2E-06  CV : panne serveur simulée → message neutre
@@ -269,7 +269,7 @@ de l'App Router (`app/**/page.tsx`, `app/sitemap.ts`, `app/robots.ts`).
 
 - toute décision à branches a été **sortie** des routes, dans des modules couverts — c'est l'origine
   de `src/ui/date-range.tsx` (cas « en cours ») et de `entitySitemapPages` (union des slugs) ;
-- ce qui reste est de la composition : lire le dépôt, passer les données à `languageOptions`,
+- ce qui reste est de la composition : lire le dépôt, passer les données aux composants,
   `pageMetadata`, `buildSitemap` et aux composants de `src/ui`, tous à 100 % ;
 - les routes sont exercées par les E2E **contre l'image de production**, ce qu'un rendu jsdom ne
   ferait pas ;

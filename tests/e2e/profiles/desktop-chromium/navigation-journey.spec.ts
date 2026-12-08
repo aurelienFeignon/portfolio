@@ -3,16 +3,15 @@
  *
  * @covers E2E-01 — Accueil → Projets → un projet → retour → Compétences → Expériences
  * @covers E2E-02 — Deep link sur une fiche : contenu et URL cohérents
- * @covers E2E-03 — Bascule fr ↔ en sur une page de détail
+ * @covers E2E-03 — Bascule fr ↔ en depuis une page de détail (vers sa section, 2026-12-08)
  *
  * **Ce que ces parcours gardent, et qu'aucun autre ne gardait.** Le banc savait
  * déjà qu'une page se rend, qu'un `href` est juste et qu'un document est bien
  * formé. Il ne savait rien de la **traversée** : que l'on puisse partir de
  * l'accueil et atteindre les trois sections en cliquant, revenir en arrière et
  * retrouver la page qu'on avait quittée, ou changer de langue depuis une fiche
- * sans perdre l'entité qu'on lisait. Un `href` juste vers une route absente et un
- * sélecteur de langue qui retomberait sur la section donnent exactement les mêmes
- * tests verts.
+ * vers une page qui existe. Un `href` juste vers une route absente donne exactement les
+ * mêmes tests verts.
  *
  * ⚠️ **Le « retour » est le bouton du navigateur, et c'est un constat autant
  * qu'un choix.** Une fiche n'offre aucun retour visible : ni fil d'Ariane rendu,
@@ -118,36 +117,32 @@ test.describe('parcours de navigation', () => {
     await expect(page.getByRole('main').getByRole('heading', { level: 1 })).not.toBeEmpty()
   })
 
-  test('la bascule de langue depuis une fiche garde l’entité, dans les deux sens', async ({
+  test('la bascule de langue depuis une fiche mène à sa section, dans les deux sens', async ({
     page,
   }) => {
     /*
-     * ⭐⭐ **C'est la promesse de P3-09, et rien ne l'observait sur une fiche.**
-     * Le sélecteur mène « à la page existante la plus proche » quand la
-     * traduction manque — la **section**. Sur une entité traduite, il doit mener
-     * à l'entité, et le repli serait une régression silencieuse : la page
-     * s'affiche, dans la bonne langue, et le visiteur a perdu ce qu'il lisait.
-     * Le seul parcours qui touchait le sélecteur le faisait depuis une page de
-     * **section**, où le repli et la cible juste sont la même URL.
-     *
-     * ⚠️ Le cas « entité non traduite » n'est pas observable : `content/` est
-     * parfaitement symétrique (voir `support/sitemap.ts`). Il est tenu par les
-     * tests unitaires de `languageOptions`, sur fixtures.
+     * ⭐ Le seul lien de langue du site est celui de l'en-tête (2026-12-08) : le sélecteur du
+     * bas des pages, qui gardait l'entité (P3-09), a été retiré comme doublon — choix de
+     * l'utilisateur, fait en sachant que depuis une fiche le lien mène à la SECTION dans l'autre
+     * langue (`site-header.tsx`, D15). Ce parcours garde ce contrat : une cible qui existe, dans
+     * la bonne langue, et le retour aussi — une table fausse dans un seul sens donnerait un
+     * aller juste et un retour ailleurs.
      */
     const { fr, en } = await translatedPair(page.request)
+    const section = (chemin: string) => chemin.split('/').slice(0, 3).join('/')
+    const enTete = page.getByRole('banner')
 
     await page.goto(fr)
-    await page.getByRole('link', { name: 'English', exact: true }).click()
+    await enTete.getByRole('link', { name: 'EN English' }).click()
 
-    await expect(page).toHaveURL(en)
+    await expect(page).toHaveURL(section(en))
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.getByRole('main').getByRole('heading', { level: 1 })).not.toBeEmpty()
 
-    // Le retour compte autant que l'aller : une table d'alternatives fausse dans
-    // un seul sens donnerait un aller juste et un retour vers l'accueil.
-    await page.getByRole('link', { name: 'Français', exact: true }).click()
+    await page.goto(en)
+    await enTete.getByRole('link', { name: 'FR Français' }).click()
 
-    await expect(page).toHaveURL(fr)
+    await expect(page).toHaveURL(section(fr))
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
   })
 })

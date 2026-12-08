@@ -38,7 +38,7 @@ test.describe('sans JavaScript', () => {
       .click()
     await expect(page).toHaveURL(/\/fr\/projects$/)
 
-    await page.getByRole('link', { name: 'English', exact: true }).click()
+    await page.getByRole('banner').getByRole('link', { name: 'EN English' }).click()
     await expect(page).toHaveURL(/\/en\/projects$/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects')
   })

@@ -60,7 +60,11 @@ describe('pied de page', () => {
     ] as const) {
       const link = screen.getByRole('link', { name })
       expect(link).toHaveAttribute('href', href)
-      expect(link).toHaveAttribute('rel', 'me')
+      // `me` : le profil de l'auteur ; `noopener` et `_blank` : un lien qui quitte le site.
+      expect(link.getAttribute('rel')?.split(' ')).toEqual(
+        expect.arrayContaining(['me', 'noopener']),
+      )
+      expect(link).toHaveAttribute('target', '_blank')
     }
   })
 

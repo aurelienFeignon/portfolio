@@ -53,9 +53,9 @@ export function isLocale(value: string): value is Locale {
 /**
  * Le nom de chaque langue **dans cette langue** (endonyme).
  *
- * « English » et non « Anglais » : un visiteur qui cherche sa langue dans un
- * sélecteur ne lit pas, par construction, celle qui est affichée. C'est aussi ce
- * qu'exige la WCAG — l'élément qui porte ce libellé porte `lang` (P3-09), pour
+ * « English » et non « Anglais » : un visiteur qui cherche sa langue dans le
+ * lien de l'en-tête ne lit pas, par construction, celle qui est affichée. C'est aussi
+ * ce qu'exige la WCAG — l'élément qui porte ce libellé porte `lang` (P3-09), pour
  * qu'un lecteur d'écran prononce « English » à l'anglaise au milieu d'une page
  * française.
  *

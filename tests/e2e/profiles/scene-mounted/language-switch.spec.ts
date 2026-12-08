@@ -76,8 +76,11 @@ test.describe('bascule de langue, scène montée', () => {
     for (const depart of departs) {
       await monterLaScene(page, depart)
       const avant = await etat(page)
-      // Le sélecteur ne porte qu'un lien : l'autre langue.
-      const lien = page.locator('main').getByRole('link', { name: /^(English|Français)$/ })
+      // Le seul lien de langue du site, celui de l'en-tête (le sélecteur du bas des pages,
+      // doublon, est retiré) : l'autre langue — depuis une fiche, sa section.
+      const lien = page
+        .getByRole('banner')
+        .getByRole('link', { name: /^(EN English|FR Français)$/ })
       const arrivee = new URL((await lien.getAttribute('href')) ?? '', page.url()).pathname
       await lien.click()
       // Le défaut se dit ici, contre la bascule, et non plus loin contre la référence.

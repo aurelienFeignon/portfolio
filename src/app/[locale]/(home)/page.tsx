@@ -15,9 +15,6 @@
  * `site.description` reste ce qu'elle est — la description **de page**, lue par
  * `generateMetadata` et par l'image de partage. Les deux ne disent plus la même
  * chose, et c'est précisément ce que D7 corrigeait.
- *
- * Le sélecteur de langue reste rendu par la page : ses options dépendent de
- * l'endroit affiché, qu'un layout ne connaît pas.
  */
 import type { Metadata } from 'next'
 
@@ -27,11 +24,10 @@ import { getMessages } from '@/i18n/messages'
 import { contactPath, type PageLocation } from '@/routing/paths'
 import { pageMetadata } from '@/seo/metadata'
 import { PROFILES } from '@/seo/profiles'
+import { externalLink } from '@/ui/external-link'
 import { JsonLd } from '@/ui/json-ld'
-import { LanguageSwitcher } from '@/ui/language-switcher'
 import { SectionGuide } from '@/ui/section-guide'
 
-import { languageOptions } from '../language-options'
 import { readLocale, type LocaleParams } from '../locale-param'
 import { sectionLinks } from '../section-links'
 import { homeStructuredData } from '../structured-data'
@@ -87,7 +83,7 @@ export default async function HomePage({ params }: LocaleParams) {
           </a>
         </li>
         <li>
-          <a className={home.action} href={PROFILES.linkedin} rel="me">
+          <a className={home.action} href={PROFILES.linkedin} {...externalLink('me')}>
             LinkedIn
           </a>
         </li>
@@ -96,7 +92,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <a
             className={`${home.action} ${home.icon}`}
             href={PROFILES.github}
-            rel="me"
+            {...externalLink('me')}
             aria-label="GitHub"
           >
             <GitHubMark />
@@ -121,8 +117,6 @@ export default async function HomePage({ params }: LocaleParams) {
       </dl>
 
       <SectionGuide locale={locale} links={sectionLinks(locale)} />
-
-      <LanguageSwitcher current={locale} options={languageOptions(LOCATION, LOCALES)} />
     </ReadingPanel>
   )
 }

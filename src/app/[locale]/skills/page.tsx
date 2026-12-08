@@ -18,17 +18,14 @@
  * garde E2E dit la même chose du dehors ; celui-ci la rend impossible.
  */
 import { contentRepository } from '@/content/repository'
-import { LOCALES } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
-import { homePath, type PageLocation } from '@/routing/paths'
+import { homePath } from '@/routing/paths'
 import type { Section } from '@/routing/sections'
 import { JsonLd } from '@/ui/json-ld'
-import { LanguageSwitcher } from '@/ui/language-switcher'
 import page from '@/ui/page.module.css'
 import { SkillList } from '@/ui/skill-list'
 import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
-import { languageOptions } from '../language-options'
 import { readLocale, type LocaleParams } from '../locale-param'
 import { sectionMetadata } from '../page-metadata'
 import { breadcrumbStructuredData } from '../structured-data'
@@ -41,7 +38,6 @@ import { breadcrumbStructuredData } from '../structured-data'
  * exister pour fermer, et le câblage de P4-09 l'avait rouverte. Relevé en revue.
  */
 const SECTION = 'skills' satisfies Section
-const LOCATION: PageLocation = { kind: 'section', section: SECTION }
 
 export const generateMetadata = sectionMetadata(SECTION)
 
@@ -69,7 +65,6 @@ export default async function SkillsPage({ params }: LocaleParams) {
           skills: skills.map(({ slug, name }) => ({ slug, name })),
         }))}
       />
-      <LanguageSwitcher current={locale} options={languageOptions(LOCATION, LOCALES)} />
     </ReadingPanel>
   )
 }

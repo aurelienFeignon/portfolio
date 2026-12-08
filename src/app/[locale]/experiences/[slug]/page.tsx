@@ -7,14 +7,13 @@
  * choix d'ordonnancement, pas un oubli (`phase-4-log.md` §5).
  *
  * `getContentLocales` gouverne le `hreflang` (R-07) : une expérience non
- * traduite n'est ni annoncée ni listée, mais le sélecteur de langue propose
- * toujours une cible atteignable.
+ * traduite n'est ni annoncée ni listée.
  */
 import { notFound } from 'next/navigation'
 
 import { contentRepository } from '@/content/repository'
 import { getMessages } from '@/i18n/messages'
-import { entityPath, sectionPath, type PageLocation } from '@/routing/paths'
+import { entityPath, sectionPath } from '@/routing/paths'
 import { DateRange } from '@/ui/date-range'
 import {
   DetailAchievements,
@@ -24,10 +23,8 @@ import {
   DetailPills,
 } from '@/ui/detail-extras'
 import { JsonLd } from '@/ui/json-ld'
-import { LanguageSwitcher } from '@/ui/language-switcher'
 import { TechnologySection } from '@/ui/technology-section'
 
-import { languageOptions } from '../../language-options'
 import { nextEntry } from '../../next-entry'
 import { readEntityParams, staticSlugParams, type EntityParams } from '../../locale-param'
 import { entityMetadata } from '../../page-metadata'
@@ -41,10 +38,6 @@ import styles from './page.module.css'
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   return staticSlugParams(params, (locale) => contentRepository.getAllExperiences(locale))
-}
-
-function locationOf(slug: string): PageLocation {
-  return { kind: 'entity', section: 'experiences', slug }
 }
 
 export async function generateMetadata({ params }: EntityParams) {
@@ -70,8 +63,7 @@ export default async function ExperiencePage({ params }: EntityParams) {
 
   if (experience === null) notFound()
 
-  const [available, technologies, all] = await Promise.all([
-    contentRepository.getContentLocales('experiences', slug),
+  const [technologies, all] = await Promise.all([
     contentRepository.getTechnologyLabels(locale, experience),
     contentRepository.getAllExperiences(locale),
   ])
@@ -159,8 +151,6 @@ export default async function ExperiencePage({ params }: EntityParams) {
       )}
 
       <TechnologySection locale={locale} labels={technologies} />
-
-      <LanguageSwitcher current={locale} options={languageOptions(locationOf(slug), available)} />
     </ReadingPanel>
   )
 }

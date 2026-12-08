@@ -7,15 +7,12 @@
  * §1.2). Aucun tri, aucun filtre ici : une vue qui trie elle-même est un défaut.
  */
 import { contentRepository } from '@/content/repository'
-import { LOCALES } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
-import { entityPath, homePath, type PageLocation } from '@/routing/paths'
+import { entityPath, homePath } from '@/routing/paths'
 import type { Section } from '@/routing/sections'
 import { ExperienceList } from '@/ui/experience-list'
 import { JsonLd } from '@/ui/json-ld'
-import { LanguageSwitcher } from '@/ui/language-switcher'
 
-import { languageOptions } from '../language-options'
 import { readLocale, type LocaleParams } from '../locale-param'
 import { sectionMetadata } from '../page-metadata'
 import { breadcrumbStructuredData } from '../structured-data'
@@ -31,7 +28,6 @@ import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
  * exister pour fermer, et le câblage de P4-09 l'avait rouverte. Relevé en revue.
  */
 const SECTION = 'experiences' satisfies Section
-const LOCATION: PageLocation = { kind: 'section', section: SECTION }
 
 export const generateMetadata = sectionMetadata(SECTION)
 
@@ -63,7 +59,6 @@ export default async function ExperiencesPage({ params }: LocaleParams) {
           endedAt: experience.endedAt,
         }))}
       />
-      <LanguageSwitcher current={locale} options={languageOptions(LOCATION, LOCALES)} />
     </ReadingPanel>
   )
 }
