@@ -28,6 +28,7 @@ import { LanguageSwitcher } from '@/ui/language-switcher'
 import { TechnologySection } from '@/ui/technology-section'
 
 import { languageOptions } from '../../language-options'
+import { nextEntry } from '../../next-entry'
 import { readEntityParams, staticSlugParams, type EntityParams } from '../../locale-param'
 import { entityMetadata } from '../../page-metadata'
 import { breadcrumbStructuredData } from '../../structured-data'
@@ -76,9 +77,8 @@ export default async function ExperiencePage({ params }: EntityParams) {
   ])
   const messages = getMessages(locale)
   const facts = messages.experience.facts
-  // L'expérience suivante, dans l'ordre de la page Expériences ; aucune après la dernière.
-  const index = all.findIndex((entry) => entry.slug === slug)
-  const following = index === -1 ? undefined : all[index + 1]
+  // L'expérience suivante, dans l'ordre de la page Expériences.
+  const following = nextEntry(all, slug)
 
   const period = (
     <DateRange locale={locale} startedAt={experience.startedAt} endedAt={experience.endedAt} />

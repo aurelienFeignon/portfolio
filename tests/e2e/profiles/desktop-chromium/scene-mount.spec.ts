@@ -129,13 +129,14 @@ test.describe('montage de la scène', () => {
     expect(touche).toEqual({ cadreVisible: true, sceneAuCadre: true, sceneAilleurs: false })
   })
 
-  test('une fiche se lit sans scène : la couche reste montée, mais cachée', async ({ page }) => {
+  // P8-27 : les fiches portent la carte dans leur cadre ; ce sont les pages de lecture
+  // (confidentialité, contact) qui se lisent sans elle.
+  test('une page de lecture se lit sans scène : la couche reste montée, mais cachée', async ({
+    page,
+  }) => {
     await page.goto('/fr/projects')
     await expect(page.locator(`${RACINE} canvas`)).toBeAttached({ timeout: 10_000 })
-    await page
-      .getByRole('link', { name: /portfolio/i })
-      .first()
-      .click()
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Confidentialité' }).click()
     await expect(page.locator(RACINE)).toHaveAttribute('data-scene-visible', 'false')
     await expect(page.locator(RACINE)).toBeHidden()
   })

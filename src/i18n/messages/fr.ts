@@ -177,6 +177,23 @@ export const fr = {
     },
   },
 
+  /** La colonne latérale d'une fiche de projet (P8-27), sur le modèle de la fiche d'expérience. */
+  project: {
+    facts: {
+      label: 'En bref',
+      setting: 'Cadre',
+      period: 'Période',
+      origin: 'Origine',
+      code: 'Code',
+      next: 'Projet suivant',
+      types: {
+        personal: 'Projet personnel',
+        professional: 'Projet professionnel',
+        'open-source': 'Logiciel libre',
+      },
+    },
+  },
+
   /** Titres des groupes de la page Compétences (P4-06). */
   skills: {
     categories: {

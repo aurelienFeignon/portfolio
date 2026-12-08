@@ -23,24 +23,29 @@ import { notFound } from 'next/navigation'
 
 import { contentRepository } from '@/content/repository'
 import { getMessages } from '@/i18n/messages'
-import { sectionPath, type PageLocation } from '@/routing/paths'
+import { entityPath, sectionPath, type PageLocation } from '@/routing/paths'
 import links from '@/ui/accent-link.module.css'
 import { DateRange } from '@/ui/date-range'
-import { DetailAchievements, DetailFigures, DetailJourney } from '@/ui/detail-extras'
+import {
+  DetailAchievements,
+  DetailFacts,
+  DetailFigures,
+  DetailJourney,
+  DetailPills,
+} from '@/ui/detail-extras'
 import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import { Prose } from '@/ui/mdx/prose'
 import extras from '@/ui/detail-extras.module.css'
 import page from '@/ui/page.module.css'
 import { TechnologySection } from '@/ui/technology-section'
-import { ReadingPanel } from '@/ui/reading-panel'
+import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
 import { languageOptions } from '../../language-options'
+import { nextEntry } from '../../next-entry'
 import { readEntityParams, staticSlugParams, type EntityParams } from '../../locale-param'
 import { entityMetadata } from '../../page-metadata'
 import { projectStructuredData } from '../../structured-data'
-
-import styles from './page.module.css'
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   return staticSlugParams(params, (locale) => contentRepository.getAllProjects(locale))
@@ -74,23 +79,86 @@ export default async function ProjectPage({ params }: EntityParams) {
   // Un slug inconnu est une route inconnue, pas une erreur (`architecture.md` §10).
   if (project === null) notFound()
 
-  const [available, technologies] = await Promise.all([
+  const [available, technologies, all, origin] = await Promise.all([
     contentRepository.getContentLocales('projects', slug),
     contentRepository.getTechnologyLabels(locale, project),
+    contentRepository.getAllProjects(locale),
+    project.experience ? contentRepository.getExperienceBySlug(locale, project.experience) : null,
   ])
   const messages = getMessages(locale)
+  const facts = messages.project.facts
+  // Le projet suivant, dans l'ordre de la page Projets.
+  const following = nextEntry(all, slug)
+
+  const period = (
+    <DateRange locale={locale} startedAt={project.startedAt} endedAt={project.endedAt} />
+  )
+  const setting = facts.types[project.type]
 
   return (
     <ReadingPanel
       variant="reading"
+      accent="projects"
       back={{ href: sectionPath(locale, 'projects'), label: messages.sections.projects.name }}
+      side={
+        <>
+          {/* La carte 3D, cadrée sur les projets, celui-ci allumé (P8-27, modèle `Augure`). */}
+          <SceneFrame placement="inline" />
+          <DetailFacts
+            label={facts.label}
+            facts={[
+              { label: facts.setting, value: setting },
+              { label: facts.period, value: period },
+              // L'expérience où le projet est né (`experience` du contenu), quand il en a une.
+              ...(origin
+                ? [
+                    {
+                      label: facts.origin,
+                      value: (
+                        <a
+                          className={links.textLink}
+                          href={entityPath(locale, 'experiences', origin.slug)}
+                        >
+                          {origin.company}
+                        </a>
+                      ),
+                    },
+                  ]
+                : []),
+              // Le dépôt public, quand il y en a un — le « Code » de la fiche d'expérience.
+              ...(project.links?.repository
+                ? [
+                    {
+                      label: facts.code,
+                      value: (
+                        <a className={links.textLink} href={project.links.repository}>
+                          {messages.projectRepository}
+                        </a>
+                      ),
+                    },
+                  ]
+                : []),
+            ]}
+            next={
+              following
+                ? {
+                    href: entityPath(locale, 'projects', following.slug),
+                    label: facts.next,
+                    title: following.title,
+                  }
+                : null
+            }
+          />
+        </>
+      }
     >
       {/* `CreativeWork` et `BreadcrumbList` (P4-09). Les mots-clés sont les
           libellés **résolus** que la fiche affiche plus bas, jamais les slugs. */}
       <JsonLd data={projectStructuredData(locale, project, technologies)} />
       <h1 className={page.title}>{project.title}</h1>
-      <p className={styles.summary}>{project.summary}</p>
-      <DateRange locale={locale} startedAt={project.startedAt} endedAt={project.endedAt} />
+      <p className={extras.tagline}>{project.summary}</p>
+      {/* Période, cadre, et les deux premières technologies — comme la fiche d'expérience. */}
+      <DetailPills pills={[period, setting, technologies.slice(0, 2).join(' · ')]} />
 
       {/* Les blocs facultatifs de la refonte (D15, P8-22) : rien n'est rendu sans le champ. */}
       <DetailFigures figures={project.figures} />
@@ -102,14 +170,6 @@ export default async function ProjectPage({ params }: EntityParams) {
           </h2>
           <DetailAchievements themes={project.achievements} />
         </section>
-      )}
-
-      {project.links?.repository && (
-        <p className={styles.repository}>
-          <a className={links.textLink} href={project.links.repository}>
-            {messages.projectRepository}
-          </a>
-        </p>
       )}
 
       <Prose source={project.body} file={project.file} />

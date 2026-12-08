@@ -85,9 +85,9 @@
 }
 
 /*
- * La fiche sur ordinateur, d'après la maquette `Augure` (D15, P8-25) : le contenu à gauche, la colonne latérale (« En bref », expérience suivante) à droite,
- * qui reste en vue au défilement. La scène est cachée sur une fiche : le texte garde le fond de
- * la page, sur lequel les contrastes sont calculés.
+ * La fiche sur ordinateur, d'après la maquette `Augure` (D15, P8-25, P8-27) : le contenu à
+ * gauche, la colonne latérale (la carte dans son cadre, « En bref », la fiche suivante) à droite,
+ * qui reste en vue au défilement. La scène n'est visible que dans ce cadre.
  */
 @media (min-width: 64rem) {
   .reading {
@@ -100,7 +100,7 @@
     font-size: clamp(2.25rem, 3.5vw, 3rem);
   }
 
-  /* Sans colonne latérale (fiche projet), une seule colonne de lecture, à la mesure du texte. */
+  /* Sans colonne latérale (contact, confidentialité), une colonne de lecture à la mesure du texte. */
   .reading:not(.withSide) {
     max-width: 56rem;
   }
