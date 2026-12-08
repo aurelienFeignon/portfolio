@@ -18,11 +18,6 @@ export const en: Messages = {
     resume: { lead: 'Get my', short: 'résumé' },
   },
 
-  language: {
-    label: 'Language',
-    unavailable: 'This page is not available in this language.',
-  },
-
   site: {
     /** Nom propre : identique au français, et c'est voulu (P4-02). */
     name: 'Aurélien Feignon',

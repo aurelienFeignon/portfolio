@@ -2,17 +2,14 @@
  * Liste des projets (P3-02). Mise en forme réelle : P4-05.
  */
 import { contentRepository } from '@/content/repository'
-import { LOCALES } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
-import { entityPath, homePath, type PageLocation } from '@/routing/paths'
+import { entityPath, homePath } from '@/routing/paths'
 import type { Section } from '@/routing/sections'
 import { EntityList } from '@/ui/entity-list'
 import { JsonLd } from '@/ui/json-ld'
-import { LanguageSwitcher } from '@/ui/language-switcher'
 import page from '@/ui/page.module.css'
 import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
-import { languageOptions } from '../language-options'
 import { readLocale, type LocaleParams } from '../locale-param'
 import { sectionMetadata } from '../page-metadata'
 import { breadcrumbStructuredData } from '../structured-data'
@@ -25,7 +22,6 @@ import { breadcrumbStructuredData } from '../structured-data'
  * exister pour fermer, et le câblage de P4-09 l'avait rouverte. Relevé en revue.
  */
 const SECTION = 'projects' satisfies Section
-const LOCATION: PageLocation = { kind: 'section', section: SECTION }
 
 export const generateMetadata = sectionMetadata(SECTION)
 
@@ -54,7 +50,6 @@ export default async function ProjectsPage({ params }: LocaleParams) {
           note: project.summary,
         }))}
       />
-      <LanguageSwitcher current={locale} options={languageOptions(LOCATION, LOCALES)} />
     </ReadingPanel>
   )
 }

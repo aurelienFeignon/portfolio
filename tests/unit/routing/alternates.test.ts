@@ -1,5 +1,5 @@
 /**
- * La même page dans les autres langues (P3-07 à P3-09) — risque R-07.
+ * La même page dans les autres langues (P3-07, P3-08) — risque R-07.
  */
 import { describe, expect, it } from 'vitest'
 
@@ -34,7 +34,6 @@ describe('alternatives de locale', () => {
       const alternates = localeAlternates(location as PageLocation, LOCALES)
 
       expect(alternates.map((alternate) => alternate.path)).toEqual(expected)
-      expect(alternates.every((alternate) => alternate.translated)).toBe(true)
     })
   })
 
@@ -47,12 +46,6 @@ describe('alternatives de locale', () => {
         '/en/projects/augure',
       ])
     })
-
-    it('n’a pas besoin de repli', () => {
-      for (const alternate of alternates) {
-        expect(alternate.fallbackPath).toBe(alternate.path)
-      }
-    })
   })
 
   describe('entité absente d’une locale (R-07)', () => {
@@ -61,19 +54,11 @@ describe('alternatives de locale', () => {
 
     it('n’annonce aucun chemin vers la page inexistante', () => {
       expect(english?.path).toBeNull()
-      expect(english?.translated).toBe(false)
-    })
-
-    it('offre malgré tout un repli vers la section, qui existe', () => {
-      // Un lien absent priverait le visiteur du seul moyen de changer de langue
-      // sur cette page ; un lien vers la page inexistante l'enverrait en 404.
-      expect(english?.fallbackPath).toBe('/en/projects')
     })
 
     it('laisse la locale présente intacte', () => {
       const french = alternates.find((alternate) => alternate.locale === 'fr')
       expect(french?.path).toBe('/fr/projects/augure')
-      expect(french?.translated).toBe(true)
     })
   })
 

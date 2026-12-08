@@ -23,7 +23,7 @@ import { notFound } from 'next/navigation'
 
 import { contentRepository } from '@/content/repository'
 import { getMessages } from '@/i18n/messages'
-import { entityPath, sectionPath, type PageLocation } from '@/routing/paths'
+import { entityPath, sectionPath } from '@/routing/paths'
 import links from '@/ui/accent-link.module.css'
 import { DateRange } from '@/ui/date-range'
 import { externalLink } from '@/ui/external-link'
@@ -35,14 +35,12 @@ import {
   DetailPills,
 } from '@/ui/detail-extras'
 import { JsonLd } from '@/ui/json-ld'
-import { LanguageSwitcher } from '@/ui/language-switcher'
 import { Prose } from '@/ui/mdx/prose'
 import extras from '@/ui/detail-extras.module.css'
 import page from '@/ui/page.module.css'
 import { TechnologySection } from '@/ui/technology-section'
 import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
-import { languageOptions } from '../../language-options'
 import { nextEntry } from '../../next-entry'
 import { readEntityParams, staticSlugParams, type EntityParams } from '../../locale-param'
 import { entityMetadata } from '../../page-metadata'
@@ -50,10 +48,6 @@ import { projectStructuredData } from '../../structured-data'
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   return staticSlugParams(params, (locale) => contentRepository.getAllProjects(locale))
-}
-
-function locationOf(slug: string): PageLocation {
-  return { kind: 'entity', section: 'projects', slug }
 }
 
 export async function generateMetadata({ params }: EntityParams) {
@@ -80,8 +74,7 @@ export default async function ProjectPage({ params }: EntityParams) {
   // Un slug inconnu est une route inconnue, pas une erreur (`architecture.md` §10).
   if (project === null) notFound()
 
-  const [available, technologies, all, origin] = await Promise.all([
-    contentRepository.getContentLocales('projects', slug),
+  const [technologies, all, origin] = await Promise.all([
     contentRepository.getTechnologyLabels(locale, project),
     contentRepository.getAllProjects(locale),
     project.experience ? contentRepository.getExperienceBySlug(locale, project.experience) : null,
@@ -180,8 +173,6 @@ export default async function ProjectPage({ params }: EntityParams) {
       <Prose source={project.body} file={project.file} />
 
       <TechnologySection locale={locale} labels={technologies} />
-
-      <LanguageSwitcher current={locale} options={languageOptions(locationOf(slug), available)} />
     </ReadingPanel>
   )
 }

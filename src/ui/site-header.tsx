@@ -41,8 +41,7 @@ import { SiteNav, type SectionLink, type SectionName } from './site-nav'
  * Le lien vers l'autre langue (D15, P8-18) : l'ÉQUIVALENT DE L'ENDROIT, pas de la page. Le
  * layout ne connaît que l'endroit (`place-layout.tsx`), et le savoir plus finement imposerait un
  * composant client, donc du JavaScript sur toutes les routes (ADR-0010, contrainte 1). Depuis
- * une fiche, il mène donc à la section dans l'autre langue ; le sélecteur du bas de la fiche
- * (`LanguageSwitcher`) garde la cible exacte.
+ * une fiche, il mène donc à la section dans l'autre langue. C'est le seul lien de langue du site.
  */
 export interface HeaderLanguage {
   readonly locale: Locale

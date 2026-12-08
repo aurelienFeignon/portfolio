@@ -43,13 +43,6 @@ export const fr = {
     resume: { lead: 'Recevoir le', short: 'CV' },
   },
 
-  language: {
-    /** Nom accessible du sélecteur de langue (P3-09). */
-    label: 'Langue',
-    /** Affiché quand l'entité courante n'existe pas dans l'autre langue. */
-    unavailable: 'Cette page n’existe pas dans cette langue.',
-  },
-
   site: {
     /**
      * Identité de marque, tranchée à l'ouverture de la Phase 4
