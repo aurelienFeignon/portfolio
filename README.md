@@ -27,6 +27,10 @@ sudo usermod -aG docker "$USER"   # puis ouvrir une nouvelle session
 make doctor                       # vérifie que tout est en place
 ```
 
+**Docker rootless** (pas de groupe `docker`, un démon par utilisateur) : l'UID 0 du conteneur y est
+l'utilisateur de l'hôte. Décommenter `HOST_UID=0` et `HOST_GID=0` dans `.env` (voir
+[`.env.example`](.env.example)) ; `make doctor` doit alors afficher `uid:gid : 0:0`.
+
 Le dépôt doit résider dans le **système de fichiers natif WSL2** (`/home/...`), jamais sous
 `/mnt/c/...` : la surveillance de fichiers (donc le hot reload) y est inopérante.
 
