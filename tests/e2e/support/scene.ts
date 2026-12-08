@@ -97,3 +97,24 @@ export function transitionsQuittees(page: Page) {
     () => (window as unknown as { __transitions: Array<string | null> }).__transitions,
   )
 }
+
+/**
+ * Le palier `none` « ne paie rien » (ADR-0003) : écoute les requêtes de la page, puis vérifie
+ * qu'aucun chunk JavaScript demandé ne porte three. Partagé par les deux profils où la scène est
+ * absente par décision — sans WebGL (`no-webgl`) et sur téléphone (`mobile-safari`, D16).
+ *
+ * ⭐ Exige qu'au moins un chunk ait été vu : sans cela, une écoute mal branchée rendrait le
+ * contrôle vert sur une liste vide.
+ */
+export function ecouterLesChunks(page: Page): () => Promise<void> {
+  const requetes: string[] = []
+  page.on('request', (requete) => requetes.push(requete.url()))
+  return async () => {
+    const chunksJs = requetes.filter((url) => url.includes('/_next/static/chunks/'))
+    expect(chunksJs.length).toBeGreaterThan(0)
+    for (const url of chunksJs) {
+      const reponse = await page.request.get(url)
+      expect(await reponse.text(), url).not.toContain('WebGLRenderer')
+    }
+  }
+}

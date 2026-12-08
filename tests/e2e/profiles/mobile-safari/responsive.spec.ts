@@ -22,7 +22,7 @@ import { sitemapPaths } from '../../support/sitemap'
 import { expect, test } from '../../support/test'
 
 test.describe('responsive — moteur mobile réel', () => {
-  test('accueil : la présentation d’abord, la carte après les chiffres (maquette Mobile, P8-25)', async ({
+  test('accueil : la présentation d’abord, et aucun cadre de carte (P8-25, D16)', async ({
     page,
   }) => {
     await page.goto('/fr')
@@ -31,20 +31,12 @@ test.describe('responsive — moteur mobile réel', () => {
       const cadres = [...document.querySelectorAll('[data-scene-frame]')].filter(
         (cadre) => getComputedStyle(cadre).display !== 'none',
       )
-      const cadre = cadres[0]?.getBoundingClientRect()
       return {
-        cadres: cadres.length,
+        cadresAffiches: cadres.length,
         titreAvantChiffres: haut('main h1').bottom <= haut('main dl').top,
-        chiffresAvantCarte: cadre !== undefined && haut('main dl').bottom <= cadre.top,
-        carteVisible: cadre !== undefined && cadre.width > 0 && cadre.height > 0,
       }
     })
-    expect(ordre).toEqual({
-      cadres: 1,
-      titreAvantChiffres: true,
-      chiffresAvantCarte: true,
-      carteVisible: true,
-    })
+    expect(ordre).toEqual({ cadresAffiches: 0, titreAvantChiffres: true })
   })
 
   test('aucune page servie ne déborde horizontalement', async ({ page, request }) => {
