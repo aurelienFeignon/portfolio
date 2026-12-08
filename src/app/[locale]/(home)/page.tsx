@@ -67,7 +67,7 @@ export default async function HomePage({ params }: LocaleParams) {
   const structuredData = await homeStructuredData(contentRepository, locale)
 
   return (
-    <ReadingPanel variant="home">
+    <ReadingPanel variant="stage">
       <SceneFrame placement="fixed" />
       {/* `Person` et `WebSite` (P4-09). Dans le `main` et non dans le layout :
           seule la page sait qu'elle est l'accueil, et c'est le seul endroit qui

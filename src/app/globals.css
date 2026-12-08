@@ -58,24 +58,13 @@
   --color-border: #1c2a44; /* trait de séparation, décoratif */
   --color-border-strong: #2e4366;
 
-  /*
-   * ⭐ Le verre lumineux (étape 2 de NEXUS). Opacité 0,88 : calculée pour que
-   * le PIRE cas — du cyan pur derrière le verre — garde le texte secondaire à
-   * 5,3:1 et le cyan à 6,9:1. Le flou fait le reste : la scène se devine, ne se
-   * lit pas. P8-05 l'a assombri et porté à 0,92-0,94 (panneau sombre de la carte
-   * mère) : plus opaque et plus sombre, le pire cas ne peut que s'améliorer.
-   */
-  --color-panel-glass: linear-gradient(160deg, rgb(11 18 34 / 0.92), rgb(7 12 23 / 0.94));
-  --glass-border: rgb(40 217 245 / 0.45);
-  --glass-corner: rgb(40 217 245 / 0.95);
-  --glow-edge: 0 0 0 1px rgb(40 217 245 / 0.06), 0 0 20px rgb(40 217 245 / 0.1);
+  /* Le trait cyan sous l'en-tête. */
+  --header-rule: rgb(40 217 245 / 0.45);
   --glow-card: 0 0 0 1px rgb(40 217 245 / 0.18), 0 0 22px rgb(40 217 245 / 0.18);
   /* La fine bordure cyan des cartes (P8-05), décorative : le texte ne s'y pose pas. */
   --card-border: rgb(40 217 245 / 0.32);
   --glow-text: 0 0 12px rgb(40 217 245 / 0.55);
   --glow-horizon: 0 1px 18px rgb(40 217 245 / 0.08);
-  --shadow-panel: 0 1.5rem 4rem rgb(2 4 10 / 0.6), inset 0 1px 0 rgb(241 245 251 / 0.04);
-  --shadow-sheet: 0 -1.5rem 3rem rgb(4 7 14 / 0.55);
   --color-header-glass: rgb(7 12 23 / 0.82);
   /* Le halo du fond : ce que montre le site sans scène, et sous le canvas. */
   --glow-cyan: rgb(40 217 245 / 0.16);
@@ -130,26 +119,20 @@
   --layout-max-width: 68rem;
   --layout-gutter: var(--space-4);
 
-  /*
-   * La géométrie de NEXUS (D11). `--panel-width` est lue par le panneau ; la
-   * scène, elle, MESURE le panneau dans le DOM (`SceneMount`) — aucun de ces
-   * nombres n'est recopié en TypeScript.
-   */
   --header-h: 4.25rem;
-  --footer-h: 4.5rem; /* le socle sur deux lignes, panneau le plus étroit (site-footer) */
-  --panel-width: clamp(24rem, 38vw, 38rem);
+  --footer-h: 4.5rem; /* réservée sous le cadre de la scène (site-footer) */
   /*
-   * L'accueil sur ordinateur (D15, P8-25) : la présentation à gauche, alignée sur l'en-tête, et
+   * L'accueil et les sections sur ordinateur (D15, P8-25, P8-27) : le contenu à gauche, alignée sur l'en-tête, et
    * le cadre de la scène à droite, placé par les quatre `--scene-frame-*`
    * (`reading-panel.module.css`). La caméra, les étiquettes et la découpe de la scène, elles,
    * MESURENT le cadre (`SceneMount`) : aucun de ces nombres n'est recopié ailleurs.
    */
-  --home-gutter: calc(var(--space-6) * 2 + 1px); /* le retrait de l'en-tête sur ordinateur */
-  --home-column: clamp(24rem, 40vw, 37rem);
+  --stage-gutter: calc(var(--space-6) * 2 + 1px); /* le retrait de l'en-tête sur ordinateur */
+  --stage-column: clamp(24rem, 40vw, 37rem);
   --scene-frame-top: calc(var(--header-h) + var(--space-8));
-  --scene-frame-right: var(--home-gutter);
+  --scene-frame-right: var(--stage-gutter);
   --scene-frame-bottom: calc(var(--footer-h) + var(--space-8));
-  --scene-frame-left: calc(var(--home-gutter) + var(--home-column) + var(--space-8) * 2);
+  --scene-frame-left: calc(var(--stage-gutter) + var(--stage-column) + var(--space-8) * 2);
 
   /*
    * Cible tactile minimale : 44 px (WCAG 2.2 — 2.5.8 exige 24, les

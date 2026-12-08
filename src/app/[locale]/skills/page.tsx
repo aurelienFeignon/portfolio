@@ -26,7 +26,7 @@ import { JsonLd } from '@/ui/json-ld'
 import { LanguageSwitcher } from '@/ui/language-switcher'
 import page from '@/ui/page.module.css'
 import { SkillList } from '@/ui/skill-list'
-import { ReadingPanel } from '@/ui/reading-panel'
+import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
 import { languageOptions } from '../language-options'
 import { readLocale, type LocaleParams } from '../locale-param'
@@ -51,8 +51,14 @@ export default async function SkillsPage({ params }: LocaleParams) {
   const groups = await contentRepository.getSkillsByCategory(locale)
 
   return (
-    <ReadingPanel variant="aside" back={{ href: homePath(locale), label: messages.overview }}>
+    <ReadingPanel
+      variant="stage"
+      accent={SECTION}
+      back={{ href: homePath(locale), label: messages.overview }}
+    >
+      <SceneFrame placement="fixed" />
       <JsonLd data={breadcrumbStructuredData(locale, SECTION)} />
+      <p className={page.eyebrow}>{messages.sections[SECTION].tagline}</p>
       <h1 className={page.title} data-transition-title={SECTION}>
         {messages.sections[SECTION].name}
       </h1>

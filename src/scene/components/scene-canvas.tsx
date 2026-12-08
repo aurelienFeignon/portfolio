@@ -49,7 +49,7 @@ export default function SceneCanvas({
   /** La locale de la page : la scène charge le plan de carte de celle-ci, jamais d'une autre. */
   readonly locale: Locale
   readonly state: SceneState
-  /** La zone de l'écran que le panneau de lecture laisse à la scène. */
+  /** Le cadre de la scène à l'écran (`SceneFrame`, mesuré) ; `null` : la scène est cachée. */
   readonly free: Rect | null
   /** Faux sur une fiche : la scène est cachée et ne calcule plus d'image. */
   readonly visible: boolean
@@ -59,7 +59,7 @@ export default function SceneCanvas({
   readonly hoveredSection: Section | null
   /** Les étiquettes HTML de la carte, par identifiant, que la scène place à chaque image. */
   readonly labelElements: RefObject<LabelElements>
-  /** Où les étiquettes peuvent se poser : hors du panneau, sous l'en-tête. */
+  /** Où les étiquettes peuvent se poser : dans le cadre. */
   readonly labelZone: Rect | null
   readonly onHover: (target: BoardTarget | null) => void
   /** Un clic dans la carte : le chemin où aller, que `SceneMount` pousse dans le routeur. */

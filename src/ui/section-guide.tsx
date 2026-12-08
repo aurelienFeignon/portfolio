@@ -32,6 +32,7 @@
 import { type Locale } from '../i18n/locales.ts'
 import { getMessages } from '../i18n/messages/index.ts'
 
+import accents from './section-accent.module.css'
 import styles from './section-guide.module.css'
 import type { SectionLink } from './site-nav'
 
@@ -50,7 +51,7 @@ export function SectionGuide({
       {links.map(({ section, href }) => (
         <li
           key={section}
-          className={`${styles.card} ${styles[section] ?? ''}`}
+          className={`${styles.card} ${accents[section] ?? ''}`}
           data-scene-section={section}
         >
           <h2 className={styles.title}>

@@ -9,29 +9,32 @@
  *
  * Deux dispositions :
  *
- * - `aside` — accueil et sections : sur ordinateur, une colonne fixe à gauche,
- *   à défilement propre, et la scène dans le reste de l'écran ; sur mobile, une
- *   feuille dans le flux de la page, sans scène (D16).
- * - `home` — l'accueil (D15, P8-25) : sur mobile, la même feuille que `aside` ; sur ordinateur,
- *   la présentation posée librement à gauche, sur le fond de la page, et la scène dans un cadre
- *   à droite (`SceneFrame`), découpée à ce cadre — le texte ne la recouvre donc jamais.
- * - `reading` — fiches : une colonne de lecture centrée, sans scène.
+ * - `stage` — l'accueil et les trois sections (D15, P8-25, P8-27) : le contenu posé sur le fond
+ *   de la page ; sur ordinateur, à gauche, et la scène dans un cadre à droite (`SceneFrame`),
+ *   découpée à ce cadre — le texte ne la recouvre donc jamais. Sur mobile, le contenu seul (D16).
+ * - `reading` — fiches, contact, confidentialité, page introuvable : une colonne de lecture
+ *   centrée. Une fiche peut porter une colonne latérale, et la carte dans son cadre (`inline`).
  *
- * ⭐ Composant serveur : aucun octet de JavaScript. `data-reading-panel` est ce
- * que lit `SceneMount` pour cadrer la scène dans l'espace restant — mesuré dans
- * le DOM, jamais recopié.
+ * ⭐ Composant serveur : aucun octet de JavaScript. La scène se cadre sur `SceneFrame`, mesuré
+ * dans le DOM, jamais recopié ; `data-reading-panel` dit la disposition aux bancs de test.
  */
 import type { ReactNode } from 'react'
 
+import type { SectionName } from './site-nav'
+
 import styles from './reading-panel.module.css'
+import accents from './section-accent.module.css'
 
 export function ReadingPanel({
   variant,
+  accent,
   back,
   side,
   children,
 }: {
-  readonly variant: 'aside' | 'home' | 'reading'
+  readonly variant: 'stage' | 'reading'
+  /** La section de la page : son accent colore titres, liens et repères (D15). */
+  readonly accent?: SectionName
   /** Le lien de retour vers la vue d'ensemble, absent sur l'accueil. */
   readonly back?: { readonly href: string; readonly label: string }
   /**
@@ -56,7 +59,14 @@ export function ReadingPanel({
     <main
       id="main"
       data-reading-panel={variant}
-      className={side ? `${styles[variant]} ${styles.withSide}` : styles[variant]}
+      className={[
+        styles[variant],
+        side ? styles.withSide : '',
+        back ? styles.fromTop : '',
+        accent ? accents[accent] : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       {side ? (
         <>
@@ -75,7 +85,7 @@ export function ReadingPanel({
  * transparent au pointeur. `data-scene-frame` est ce que mesure `SceneMount` pour cadrer la
  * caméra, poser les étiquettes et découper la scène DEDANS.
  *
- * - `fixed` : l'accueil, la scène à droite de l'écran ;
+ * - `fixed` : l'accueil et les sections, la scène à droite de l'écran ;
  * - `inline` : la colonne latérale d'une fiche, la carte au-dessus de « En bref » (maquette
  *   `Augure`) — la carte 3D elle-même, pas un dessin ;
  *

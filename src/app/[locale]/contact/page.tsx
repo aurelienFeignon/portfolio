@@ -55,7 +55,7 @@ export default async function ContactPage({
   const outcome = parseResumeOutcome((await searchParams)[OUTCOME_PARAM])
 
   return (
-    <ReadingPanel variant="aside">
+    <ReadingPanel variant="reading">
       <h1 className={page.title}>{contact.title}</h1>
       <p className={lead.lead}>{contact.intro}</p>
 

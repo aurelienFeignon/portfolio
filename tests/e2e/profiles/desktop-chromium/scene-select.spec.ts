@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import { monterLaScene, PANNEAU, RACINE, sceneAuRepos, TEMOIN } from '../../support/scene'
+import { CADRE, monterLaScene, RACINE, sceneAuRepos, TEMOIN } from '../../support/scene'
 import { sitemapPaths } from '../../support/sitemap'
 import { expect, test } from '../../support/test'
 
@@ -9,7 +9,7 @@ import { expect, test } from '../../support/test'
  * par une navigation CLIENT : `router.push`, jamais la caméra (§3).
  *
  * ⛔ Aucune entité ni aucune position n'est écrite ici. Le processeur est TROUVÉ : le pointeur
- * balaie la zone libre jusqu'à ce que la racine annonce `data-scene-hover="processor"` ; la fiche
+ * balaie le cadre de la scène jusqu'à ce que la racine annonce `data-scene-hover="processor"` ; la fiche
  * attendue est une de celles que le sitemap liste sous `/fr/projects/`.
  */
 
@@ -37,19 +37,16 @@ function survolee(page: Page): Promise<string | undefined> {
 }
 
 /**
- * Balaie la zone libre (à droite du panneau, sous l'en-tête) jusqu'à survoler un processeur —
- * **du centre vers les bords** : la vue des projets cadre le quartier des processeurs au centre
- * de la zone libre, et chaque point coûte cher sous SwiftShader (la boucle tourne en continu).
+ * Balaie le cadre de la scène (P8-27) jusqu'à survoler un processeur — **du centre vers les
+ * bords** : la vue des projets cadre le quartier des processeurs au centre du cadre, et chaque
+ * point coûte cher sous SwiftShader (la boucle tourne en continu).
  */
 async function trouverUnProcesseur(page: Page): Promise<{ x: number; y: number } | null> {
-  const viewport = page.viewportSize()!
-  const panneau = (await page.locator(PANNEAU).boundingBox())!
-  const entete = (await page.locator('header').first().boundingBox())?.height ?? 0
-  const gauche = panneau.x + panneau.width
-  const centre = { x: (gauche + viewport.width) / 2, y: (entete + viewport.height) / 2 }
+  const cadre = (await page.locator(CADRE).boundingBox())!
+  const centre = { x: cadre.x + cadre.width / 2, y: cadre.y + cadre.height / 2 }
   const points: { x: number; y: number }[] = []
-  for (let y = entete + PAS_PX / 2; y < viewport.height; y += PAS_PX) {
-    for (let x = gauche + PAS_PX / 2; x < viewport.width; x += PAS_PX) points.push({ x, y })
+  for (let y = cadre.y + PAS_PX / 2; y < cadre.y + cadre.height; y += PAS_PX) {
+    for (let x = cadre.x + PAS_PX / 2; x < cadre.x + cadre.width; x += PAS_PX) points.push({ x, y })
   }
   points.sort(
     (a, b) =>
@@ -82,7 +79,7 @@ test.describe('carte mère — survol et clic', () => {
     await sceneAuRepos(page)
 
     const point = await trouverUnProcesseur(page)
-    expect(point, 'aucun processeur sous le pointeur dans la zone libre').not.toBeNull()
+    expect(point, 'aucun processeur sous le pointeur dans le cadre').not.toBeNull()
     // Le survol allume : le pointeur de lien le dit.
     await expect(page.locator(RACINE)).toHaveCSS('cursor', 'pointer')
 

@@ -1,0 +1,15 @@
+/*
+ * Un accent par section (D15) : Expériences garde le cyan du site (pas de règle) ; Projets et
+ * Compétences redéfinissent `--color-accent`, que les bordures au survol (`surface`), les liens
+ * (`accentLink`) et les repères lisent déjà. Le violet est le ton clair, lisible en texte.
+ *
+ * Partagé par les cartes de l'accueil (`section-guide`) et les pages de section
+ * (`ReadingPanel`, `accent`).
+ */
+.projects {
+  --color-accent: var(--color-violet-text);
+}
+
+.skills {
+  --color-accent: var(--color-amber);
+}
