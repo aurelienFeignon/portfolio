@@ -67,7 +67,7 @@ jobs:
     # de Node).
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Version de Node lue à sa source unique — l'`ARG` du Dockerfile —, comme
       # le fait le job `versions` de `ci.yml` (ADR-0007 §Règles 3 et 6). Le
@@ -87,7 +87,7 @@ jobs:
           test -n "$version" || { echo "NODE_VERSION introuvable dans le Dockerfile"; exit 1; }
           echo "major=${version%%.*}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.node.outputs.major }}
 
