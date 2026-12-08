@@ -15,7 +15,7 @@ type Contexte = { getExtension?: (nom: string) => unknown }
 /** Un navigateur décrit par ce qu'il répond, pas par ce qu'il est. */
 function source({
   contextes = ['webgl2'],
-  medias = ['(pointer: fine)'],
+  medias = ['(min-width: 60rem)', '(pointer: fine)'],
   navigator = {},
   canvasLeve = false,
   getContextLeve = false,
@@ -75,6 +75,22 @@ describe('readCapability — WebGL', () => {
 
   it('ne s’effondre pas si l’extension de libération est absente', () => {
     expect(() => readCapability(source())).not.toThrow()
+  })
+})
+
+describe('readCapability — mise en page (D16)', () => {
+  it('lit la largeur d’ordinateur des feuilles de style', () => {
+    expect(readCapability(source()).layout).toBe('desktop')
+  })
+
+  it('⭐ sous 60rem, la mise en page mobile — et WebGL n’est même pas sondé', () => {
+    const createElement = vi.fn()
+    const telephone = { ...source({ medias: ['(pointer: coarse)'] }), document: { createElement } }
+
+    const lu = readCapability(telephone)
+
+    expect(lu).toMatchObject({ layout: 'mobile', webgl: 'none' })
+    expect(createElement).not.toHaveBeenCalled()
   })
 })
 

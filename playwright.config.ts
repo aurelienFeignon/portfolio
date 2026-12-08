@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 // Le service `e2e` cible le service `web` par le réseau Docker interne. La
 // variable permet de viser une autre origine (build de production en P1-13, CI).
-// Ce qui exige une scène MONTÉE : joué par les deux moteurs qui en montent une.
+// Ce qui exige une scène MONTÉE : joué par les deux moteurs qui en montent une, sur ordinateur.
 const SCENE_MOUNTED = '**/profiles/scene-mounted/**/*.spec.ts'
 
 const baseURL = process.env['PLAYWRIGHT_BASE_URL'] ?? 'http://web:3000'
@@ -37,7 +37,9 @@ export default defineConfig({
   //   tests/e2e/profiles/scene-mounted/
   //                          ce qui exige une scène MONTÉE, joué sous les deux
   //                          moteurs qui en montent une : Chromium et WebKit
-  //                          (P7-05 — `focusVisible` ne se juge que sous WebKit)
+  //                          (P7-05 — `focusVisible` ne se juge que sous WebKit),
+  //                          tous deux sur ordinateur : un téléphone n'a pas de
+  //                          carte (D16), WebKit est donc joué en `desktop-webkit`
   //
   // Sans ce découpage, un test propre à un profil s'exécute dans tous les autres
   // et passe pour de mauvaises raisons — constaté au premier essai (P1-08).
@@ -61,12 +63,18 @@ export default defineConfig({
       // en écrit un : le responsive se mesure sur des largeurs émulées depuis
       // `desktop-chromium`, mais un **moteur** différent, avec sa barre d'outils
       // et son `devicePixelRatio`, ne se simule pas par un `setViewportSize`.
-      testMatch: [
-        '**/shared/**/*.spec.ts',
-        '**/profiles/mobile-safari/**/*.spec.ts',
-        SCENE_MOUNTED,
-      ],
+      // ⭐ D16 : sous 60rem, AUCUNE scène — ce profil prouve qu'elle n'y coûte rien
+      // (`profiles/mobile-safari/no-scene.spec.ts`), il ne la monte plus.
+      testMatch: ['**/shared/**/*.spec.ts', '**/profiles/mobile-safari/**/*.spec.ts'],
       use: { ...devices['iPhone 14'] },
+    },
+    {
+      // Le moteur de Safari avec une scène montée : depuis D16, seul un ordinateur en a une.
+      // Ce profil reprend ce que `mobile-safari` portait de `scene-mounted/` — sans lui, plus
+      // rien ne jouerait la scène sous WebKit (P7-05 : `focusVisible`).
+      name: 'desktop-webkit',
+      testMatch: [SCENE_MOUNTED],
+      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } },
     },
     {
       // Prouve CF-12 : le portfolio reste entièrement utilisable sans WebGL.

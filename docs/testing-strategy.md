@@ -184,7 +184,8 @@ Projets Playwright configurés :
 | Projet | Configuration | But |
 |---|---|---|
 | `desktop-chromium` | 1440×900, WebGL actif | Parcours immersif complet |
-| `mobile-safari` | iPhone, tactile | Parcours mobile |
+| `mobile-safari` | iPhone, tactile | Parcours mobile ; **aucune scène** depuis D16 (`no-scene.spec.ts` : aucun chunk 3D demandé) |
+| `desktop-webkit` | Safari de bureau, 1440×900 | Les parcours `scene-mounted/` sous WebKit (D16 : le téléphone n'a plus de scène) |
 | `no-webgl` | script d'init neutralisant `getContext('webgl'/'webgl2')` | Prouve CF-12 |
 | `no-js` | `javaScriptEnabled: false` | Prouve que le contenu et le formulaire CV existent sans JS |
 | `reduced-motion` | `emulateMedia({ reducedMotion: 'reduce' })` | Prouve l'absence d'animation |

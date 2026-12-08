@@ -46,19 +46,12 @@
 /* ------------------------------------------------------------------ aside */
 
 /*
- * Mobile d'abord : la scène garde une bande en haut de l'écran, le panneau est
- * une feuille dans le flux, en dessous. Le contenu passe AVANT la 3D — on fait
- * défiler la page, la feuille recouvre la bande.
- *
- * ⛔ La bande est réservée dès le rendu serveur, scène ou non : la réserver au
- * montage de la scène décalerait tout le contenu après `idle` — un CLS que la
- * Phase 5 a mesuré à 0 et qui doit le rester. Sans WebGL, la bande montre le
- * halo CSS du fond (`globals.css`).
+ * Mobile d'abord : le panneau est une feuille dans le flux, sous l'en-tête. Aucune
+ * bande réservée à la scène : un téléphone n'a pas de carte (D16).
  */
 .aside {
   composes: base glass;
   flex: 1;
-  margin-top: var(--scene-band);
   padding: var(--space-4) var(--layout-gutter) var(--space-8);
   border-width: 1px 0 0;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -113,8 +106,7 @@
  * sur le fond de la page, sans verre — `base` seul, pour son empilement au-dessus de la scène.
  * La scène est découpée à son cadre (`SceneFrame`) : aucun texte ne la recouvre.
  *
- * - mobile : la présentation d'abord, la carte après les chiffres, dans un cadre du fil (`flow`),
- *   réservé dès le rendu serveur — aucun décalage au montage de la scène ;
+ * - mobile : la présentation seule — pas de carte sur téléphone (D16) ;
  * - ordinateur : la présentation à gauche, dans le flux (le pied de page la suit, en pleine
  *   largeur), la carte dans un cadre fixe à droite (`fixed`).
  */
@@ -127,14 +119,6 @@
 
 .frame {
   display: none;
-}
-
-.frameFlow {
-  display: block;
-  aspect-ratio: 16 / 10;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  pointer-events: none;
 }
 
 @media (min-width: 60rem) {
@@ -154,10 +138,6 @@
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-lg);
     pointer-events: none;
-  }
-
-  .frameFlow {
-    display: none;
   }
 }
 

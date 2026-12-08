@@ -25,13 +25,13 @@
  */
 import dynamic from 'next/dynamic'
 import { usePathname, useRouter } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import { resetFocusToDocumentStart } from '@/routing/focus-reset'
 import { displayedLocale, homePath, localeFromPathname, parsePagePath } from '@/routing/paths'
 import { SECTIONS, type Section } from '@/routing/sections'
 
-import { readCapability } from '@/scene/capability/adapter'
+import { MEDIA_QUERIES, readCapability } from '@/scene/capability/adapter'
 import {
   SCENE_WAITING,
   type SceneFailure,
@@ -96,13 +96,28 @@ function auRepos(callback: () => void): () => void {
 }
 
 /**
+ * La largeur d'ordinateur (D16), suivie et non lue une fois : une fenêtre qui passe sous 60rem
+ * n'a pas de carte. `null` au rendu serveur et à l'hydratation. Une seule `MediaQueryList`.
+ */
+let requeteLargeur: MediaQueryList | undefined
+const largeur = (): MediaQueryList =>
+  (requeteLargeur ??= window.matchMedia(MEDIA_QUERIES.miseEnPageOrdinateur))
+function abonnerLargeur(rappel: () => void): () => void {
+  largeur().addEventListener('change', rappel)
+  return () => largeur().removeEventListener('change', rappel)
+}
+const largeurOrdinateur = (): boolean => largeur().matches
+const largeurInconnue = (): null => null
+
+/**
  * La zone de l'écran que le panneau de lecture laisse à la scène — lue dans le
  * DOM, jamais recopiée de la feuille de style : un panneau élargi en CSS déplace
  * le cadrage sans qu'aucun nombre soit à tenir à jour ici.
  *
  * - **cadre de scène** affiché (accueil sur ordinateur, D15, P8-25) : l'intérieur du cadre ;
- * - panneau **fixe** (ordinateur) : tout ce qui est à sa droite, sous l'en-tête ;
- * - panneau **dans le flux** (mobile) : la bande entre l'en-tête et son bord haut.
+ * - panneau **fixe** (ordinateur) : tout ce qui est à sa droite, sous l'en-tête.
+ *
+ * Panneau dans le flux (mobile) : `null` — sous 60rem, la scène est cachée (D16).
  */
 const hauteurEntete = (): number =>
   document.querySelector('header')?.getBoundingClientRect().height ?? 0
@@ -110,18 +125,15 @@ const hauteurEntete = (): number =>
 function zoneLibre(): Rect | null {
   const panneau = document.querySelector<HTMLElement>('[data-reading-panel]')
   if (panneau === null) return null
+  if (getComputedStyle(panneau).position !== 'fixed') return null
   const entete = hauteurEntete()
-  const cadre = panneau.getBoundingClientRect()
-  if (getComputedStyle(panneau).position === 'fixed') {
-    return {
-      x: cadre.right,
-      y: entete,
-      width: window.innerWidth - cadre.right,
-      height: window.innerHeight - entete,
-    }
+  const { right } = panneau.getBoundingClientRect()
+  return {
+    x: right,
+    y: entete,
+    width: window.innerWidth - right,
+    height: window.innerHeight - entete,
   }
-  const haut = cadre.top + window.scrollY
-  return { x: 0, y: entete, width: window.innerWidth, height: Math.max(0, haut - entete) }
 }
 
 /**
@@ -129,12 +141,8 @@ function zoneLibre(): Rect | null {
  * expérience montrent la carte DANS un cadre (`SceneFrame`). Absent ou masqué : `null`.
  */
 function cadreDeScene(): Rect | null {
-  // Une page peut en porter deux — l'accueil : fixe sur ordinateur, dans le flux sur mobile — ;
-  // celui que la largeur affiche l'emporte.
-  const cadre = [...document.querySelectorAll<HTMLElement>('[data-scene-frame]')].find(
-    (element) => getComputedStyle(element).display !== 'none',
-  )
-  if (cadre === undefined) return null
+  const cadre = document.querySelector<HTMLElement>('[data-scene-frame]')
+  if (cadre === null || getComputedStyle(cadre).display === 'none') return null
   const { x, y, width, height } = cadre.getBoundingClientRect()
   return { x, y, width, height }
 }
@@ -250,6 +258,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   // La locale de l'URL, avec le repli de la locale par défaut, que ce layout localisé n'atteint
   // jamais en pratique : celle des `href` de la carte et du plan qu'elle charge.
   const localeAffichee = displayedLocale(chemin)
+  const ordinateur = useSyncExternalStore(abonnerLargeur, largeurOrdinateur, largeurInconnue)
   const monte = etat.phase === 'mounted'
   // Les animations d'accueil (P8-21) : seulement si la personne accepte le mouvement (`motion`).
   const anime = etat.phase === 'mounted' && etat.capability.motion === 'animated'
@@ -354,7 +363,13 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
    * affiche un cadre de scène (fiche d'expérience sur ordinateur, P8-25) : la carte y est, cadrée
    * sur la section, l'expérience de la fiche allumée.
    */
-  const visible = scene.detail === null || (zones?.cadre ?? null) !== null
+  /*
+   * ⭐ D16 : sous 60rem, la scène montée est CACHÉE comme sur une fiche — elle ne calcule plus
+   * rien — et non démontée. ⛔ Démonter le canevas rend son contexte WebGL, ce que l'écouteur de
+   * perte de contexte lit comme une panne : la scène tombait en `none` pour la session et ne
+   * revenait jamais à la largeur d'ordinateur (trouvé par `scene-width.spec.ts`).
+   */
+  const visible = ordinateur === true && (scene.detail === null || (zones?.cadre ?? null) !== null)
   const cibleDeLaPage: BoardTarget | null =
     scene.detail === null
       ? null
@@ -396,8 +411,16 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
     abandonner('context-lost')
   }, [abandonner])
 
-  useEffect(
-    () =>
+  /*
+   * ⭐ D16 : décidé au premier rendu client ; redécidé une seule fois, à l'élargissement, si la
+   * décision n'a tenu qu'à la largeur (tablette chargée en portrait). Jamais sinon : un appareil
+   * sans WebGL ne refait ni la sonde ni l'annonce de son palier à chaque redimensionnement.
+   */
+  const decision = useRef<'a-prendre' | 'etroite' | 'prise'>('a-prendre')
+  useEffect(() => {
+    if (ordinateur === null || decision.current === 'prise') return
+    if (decision.current === 'etroite' && !ordinateur) return
+    return (
       /*
        * ⛔⛔ **La LECTURE elle-même attend, pas seulement le montage.** Une
        * première écriture appelait `readCapability` tout de suite et ne différait
@@ -409,7 +432,9 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
        * palier `none` ne paie rien » — n'étaient donc vraies qu'à moitié.
        */
       auRepos(() => {
-        const lu = resolveCapability(readCapability(window))
+        const entree = readCapability(window)
+        decision.current = entree.layout === 'mobile' ? 'etroite' : 'prise'
+        const lu = resolveCapability(entree)
         // ⭐ Posé à TOUS les paliers, `none` compris : c'est ce qui permet à une
         // mesure de dire quelle scène elle a vue (`tier-mark.ts`).
         performance.mark(tierMark(lu.tier))
@@ -421,9 +446,9 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
          * pas à peser sur le mode de rendu du site entier.
          */
         setDiagnostics(shouldShowDiagnostics(window.location.search))
-      }),
-    [],
-  )
+      })
+    )
+  }, [ordinateur])
 
   /*
    * La zone libre se remesure à chaque route et à chaque redimensionnement — et au défilement,
@@ -431,7 +456,8 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
    * rien n'a bougé : défiler une page sans cadre ne rend rien.
    */
   useEffect(() => {
-    if (!monte) return
+    // Rien à mesurer pour une scène cachée sous 60rem (D16) ; remesurée à l'élargissement.
+    if (!monte || ordinateur !== true) return
     let derniere: { libre: Rect | null; cadre: Rect | null } | null = null
     const mesurer = () => {
       const cadre = cadreDeScene()
@@ -456,7 +482,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
       window.removeEventListener('resize', auProchainRendu)
       window.removeEventListener('scroll', auProchainRendu)
     }
-  }, [monte, chemin])
+  }, [monte, ordinateur, chemin])
 
   /*
    * Chaque changement de chemin est une navigation client — un chargement ne

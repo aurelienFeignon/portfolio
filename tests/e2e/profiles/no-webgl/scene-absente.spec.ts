@@ -1,4 +1,4 @@
-import { CANVAS, paliersAnnonces, RACINE } from '../../support/scene'
+import { CANVAS, ecouterLesChunks, paliersAnnonces, RACINE } from '../../support/scene'
 import { expect, test } from '../../support/test'
 
 /**
@@ -14,8 +14,7 @@ import { expect, test } from '../../support/test'
  */
 test.describe('sans WebGL, la scène ne se monte pas', () => {
   test('aucun canvas décoratif n’apparaît, et le site reste entier', async ({ page }) => {
-    const requetes: string[] = []
-    page.on('request', (requete) => requetes.push(requete.url()))
+    const aucunChunk3D = ecouterLesChunks(page)
 
     await page.goto('/fr')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
@@ -37,11 +36,6 @@ test.describe('sans WebGL, la scène ne se monte pas', () => {
     expect(await paliersAnnonces(page)).toEqual(['scene:tier:none'])
 
     // ⭐ Et la preuve qui compte vraiment : le chunk n'a même pas été demandé.
-    const chunksJs = requetes.filter((url) => url.includes('/_next/static/chunks/'))
-    expect(chunksJs.length).toBeGreaterThan(0)
-    for (const url of chunksJs) {
-      const reponse = await page.request.get(url)
-      expect(await reponse.text()).not.toContain('WebGLRenderer')
-    }
+    await aucunChunk3D()
   })
 })

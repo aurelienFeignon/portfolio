@@ -23,6 +23,7 @@ import {
 
 /** Un appareil de bureau capable : le point de départ de chaque cas. */
 const CAPABLE: CapabilityInput = {
+  layout: 'desktop',
   webgl: 'webgl2',
   pointer: 'fine',
   prefersReducedMotion: false,
@@ -42,8 +43,16 @@ describe('resolveCapabilityTier', () => {
     it.each([
       ['aucun WebGL', avec({ webgl: 'none' })],
       ['save-data demandé', avec({ saveData: true })],
+      ['mise en page mobile, sous 960 px (D16)', avec({ layout: 'mobile' })],
     ])('%s', (_libelle, input) => {
       expect(resolveCapabilityTier(input)).toBe('none')
+    })
+
+    it('⭐ D16 : un téléphone ne monte rien, même capable et même avec un pointeur fin', () => {
+      const telephone = avec({ layout: 'mobile', pointer: 'fine', deviceMemoryGb: 16 })
+
+      expect(resolveCapabilityTier(telephone)).toBe('none')
+      expect(shouldMountScene(resolveCapability(telephone))).toBe(false)
     })
 
     it('l’emporte sur tout le reste, même sur un appareil par ailleurs capable', () => {

@@ -33,8 +33,12 @@ dessus.**
    |---|---|---|
    | `full` | WebGL2, desktop, pointeur fin, pas de reduced-motion | Scène complète, transitions animées |
    | `reduced` | reduced-motion, ou appareil moyen | Scène rendue, **coupes instantanées**, ambiance désactivée |
-   | `lite` | Mobile, WebGL1 seul, mémoire faible | Scène décorative non interactive, ou visuel statique |
-   | `none` | Pas de WebGL, JS absent, `save-data`, échec de chargement | Documentaire pur, aucun coût |
+   | `lite` | Pointeur grossier sur grand écran (tablette), WebGL1 seul, mémoire faible | Scène décorative non interactive, ou visuel statique |
+   | `none` | **Mise en page mobile (< 60rem, D16)**, pas de WebGL, JS absent, `save-data`, échec de chargement | Documentaire pur, aucun coût |
+
+   ⭐ **Amendement du 2026-12-08 (D16)** : un téléphone n'a **pas** de carte 3D. La mise en page
+   mobile — la requête `(min-width: 60rem)` des feuilles de style, fausse — décide `none` avant
+   tout autre critère, et la sonde WebGL n'a alors pas lieu. `lite` ne couvre plus le mobile.
 
 5. Toute défaillance (échec d'import, perte de contexte WebGL, erreur d'asset) fait **basculer en
    `none`** via une error boundary. Le contenu reste intact et aucun message anxiogène n'est
@@ -60,7 +64,8 @@ dessus.**
 - Le budget de performance devient tenable : le chunk 3D est exclu du chemin critique par
   construction, et cette exclusion est vérifiée automatiquement (analyse du graphe de dépendances
   des chunks initiaux).
-- Le mobile a une réponse architecturale (`lite`), et non un rattrapage de dernière minute (R-05).
+- Le mobile a une réponse architecturale, et non un rattrapage de dernière minute (R-05) : `lite`
+  à l'origine, **`none` depuis D16** (2026-12-08) — le téléphone ne paie rien pour la scène.
 - Une panne de la scène n'est jamais une panne du site.
 
 **Négatives, assumées**

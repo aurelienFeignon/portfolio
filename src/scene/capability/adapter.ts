@@ -24,6 +24,8 @@ import type { CapabilityInput } from './resolve'
  * du canvas (P5-04) est le premier concerné.
  */
 export const MEDIA_QUERIES = {
+  /** La largeur d'ordinateur des feuilles de style ; en dessous, la mise en page mobile (D16). */
+  miseEnPageOrdinateur: '(min-width: 60rem)',
   pointeurFin: '(pointer: fine)',
   pointeurGrossier: '(pointer: coarse)',
   mouvementReduit: '(prefers-reduced-motion: reduce)',
@@ -95,9 +97,15 @@ function detecterPointeur(source: CapabilitySource): CapabilityInput['pointer'] 
 /** Traduit un navigateur en entrée de décision. Ne décide de rien lui-même. */
 export function readCapability(source: CapabilitySource): CapabilityInput {
   const { navigator } = source
+  const layout = source.matchMedia(MEDIA_QUERIES.miseEnPageOrdinateur).matches
+    ? 'desktop'
+    : 'mobile'
 
   return {
-    webgl: detecterWebgl(source.document),
+    layout,
+    // Pas de sonde sur mobile : la mise en page y décide déjà `none` (D16), et la sonde crée un
+    // vrai contexte WebGL.
+    webgl: layout === 'mobile' ? 'none' : detecterWebgl(source.document),
     pointer: detecterPointeur(source),
     prefersReducedMotion: source.matchMedia(MEDIA_QUERIES.mouvementReduit).matches,
     saveData: navigator.connection?.saveData === true,

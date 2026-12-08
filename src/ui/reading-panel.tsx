@@ -11,7 +11,7 @@
  *
  * - `aside` — accueil et sections : sur ordinateur, une colonne fixe à gauche,
  *   à défilement propre, et la scène dans le reste de l'écran ; sur mobile, une
- *   feuille sous une bande de scène, dans le flux de la page.
+ *   feuille dans le flux de la page, sans scène (D16).
  * - `home` — l'accueil (D15, P8-25) : sur mobile, la même feuille que `aside` ; sur ordinateur,
  *   la présentation posée librement à gauche, sur le fond de la page, et la scène dans un cadre
  *   à droite (`SceneFrame`), découpée à ce cadre — le texte ne la recouvre donc jamais.
@@ -78,11 +78,11 @@ export function ReadingPanel({
  * - `fixed` : l'accueil, la scène à droite de l'écran ;
  * - `inline` : la colonne latérale d'une fiche, la carte au-dessus de « En bref » (maquette
  *   `Augure`) — la carte 3D elle-même, pas un dessin ;
- * - `flow` : l'accueil sur mobile (maquette `Mobile`), dans le fil de la page, après les chiffres.
  *
- * `fixed` et `inline` sont masqués sous la largeur d'ordinateur, `flow` au-dessus.
+ * Les deux sont masqués sous la largeur d'ordinateur : un téléphone n'a pas de carte (D16, qui
+ * retire le cadre `flow` de l'accueil mobile que la maquette `Mobile` plaçait après les chiffres).
  */
-const FRAME_CLASS = { fixed: styles.frame, inline: styles.frameInline, flow: styles.frameFlow }
+const FRAME_CLASS = { fixed: styles.frame, inline: styles.frameInline }
 
 export function SceneFrame({ placement }: { readonly placement: keyof typeof FRAME_CLASS }) {
   return <div data-scene-frame="" aria-hidden="true" className={FRAME_CLASS[placement]} />

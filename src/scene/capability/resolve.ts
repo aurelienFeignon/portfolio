@@ -38,7 +38,13 @@ export interface Capability {
 }
 
 export interface CapabilityInput {
-  /** `none` couvre autant l'absence de WebGL que l'échec de création du contexte. */
+  /**
+   * La mise en page que la largeur sélectionne — `(min-width: 60rem)`, la requête même des
+   * feuilles de style (`reading-panel.module.css`, `site-header.module.css`) : sous 960 px, c'est
+   * la mise en page **mobile**, celle d'un téléphone.
+   */
+  readonly layout: 'desktop' | 'mobile'
+  /** `none` couvre l'absence de WebGL, l'échec du contexte, et la sonde évitée sur mobile. */
   readonly webgl: 'none' | 'webgl1' | 'webgl2'
   /** `matchMedia('(pointer: fine)')` et compagnie : un pointeur grossier signe un écran tactile. */
   readonly pointer: 'fine' | 'coarse' | 'none'
@@ -81,6 +87,12 @@ const sousSeuil = (mesure: number | null, seuil: number): boolean =>
  * une scène animée à un appareil qui ne la tient pas ne l'est pas.
  */
 export function resolveCapabilityTier(input: CapabilityInput): CapabilityTier {
+  /*
+   * ⭐ D16 (2026-12-08) : **aucune carte 3D sur téléphone**, décision de l'utilisateur. La mise en
+   * page mobile vaut `none` — ni canvas, ni contexte, ni octet de three ou du plan de la carte.
+   * Elle passe AVANT WebGL : c'est ce qui permet à l'adaptateur de ne pas sonder du tout.
+   */
+  if (input.layout === 'mobile') return 'none'
   if (input.webgl === 'none' || input.saveData) return 'none'
 
   if (

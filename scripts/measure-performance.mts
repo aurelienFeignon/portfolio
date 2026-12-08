@@ -196,10 +196,13 @@ try {
               `Aucun palier décidé pendant la mesure de ${where} : le montage n'a pas eu lieu.`,
             )
           }
-          if (mode.expectsScene && tier === 'none') {
+          // D16 : le profil mobile de Lighthouse (412 px) est sous 60rem — aucune scène, même
+          // avec WebGL. Seul le profil desktop mesure une scène.
+          const expectsScene = mode.expectsScene && factor.name === 'desktop'
+          if (expectsScene && tier === 'none') {
             throw new Error(`La mesure « avec scène » a rapporté le palier none sur ${where}.`)
           }
-          if (!mode.expectsScene && tier !== 'none') {
+          if (!expectsScene && tier !== 'none') {
             throw new Error(
               `Le témoin a rapporté le palier ${tier} sur ${where} : WebGL n'est pas coupé.`,
             )
