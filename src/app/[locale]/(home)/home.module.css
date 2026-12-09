@@ -99,7 +99,7 @@
   text-decoration: underline;
 }
 
-/* Le cadre des chiffres clés : c'est sa largeur, pas celle de la fenêtre, qui décide des colonnes. */
+/* Le cadre des chiffres clés (voir la requête de conteneur plus bas). */
 .figuresFrame {
   container-type: inline-size;
 }

@@ -102,7 +102,6 @@ export default async function HomePage({ params }: LocaleParams) {
         </li>
       </ul>
 
-      {/* Le cadre mesure la place réelle des tuiles (voir `.figuresFrame`). */}
       <div className={home.figuresFrame}>
         <dl className={home.figures}>
           {KEY_FIGURES.map((figure) => {
