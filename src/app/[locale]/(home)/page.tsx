@@ -102,19 +102,22 @@ export default async function HomePage({ params }: LocaleParams) {
         </li>
       </ul>
 
-      <dl className={home.figures}>
-        {KEY_FIGURES.map((figure) => {
-          const text = messages.home.figures[figure.key]
-          return (
-            <div key={figure.key} className={home.figure}>
-              <dt className={home.figureLabel}>{text.label}</dt>
-              <dd className={home.figureValue} data-count>
-                {formatKeyFigure(locale, figure, text)}
-              </dd>
-            </div>
-          )
-        })}
-      </dl>
+      {/* Le cadre mesure la place réelle des tuiles (voir `.figuresFrame`). */}
+      <div className={home.figuresFrame}>
+        <dl className={home.figures}>
+          {KEY_FIGURES.map((figure) => {
+            const text = messages.home.figures[figure.key]
+            return (
+              <div key={figure.key} className={home.figure}>
+                <dt className={home.figureLabel}>{text.label}</dt>
+                <dd className={home.figureValue} data-count>
+                  {formatKeyFigure(locale, figure, text)}
+                </dd>
+              </div>
+            )
+          })}
+        </dl>
+      </div>
 
       <SectionGuide locale={locale} links={sectionLinks(locale)} />
     </ReadingPanel>
