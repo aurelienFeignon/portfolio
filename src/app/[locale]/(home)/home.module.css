@@ -99,20 +99,16 @@
   text-decoration: underline;
 }
 
+/* Le cadre des chiffres clés : c'est sa largeur, pas celle de la fenêtre, qui décide des colonnes. */
+.figuresFrame {
+  container-type: inline-size;
+}
+
 /*
  * Les chiffres clés : quatre tuiles, valeur en chasse fixe au-dessus de son libellé. Le
  * `<dt>` précède le `<dd>` dans le document (l'ordre que lit un lecteur d'écran : « en
  * production, 5 ans ») ; `column-reverse` met la valeur en haut à l'œil, comme la maquette.
  */
-/*
- * Quatre colonnes selon la place des tuiles, pas selon la fenêtre : à côté de la carte, le
- * panneau est bien plus étroit que l'écran, et « 5 ans » ou « ~3 000 » débordaient de leur
- * tuile vers 960-1024 px. 36rem laisse à chaque tuile la place de sept caractères en `--text-xl`.
- */
-.figuresFrame {
-  container-type: inline-size;
-}
-
 .figures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -120,6 +116,11 @@
   margin: 0;
 }
 
+/*
+ * Quatre colonnes selon la place des tuiles : à côté de la carte, le panneau est bien plus étroit
+ * que l'écran, et « 5 ans » ou « ~3 000 » débordaient vers 960-1024 px. 36rem laisse à chaque
+ * tuile la place de sept caractères en `--text-xl`.
+ */
 @container (min-width: 36rem) {
   .figures {
     grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -146,4 +146,38 @@ test.describe('responsive documentaire', () => {
 
     expect(faults).toEqual([])
   })
+
+  test('les chiffres clés de l’accueil tiennent dans leur tuile, à toute largeur', async ({
+    page,
+  }) => {
+    test.setTimeout(SWEEP_TIMEOUT_MS)
+
+    /*
+     * ⚠️ **Ni le débordement du document ni le rognage ne le voient.** La valeur
+     * (`white-space: nowrap`) sort de sa tuile bordée sans faire glisser la page,
+     * et le test du rognage ne balaie que les téléphones. C'est vers 960-1024 px,
+     * à côté de la carte, que « 5 ans » et « ~3 000 » débordaient : la liste des
+     * largeurs l'ajoute aux paliers du dépôt.
+     */
+    const faults: string[] = []
+
+    for (const path of ['/fr', '/en']) {
+      for (const width of [...WIDTHS.map(({ width }) => width), 960, 1280]) {
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto(path)
+
+        const spilled = await page
+          .locator('dd[data-count]')
+          .evaluateAll((nodes) =>
+            nodes
+              .filter((node) => node.scrollWidth - node.clientWidth > 1)
+              .map((node) => node.textContent ?? ''),
+          )
+
+        spilled.forEach((value) => faults.push(`${path} @ ${width}px — « ${value} » déborde`))
+      }
+    }
+
+    expect(faults).toEqual([])
+  })
 })
