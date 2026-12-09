@@ -120,7 +120,16 @@ export const detailExtrasShape = {
   setting: nonEmptyTextSchema.optional(),
   codeAccess: nonEmptyTextSchema.optional(),
   figures: z
-    .array(z.strictObject({ value: nonEmptyTextSchema, label: nonEmptyTextSchema }))
+    .array(
+      z.strictObject({
+        // Huit caractères : ce que la tuile affiche sans déborder (`detail-extras.module.css`).
+        value: nonEmptyTextSchema.max(
+          8,
+          'au plus huit caractères, sinon la valeur déborde de sa tuile',
+        ),
+        label: nonEmptyTextSchema,
+      }),
+    )
     .min(1)
     .max(4, 'au plus quatre chiffres, comme la maquette')
     .optional(),

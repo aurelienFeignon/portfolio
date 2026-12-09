@@ -6,4 +6,4 @@ level: 4
 featured: false
 ---
 
-Modélisation interactive des workflows d'Askor, et édition d'architectures de réseaux sur Augure.
+Éditeur graphique de procédés d'Askor (module Process/Flow), et édition d'architectures de réseaux sur Augure.

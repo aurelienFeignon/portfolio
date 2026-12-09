@@ -1,0 +1,57 @@
+---
+slug: debian-host-audit
+title: debian-host-audit
+summary: "Un audit de sécurité en lecture seule d'un serveur Debian 13, dans un seul conteneur : Lynis, docker-bench-security, Trivy et des contrôles maison, réunis en un rapport lisible par un humain comme par un agent IA."
+type: open-source
+featured: true
+technologies:
+  - python
+  - docker
+  - linux-administration
+  - github-actions
+  - automated-testing
+figures:
+  - value: '3'
+    label: outils réunis, plus des contrôles maison
+  - value: '1'
+    label: rapport normalisé, une seule échelle de gravité
+  - value: '0'
+    label: écriture sur l'hôte audité
+  - value: 'SBOM'
+    label: et provenance de build signée
+startedAt: '2026-11'
+links:
+  repository: https://github.com/aurelienFeignon/debian-host-audit
+---
+
+Lynis, docker-bench-security et Trivy sont de bons outils, mais chacun a son format de sortie, sa
+propre notion de gravité, et aucun ne signale qu'il a audité **la mauvaise cible** sans le dire.
+Une plateforme lourde (Wazuh, OpenVAS) est disproportionnée pour auditer de temps en temps quelques
+machines. debian-host-audit est la couche fine entre les deux : une image, une commande, et un
+rapport `summary.json` + `summary.md` où chaque constat a la même forme.
+
+J'audite avec lui mes trois serveurs Debian, et j'en ai tiré des corrections concrètes : par exemple,
+le reverse proxy exposé à Internet ne lit plus le socket Docker qu'à travers un proxy en lecture seule.
+
+## Mon travail
+
+- **Auditer l'hôte, pas le conteneur** : Lynis, docker-bench et les contrôles maison s'exécutent dans
+  les espaces de noms de l'hôte, avec ses propres binaires. Un Lynis lancé dans un simple conteneur
+  audite le conteneur, et son rapport paraît propre.
+- **Prouver la cible** : des contrôles témoins comparent le nom d'hôte et le nombre de paquets vus par
+  Lynis à ceux de la machine ; s'ils échouent, ses constats sont écartés et la couverture est marquée
+  en échec plutôt que propre.
+- **Ne rien écrire sur l'hôte audité** : le travail se fait dans le système de fichiers du conteneur,
+  hors d'atteinte des utilisateurs de l'hôte, et le rapport est remis sans `chown` récursif en root.
+- **Penser le rapport pour un agent** : sortie JSON sur la sortie standard, champ
+  `coverage_complete` à lire en premier, code de sortie configurable selon la gravité.
+- **Traiter l'image comme un point de confiance** : chaque composant épinglé par version et SHA-256,
+  signature Sigstore de Trivy vérifiée avant épinglage, image publiée sur GHCR avec SBOM et
+  attestation de provenance signée.
+
+## Validation
+
+L'intégration continue exécute les tests unitaires et shellcheck, construit l'image, puis **audite le
+runner GitHub lui-même** : elle échoue si le témoin ou l'une des étapes n'est pas `ok`. Une version ne
+se publie que si son tag correspond au fichier `VERSION`. Hors de Debian, chaque partie se dégrade
+explicitement plutôt que de produire un faux résultat.

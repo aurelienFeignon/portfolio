@@ -43,7 +43,7 @@
   margin: 0;
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 40rem) {
   .figures {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -58,6 +58,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-panel);
+  container-type: inline-size;
 }
 
 .figureLabel {
@@ -68,7 +69,12 @@
 .figureValue {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--text-xl);
+  /*
+   * Sans retour à la ligne, la taille suit la tuile (`container-type` de `.figure`) : huit
+   * caractères de chasse fixe (~0,6em), la limite du schéma, tiennent dans 19cqi. Les quatre
+   * colonnes n'arrivent qu'à 40rem, où la valeur reste lisible.
+   */
+  font-size: min(var(--text-xl), 19cqi);
   font-weight: 600;
   white-space: nowrap;
 }

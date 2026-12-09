@@ -11,12 +11,20 @@ technologies:
   - nextjs
   - postgresql
   - rabbitmq
-  - minio
+  - prometheus
   - docker
   - llm-integration
+  - rag
   - structured-outputs
   - automated-testing
   - documented-architecture
+figures:
+  - value: '244'
+    label: offline tests
+  - value: '14'
+    label: integration tests
+  - value: '141'
+    label: chunks indexed on the test corpus
 startedAt: '2026'
 ---
 
@@ -26,18 +34,21 @@ information while keeping its provenance accessible.
 
 ## My work
 
-- Design TypeScript and Python services, ingestion workers and document storage.
+- Design TypeScript and Python services, ingestion workers orchestrated by RabbitMQ, and document
+  storage, moved from MinIO to RustFS with an object migration script.
 - Combine lexical search and embeddings, with an explicit lexical fallback when vector search
   is unavailable.
 - Identify embeddings by model, revision and configuration to prevent incompatible vectors
   from being mixed and support reindexing.
-- Integrate CPU-based BGE-M3 and an independent, locally hosted OpenAI-compatible LLM server.
+- Integrate CPU-based BGE-M3 and an independent, locally hosted OpenAI-compatible LLM server
+  (bonsai-server, which I publish).
 - Require structured outputs and corpus references rather than unrestricted, unsourced prose.
 
 ## Validation and limits
 
-A local pipeline with synthetic documents supports checks of ingestion, indexing, retrieval
-and generation. Simulated backends are distinguished from real models. The project also includes
+A local pipeline on a synthetic corpus — 10 documents, 141 chunks and 141 embeddings — checks
+ingestion, indexing, retrieval and generation; 244 offline tests and 14 integration tests pass.
+The API exposes its metrics in Prometheus format. Simulated backends are distinguished from real models. The project also includes
 semantic qualification procedures, retrieval and RAG evaluation, and local XML import with provenance.
 **This does not validate coverage of worldwide patents**, nor prove that every generated claim
 is supported by its citation. Source code is kept in a private repository.

@@ -4,8 +4,16 @@ Markdown/MDX par locale : `fr/` et `en/`, chacune avec `experiences/`, `projects
 Le **nom de fichier fait foi** pour le slug ; un frontmatter invalide casse le build (CF-10), vérifié par `make check-content`, lui-même exécuté par `make build`.
 
 Le contenu comprend, par locale, **2 expériences** (Augure, Askor chez EVEA Conseil),
-**6 projets** (Augure, Askor, portfolio, Hephaistos 3D, Dedale, exploration NCM) et
-**43 compétences**, dont dix mises en avant. PHP est relié au projet et à l'expérience Askor.
+**8 projets** (Augure, Askor, portfolio, Hephaistos 3D, Dedale, exploration NCM, debian-host-audit,
+infrastructure auto-hébergée) et **51 compétences**, dont dix mises en avant. PHP est relié au
+projet et à l'expérience Askor.
+
+Alignement sur le CV et les dépôts GitHub du 2026-12-09 : l'expérience Askor reprend le CV (le
+microservice de calcul n'est **pas** présenté comme écrit en Python : décision de l'utilisateur) ;
+Hephaistos 3D, Dedale et le portfolio suivent l'état de leurs dépôts ; debian-host-audit et une
+fiche groupée « infrastructure » (serveurs, Traefik, bonsai-server, Renovate) sont ajoutées ; NCM
+n'est plus mis en avant. Les corps MDX ne portent pas de lien externe : le rendu ne leur applique
+pas encore l'ouverture en nouvel onglet que la garde E2E exige.
 
 Enrichissement du 2026-11-03 : README GitHub pour Hephaistos et Dedale, documentation et historique
 locaux de `/opt/ncm` pour l'exploration NCM (travail local distinct du fork public). Les trois

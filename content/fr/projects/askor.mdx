@@ -1,7 +1,7 @@
 ---
 slug: askor
 title: Askor
-summary: "Un logiciel d'analyse de cycle de vie et d'éco-conception : modéliser un produit, mesurer son impact environnemental, et comparer des scénarios pour le réduire."
+summary: "Le logiciel SaaS d'analyse de cycle de vie et d'éco-conception édité par EVEA : modéliser un produit une fois, mesurer ses impacts environnementaux et sociaux, et comparer des scénarios pour les réduire."
 type: professional
 featured: true
 experience: askor
@@ -9,7 +9,6 @@ technologies:
   - php
   - symfony
   - api-platform
-  - python
   - react
   - zustand
   - react-flow
@@ -17,18 +16,48 @@ technologies:
   - mysql
   - highcharts
   - microservices
+figures:
+  - value: '+1 000'
+    label: utilisateurs
+  - value: '12'
+    label: secteurs couverts par une même modélisation
+  - value: '+16 000'
+    label: données d'impact
+  - value: '3'
+    label: modes de déploiement, SaaS, cloud privé ou sur site
 startedAt: 2021-10-16
 ---
 
-Askor aide des entreprises à mesurer l'impact environnemental de leurs produits sur tout leur cycle
-de vie — matières, fabrication, transport, usage, fin de vie — et à trouver où le réduire.
+Askor permet aux entreprises de réaliser **en autonomie** les analyses de cycle de vie (ACV)
+environnementales et sociales de leurs produits — matières, fabrication, transport, usage, fin de
+vie — puis de trouver où réduire leurs impacts. Il est édité par EVEA, cabinet de conseil en ACV et
+en éco-socio-conception, dont les méthodes et les données sont intégrées au logiciel.
 
 Ce qu'un utilisateur y fait, concrètement :
 
-- **modéliser son produit** dans un éditeur visuel de flux, étape par étape ;
-- **lancer l'analyse** et suivre son avancement en direct, sans recharger la page ;
-- **comparer des scénarios d'éco-conception** : un module guide les choix par un arbre de décision
-  pondéré, et montre ce que chaque option change au résultat.
+- **modéliser son produit une seule fois**, sur un ou plusieurs secteurs (emballage, cosmétique,
+  agroalimentaire, textile, électronique…), avec les bases de référence comme ecoinvent ou
+  Agribalyse ;
+- **évaluer** son empreinte sur plusieurs indicateurs — climat, eau douce, biodiversité, impacts
+  sociaux — dans le cadre des normes ISO 14040/14044 et des méthodes d'affichage environnemental ;
+- **comparer des scénarios d'éco-conception** et suivre ses produits en portefeuille ;
+- **travailler à plusieurs**, avec des rôles, des espaces partagés, des imports massifs et une API
+  pour se connecter aux ERP et PLM de l'entreprise.
 
-Un résultat reste toujours lié aux facteurs d'émission qui l'ont produit : deux analyses menées à
-des mois d'écart restent comparables.
+## Ce que j'y ai construit
+
+Plusieurs fonctionnalités mises en avant par le produit sont passées entre mes mains :
+
+- **Askor Process** repose sur le module Process/Flow, dont je suis le développeur principal : on y
+  modélise graphiquement des procédés et leurs flux — un produit fini, une matière, différents
+  procédés de transformation, ou une ligne de production entière —, et leurs sorties deviennent à
+  leur tour des produits réutilisables.
+- **Questionnaires paramétrés et scores personnalisés** : le questionnaire d'éco-conception, dont je
+  suis aussi le développeur principal, enchaîne des questions conditionnelles et note chaque recette
+  par des formules.
+- **Versioning et historique** : chaque résultat reste lié aux facteurs d'impact qui l'ont produit,
+  et deux analyses menées à des mois d'écart restent comparables.
+- **Utilisateurs et rôles** : groupes d'utilisateurs et droits fins.
+
+Sous l'interface, le calcul tourne de façon asynchrone et ses résultats reviennent en direct à
+l'écran ; le détail technique est sur la fiche de l'expérience.

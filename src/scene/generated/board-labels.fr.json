@@ -1,11 +1,13 @@
 {
   "experiences": { "augure": "Augure", "askor": "EVEA Conseil" },
   "projects": {
+    "debian-host-audit": "debian-host-audit",
     "dedale": "Dedale",
     "hephaistos3d": "Hephaistos 3D",
     "ncm": "Exploration NCM",
     "portfolio": "Ce portfolio",
     "augure": "Augure",
+    "infrastructure": "Infrastructure auto-hébergée",
     "askor": "Askor"
   },
   "skills": {
@@ -22,21 +24,28 @@
     "symfony": "Symfony",
     "zustand": "Zustand",
     "api-platform": "API Platform",
+    "fastapi": "FastAPI",
     "highcharts": "Highcharts",
+    "pytorch": "PyTorch",
     "tensorflow": "TensorFlow / Keras",
+    "threejs": "Three.js",
+    "websocket": "WebSocket",
     "xgboost": "XGBoost",
     "github-actions": "GitHub Actions",
     "claude-code": "Claude Code",
     "codex": "Codex",
     "grafana": "Grafana",
     "opencode": "OpenCode",
+    "prometheus": "Prometheus",
     "docker": "Docker",
     "postgresql": "PostgreSQL",
     "rabbitmq": "RabbitMQ",
     "redis": "Redis",
     "timescaledb": "TimescaleDB",
+    "linux-administration": "Administration Linux (Debian)",
     "cloudflare-tunnel": "Cloudflare Tunnel",
     "cuda": "CUDA / GPU",
+    "llama-cpp": "llama.cpp",
     "minio": "MinIO",
     "mysql": "MySQL",
     "nvidia-triton": "NVIDIA Triton",
@@ -51,6 +60,7 @@
     "tool-calling": "Tool-calling",
     "autonomous-agents": "Agents autonomes",
     "prompt-engineering": "Prompt et context engineering",
+    "rag": "RAG et recherche hybride",
     "time-series": "Séries temporelles"
   }
 }
