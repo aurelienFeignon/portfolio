@@ -600,6 +600,15 @@ mémorisée, il s'arrête en erreur plutôt que de laisser l'IPv6 sans filtre.
 **conteneurs**. Caddy publie 80 et 443 (TCP, IPv4 seul), ils coïncident. Un autre projet qui publierait
 `8080:80` serait aussi filtré.
 
+> ⚠️ **`CF-ORIGIN` filtre par IP, pas par zone (constaté le 2026-12-09).** N'importe quel compte
+> Cloudflare peut pointer une zone à lui sur l'IP de l'origine et réécrire le `Host` : ses requêtes
+> sortent des mêmes plages, passent le filtre et atteignent un site sans passer par l'application
+> Access de cette zone. Correction partielle : les noms passés au tunnel (apex, `www`, `watchdog`,
+> `promethee`) importent `tunnel_seul` dans le `Caddyfile`, qui coupe (`abort`) toute requête HTTPS
+> d'une IP non privée. `ntfy` et `collecte`, encore servis par l'ancien chemin, restent exposés à
+> ce contournement jusqu'à leur passage au tunnel. Limite : `www` renvoie encore sa redirection
+> vers l'apex, `redir` passant avant `abort` dans l'ordre des directives.
+
 Le port 22 n'est pas concerné : voir §6.1.
 
 **Ce que ce filtrage ne fait pas.** Il rejette au niveau de l'hôte, donc les paquets ont déjà
