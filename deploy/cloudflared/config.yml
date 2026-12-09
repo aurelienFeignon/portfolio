@@ -10,12 +10,14 @@
 # d'ici renvoie 404 même si un CNAME pointe sur le tunnel. Ajouter un nom passe
 # donc par une PR, puis par un redémarrage de cloudflared. Les noms sont écrits
 # en dur (cloudflared ne lit pas l'environnement) ; ils sont de toute façon déjà
-# publics, par les journaux Certificate Transparency des certificats de Caddy.
+# publics, par les journaux Certificate Transparency (anciens certificats de
+# Caddy, certificats de Cloudflare).
 #
 # Pas de httpHostHeader : Caddy et ALLOWED_HOSTS ont besoin du Host d'origine.
 #
-# ⚠️ Aucun CNAME vers le tunnel tant que les sites Caddy sont en HTTPS seul :
-# une requête reçue en http://caddy:80 serait redirigée vers https://, en boucle.
+# ⚠️ Les sites Caddy doivent rester en http:// (étape 5, 2026-12-09) : un site
+# repassé en HTTPS seul redirigerait vers https:// une requête reçue du tunnel
+# en http://caddy:80, et elle reviendrait par le tunnel, en boucle.
 
 tunnel: 8186ff28-a05a-40c6-9389-070e20f8bfc8
 credentials-file: /etc/cloudflared/credentials.json

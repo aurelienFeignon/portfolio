@@ -587,10 +587,12 @@ VPS
 
 ```text
 Internet
-   │  (option : CDN/proxy en frontal — H-01b)
+   │  HTTPS, terminé par Cloudflare (H-01b)
    ▼
-:443 Caddy  ← pile "edge", indépendante des projets
-   │            réseau Docker externe partagé "web"
+Cloudflare ──tunnel (connexions sortantes de cloudflared)──┐
+                                                           ▼
+:80 Caddy  ← pile "edge", indépendante des projets, aucun port publié (2026-12-09)
+   │            réseau Docker externe partagé "edge"
    ├──▶ portfolio:3000        (aucun port publié)
    │      ├── /_next/static/*   cache immuable, 1 an
    │      ├── /models,/textures cache long, versionné par nom de fichier

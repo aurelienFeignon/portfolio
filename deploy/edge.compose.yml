@@ -20,22 +20,21 @@ services:
     security_opt:
       - no-new-privileges:true
     init: true
-    ports:
-      # IPv4 seul (2026-12-09) : le réseau `edge` n'a pas d'IPv6, donc Docker
-      # publiait [::]:80/443 via docker-proxy, qui passe par INPUT et non par
-      # DOCKER-USER : le filtre Cloudflare (CF-ORIGIN) était contourné en IPv6.
-      # Pas de 443/udp : Cloudflare ne parle pas QUIC aux origines, et le DNAT
-      # UDP échappait au filtre (TCP seulement).
-      - '0.0.0.0:80:80'
-      - '0.0.0.0:443:443'
+    # Aucun port publié (2026-12-09, étape 5) : tout le trafic web arrive par le
+    # tunnel (service cloudflared, réseau `edge`, http://caddy:80). L'origine
+    # n'expose plus 80/443 ; le filtre CF-ORIGIN et la publication IPv4 seule
+    # (#163) deviennent sans objet.
     environment:
       # Absent ou vide => Compose refuse de demarrer, plutot que de servir un
       # site sur un nom vide.
       - SITE_DOMAIN=${SITE_DOMAIN:?SITE_DOMAIN manquant dans /srv/edge/.env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      # Les certificats vivent ici : sans ce volume, chaque redemarrage
-      # redemande un certificat et se heurte aux quotas Let's Encrypt.
+      # Porte /data/secrets/collecte-basic-auth (non versionne) : sans ce
+      # fichier, Caddy refuse de demarrer et les six sites tombent. Ce n'est
+      # PAS un cache jetable : ne pas le recreer sans sauvegarder ce secret
+      # (deploy/README.md §6.5). Il portait aussi les certificats jusqu'a
+      # l'etape 5 du tunnel (2026-12-09).
       - caddy_data:/data
       - caddy_config:/config
     networks:
