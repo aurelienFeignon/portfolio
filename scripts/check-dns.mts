@@ -38,10 +38,8 @@ async function resolve(resolver: (typeof RESOLVERS)[number], name: string, type:
 }
 
 /**
- * Plages publiées par Cloudflare — même source que
- * `deploy/sync-cloudflare-origin-firewall.sh`, qui s'en sert pour n'autoriser
- * que Cloudflare sur l'origine. Les deux vérifient donc la même chose depuis
- * les deux bouts : que le trafic passe bien par le proxy et par lui seul.
+ * Plages publiées par Cloudflare : un nom proxifié doit résoudre dans ces
+ * plages, c'est-à-dire que le trafic passe bien par le proxy.
  */
 async function cloudflareRanges(): Promise<string[]> {
   const lists = await Promise.all(
@@ -102,8 +100,8 @@ const CLOUDFLARE = await cloudflareRanges()
 
 /**
  * Depuis l'activation du proxy (2026-08-12), l'apex NE DOIT PLUS renvoyer l'IP
- * du VPS : c'est tout l'intérêt du montage. L'origine n'accepte d'ailleurs plus
- * que les plages Cloudflare. Une adresse hors de ces plages signifie soit que le
+ * du VPS : c'est tout l'intérêt du montage. L'origine n'expose d'ailleurs plus
+ * aucun port web (tunnel, 2026-12-09). Une adresse hors de ces plages signifie soit que le
  * proxy a été désactivé, soit que l'origine est de nouveau exposée — et dans les
  * deux cas le site devient injoignable ou contournable.
  */

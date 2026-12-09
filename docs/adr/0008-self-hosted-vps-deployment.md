@@ -35,6 +35,12 @@ déjà : l'étage `runner`.
    retiré : Cloudflare ne parle pas QUIC aux origines, et HTTP/3 reste servi aux visiteurs par
    Cloudflare. À retenir : en IPv6, le filtrage Cloudflare ne vaut que si les ports sont publiés
    en IPv4 seul ou si le réseau Docker a l'IPv6 activé.
+   **Note du 2026-12-09 (étape 5 du tunnel).** Le TLS public est terminé par **Cloudflare** :
+   tout le trafic arrive par un tunnel Cloudflare (`cloudflared`, connexions sortantes seulement),
+   et Caddy devient un **routeur HTTP interne** derrière lui. Il n'écoute que `:80` sur le réseau
+   `edge`, ne publie aucun port et ne gère plus de certificat. Le « TLS automatique » et le
+   « HTTP/2 et HTTP/3 » de ce point sont désormais servis aux visiteurs par Cloudflare. Le filtre
+   de l'origine (`CF-ORIGIN`) est retiré : il n'y a plus de port à filtrer (`deploy/README.md` §6.3).
 3. **Chaîne de livraison** : GitHub Actions → gates verts → construction de l'image → publication
    sur GHCR avec le **tag du SHA de commit** (plus `latest`) → déploiement par SSH
    (`docker compose pull && up -d`). Aucun build sur le VPS.

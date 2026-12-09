@@ -4,12 +4,11 @@ Ce dossier porte la configuration d'exécution sur le VPS (ADR-0008).
 
 | Fichier | Rôle | Tâche |
 |---|---|---|
-| [`Caddyfile`](./Caddyfile) | Pile « edge » : TLS automatique, en-têtes de sécurité, cache des assets immuables ; HTTP en clair réservé au tunnel (pairs privés) | P1-13 |
+| [`Caddyfile`](./Caddyfile) | Pile « edge » : routage HTTP par nom derrière le tunnel (le TLS est terminé par Cloudflare), en-têtes de sécurité, cache des assets immuables | P1-13 |
 | [`edge.compose.yml`](./edge.compose.yml) | Pile « edge » (Caddy et cloudflared épinglés par digest, bornes mémoire, `no-new-privileges`), copiée en `/srv/edge/docker-compose.yml` ; versionnée le 2026-11-23, elle n'existait jusque-là que sur le VPS | P1-13 |
 | [`cloudflared/config.yml`](./cloudflared/config.yml) | Pile « edge » : tunnel Cloudflare `portfolio-edge` vers Caddy, liste explicite des noms exposés (404 pour les autres) ; copié en `/srv/edge/cloudflared/config.yml`. Les identifiants (`credentials.json`) ne sont jamais versionnés | — |
 | [`portfolio.compose.yml`](./portfolio.compose.yml) | Pile applicative, copiée en `/srv/portfolio/docker-compose.yml` | P1-15 |
 | [`deploy.sh`](./deploy.sh) | Point d'entrée unique de la clé de déploiement de la CI | P1-15 |
-| [`sync-cloudflare-origin-firewall.sh`](./sync-cloudflare-origin-firewall.sh) | Restreint 80/tcp, 443/tcp et 443/udp de l'origine aux plages Cloudflare (IPv4 et IPv6) | P1-15 |
 
 Cette procédure n'est **jamais rédigée à l'avance** : chaque section n'apparaît ici qu'une fois
 exécutée sur le serveur réel. Une procédure d'exploitation non exécutée est une fiction.
@@ -68,12 +67,13 @@ AllowUsers aurel            X11Forwarding no
 **Pare-feu.** `ufw`, entrant refusé par défaut, sortant autorisé, ouverture de 22, 80 et 443
 seulement. `allow` et non `limit` sur le 22 : `limit` bannit au-delà de 6 connexions en 30 s, ce qui
 coupe l'accès pendant une session d'administration, et n'apporte rien face à une authentification
-exclusivement par clé.
+exclusivement par clé. **Depuis le 2026-12-09**, 80 et 443 n'ont plus lieu d'être ouverts : seul
+`22/tcp` est attendu (§6.3).
 
 > ⚠️ **`ufw` ne gouverne pas les ports publiés par Docker.** Docker écrit ses propres règles
 > `iptables` en amont. Un conteneur qui publie un port est joignable même si `ufw` le refuse. C'est
-> sans conséquence ici — seul Caddy publie, sur 80/443, déjà ouverts — mais c'est un piège pour tout
-> projet ajouté plus tard sur ce VPS : **ne pas publier de port, rejoindre le réseau `edge`**.
+> sans conséquence ici — aucun conteneur ne publie de port web depuis le 2026-12-09 (§6.3) — mais
+> c'est un piège pour tout projet ajouté plus tard sur ce VPS : **ne pas publier de port, rejoindre le réseau `edge`**.
 
 **Mises à jour de sécurité.** `unattended-upgrades`, canal Debian-Security, redémarrage automatique
 à 04:00 si un paquet l'exige (`51-portfolio-reboot`). Un correctif de noyau installé mais jamais
@@ -159,6 +159,10 @@ en-têtes de sécurité présents avec `Server` supprimé.
 > applicative est à l'arrêt), et `server: Caddy` y réapparaît : le chemin d'erreur court-circuite le
 > bloc `header`. Sans conséquence sur les réponses servies, mais à retenir pour l'audit de la
 > Phase 14 — un scanner qui interroge le site pendant un redéploiement lira ces en-têtes-là.
+
+> **Historique.** Depuis le 2026-12-09 (étape 5 du tunnel, §6.3), Caddy ne sert plus que du HTTP
+> derrière le tunnel et ne gère plus aucun certificat : le TLS public est terminé par Cloudflare.
+> Cette section décrit la mise en ligne d'origine.
 
 ---
 
@@ -496,126 +500,68 @@ existants ne sont pas affectés, mais la conséquence est nette pour l'exploitat
 La procédure de restauration de la Phase 15 (risque R-23) doit être écrite sous cette contrainte, et
 non sous l'hypothèse implicite qu'un serveur est disponible à la demande.
 
-### 6.3 L'origine n'accepte que Cloudflare — exécuté le 2026-08-12
+### 6.3 L'origine n'expose aucun port web — étape 5 du tunnel, 2026-12-09
 
-Le proxy ne protège que le trafic qui passe par lui. Tant que l'origine répondait à tout le monde,
-connaître son IP suffisait à contourner l'absorption DDoS, le cache et toute règle de filtrage
-ajoutée chez Cloudflare. Et cette IP **est publique de fait** : la zone a pointé en clair dessus
-pendant plusieurs heures (historique DNS), et les scanners indexent les certificats TLS de tout
-l'espace IPv4. La cacher est impossible ; refuser ce qui ne vient pas de Cloudflare ne l'est pas.
+Le proxy ne protège que le trafic qui passe par lui, et l'IP de l'origine **est publique de fait**
+(historique DNS, index des certificats TLS). Depuis l'étape 5 du tunnel, il n'y a plus rien à
+filtrer devant Caddy : **le compose `edge` ne publie aucun port**. Tout le trafic web arrive par
+`cloudflared` (§6.4), qui n'ouvre que des connexions **sortantes** vers Cloudflare et joint Caddy en `http://caddy:80` sur le
+réseau `edge`. Le TLS public est terminé par Cloudflare ; Caddy n'écoute que `:80`, ne gère plus de
+certificat, et sert six noms (apex, `www`, `watchdog`, `ntfy`, `collecte`, `promethee`).
+Le snippet `https_seul` du `Caddyfile` renvoie vers `https://` le visiteur venu en clair chez
+Cloudflare ; tout nouveau site doit l'importer.
 
-> ⚠️ **`ufw` ne sert à rien pour cela, et l'erreur a été commise ici avant d'être comprise.**
-> Les ports 80 et 443 sont publiés par un conteneur : les paquets atteignent Caddy par
-> `FORWARD → DOCKER` et **ne traversent jamais les règles `INPUT` d'`ufw`**. Une règle
-> `ufw allow from <cloudflare> to any port 443` est donc inopérante — et pire qu'inutile, puisqu'elle
-> affiche un filtrage qui n'existe pas. C'est l'avertissement du §1.1, vérifié à ses dépens.
+L'application sur le VPS et ses vérifications seront consignées ici une fois exécutées.
+
+> ⛔ **Ne jamais republier 80 ou 443 sur l'origine.** Ce serait rouvrir un chemin qui ne passe pas
+> par le tunnel, que plus rien ne filtre, et qui contourne Cloudflare Access. Et c'est pire que
+> l'ancien chemin : un client arrivant par `docker-proxy` a une source **privée** pour Caddy, donc
+> `trusted_proxies static private_ranges` le croirait. Il pourrait choisir son
+> `CF-Connecting-IP` et son `X-Forwarded-Proto` (dont dépend le CSRF de `watchdog`).
 >
-> La seule chaîne évaluée avant les règles de Docker est **`DOCKER-USER`**.
+> **Règle d'ordre.** Le filtre `CF-ORIGIN` a pu être retiré (étape 5d) **seulement parce que**
+> 80/443 ne sont plus publiés. Si un port web devait un jour être republié, il faudrait un filtre
+> équivalent **avant** de le publier, et revoir `trusted_proxies`. Même ce filtre ne suffirait pas :
+> il filtrait par IP, pas par zone (ci-dessous).
 
-[`sync-cloudflare-origin-firewall.sh`](./sync-cloudflare-origin-firewall.sh) y construit une chaîne
-`CF-ORIGIN` : `RETURN` pour chaque plage publiée par Cloudflare, `DROP` en dernier.
+**Pare-feu de l'hôte attendu** (`sudo ufw status`) : entrant refusé par défaut, sortant autorisé,
+et une seule ouverture, `22/tcp`, en IPv4 et en IPv6 :
 
-| Mode | Rôle |
+```
+22/tcp                     ALLOW       Anywhere
+22/tcp (v6)                ALLOW       Anywhere (v6)
+```
+
+**Pare-feu réseau Hetzner cible** (documentation seulement, non appliqué à ce jour) :
+
+| Sens | Règles |
 |---|---|
-| `--apply` | récupère les plages, applique, mémorise dans `/srv/edge/.cloudflare-ranges-v{4,6}` |
-| `--restore` | réapplique la liste mémorisée, **sans réseau** — c'est ce qui tourne au démarrage |
-| `--check` | signale une dérive et sort en 1, sans rien modifier |
+| Entrant | `22/tcp` ; ICMP en option (ping, diagnostic) |
+| Sortant | libre ; ou, au minimum, `7844` TCP **et** UDP (tunnel, QUIC et repli HTTP/2), `443/tcp`, `53` UDP et TCP |
 
-Deux unités systemd portent l'automatisme :
+> ⚠️ Dès qu'une règle **sortante** existe dans le pare-feu Hetzner, tout ce qu'elles ne citent pas
+> est refusé. Le minimum ci-dessus omet `80/tcp` (miroirs Debian en `http://`, donc
+> `unattended-upgrades`, §1.1) et `123/udp` (NTP) : à ajouter, ou à vérifier, avant de restreindre
+> la sortie. Un oubli sur `7844` fait tomber le tunnel, donc tous les sites.
 
-- `cloudflare-origin-firewall.service` — `--restore` au démarrage, et `PartOf=docker.service` pour
-  couvrir l'autre cas de perte des règles : un redémarrage du démon Docker, qui reconstruit ses
-  chaînes.
-- `cloudflare-origin-firewall-refresh.timer` — `--apply` chaque lundi 04:30. C'est le **seul** moment
-  où l'on va chercher la liste sur le réseau.
+Le port 22 reste ouvert à tous : voir §6.1. Contre une attaque volumétrique sur l'IP, seul le
+pare-feu Hetzner, en amont, évite la saturation du lien.
 
-> **Pourquoi `--restore` et non `--apply` au démarrage** : si Cloudflare était injoignable à cet
-> instant, `--apply` échouerait et l'origine resterait grande ouverte. Une liste d'hier appliquée
-> vaut mieux qu'une liste du jour jamais appliquée. Les garde-fous du script vont dans le même
-> sens — réponse tronquée, entrée non conforme, moins de 10 plages : il refuse et ne modifie rien.
+**Historique de ce qui précédait** :
 
-**Vérifié après un redémarrage réel** (`boot_id` renouvelé) : le contournement direct
-(`curl --resolve aurelienfeignon.com:443:<ip>`) **expire sans réponse** sur 80 comme sur 443, le site
-répond toujours par Cloudflare, et le challenge ACME atteint encore Caddy — le renouvellement du
-certificat n'est donc pas cassé par ce filtrage.
-
-> ⛔ **Ce contrôle ne regardait que l'ENTRÉE.** La première accroche, non bornée à une interface,
-> filtrait aussi la **sortie** des conteneurs vers :80/:443 (source 172.x, hors plages Cloudflare →
-> DROP) : tout HTTPS sortant était coupé, le renouvellement ACME **de Caddy vers Let's Encrypt**
-> compris (constaté le 2026-10-25). L'accroche a d'abord été bornée à `-i eth0`, mais renommée en
-> `ens3`, l'interface ne filtrait plus rien, sans erreur. Désormais, `CF-ORIGIN` laisse passer
-> Cloudflare, rejette les ponts étrangers (ci-dessous), **exempte les ponts Docker** (`-i docker0`,
-> `-i br-+`), c'est-à-dire la sortie des conteneurs, et rejette tout le reste. Le filtrage ne dépend donc plus du nom de l'interface publique. Il couvre aussi le
-> trafic qui n'est pas traduit : un envoi routé directement vers l'IP d'un conteneur, ou l'IPv6
-> routé sans NAT.
->
-> Les accroches portent le commentaire `cf-origin`. Toute accroche vers `CF-ORIGIN` qui ne le porte
-> pas (nue, `-i eth0`, `-i ens3`…) est une ancienne : `--apply`/`--restore` la retirent et `--check`
-> la signale.
->
-> ⛔ `-i br-+` couvre **toute** interface dont le nom commence par `br-`. Un pont qui n'est pas de
-> Docker (`br-ext`, `br-public` d'un netplan) serait exempté et l'origine ouverte, sans erreur. Les
-> ponts de Docker se nomment `br-` suivi de 12 caractères hexadécimaux : tout autre `br-*` présent
-> au moment de l'application est rejeté avant l'exemption (sauf Cloudflare), et `--check` signale
-> celui qui apparaîtrait ensuite. **Limite connue** : ce relevé est une photo. Un pont étranger créé
-> après coup reste exempté jusqu'à la prochaine application (redémarrage de Docker, ou `--apply` du
-> lundi), et `--check` ne tourne pas tout seul.
->
-> ⚠️ Un pont nommé à la main (`com.docker.network.bridge.name`) n'est pas exempté : la sortie de
-> ses conteneurs vers :80/:443 serait rejetée. La panne se verrait tout de suite, sans ouvrir
-> l'origine.
->
-> ⚠️ Sans borne d'interface, les accroches filtrent **tout le trafic routé** vers :80/:443 qui
-> n'entre pas par un pont Docker, pas seulement celui des conteneurs : un VPN de sortie (WireGuard,
-> Tailscale) ou des VM routées par l'hôte perdraient leur HTTP(S) sortant. Le VPS n'en route aucun
-> aujourd'hui ; en ajouter un demande d'exempter son interface dans `build`.
-
-**HTTP/3 (443/udp)** : le compose `edge` publie aussi `443:443/udp`. Avant, l'accroche ne visait que
-`-p tcp`, et ce port restait ouvert à tous. Une seconde accroche `udp/443` envoie désormais ce trafic
-dans la même chaîne `CF-ORIGIN`. **Retiré le 2026-12-09** : le compose ne publie plus `443/udp`
-(Cloudflare ne parle pas QUIC aux origines). L'accroche `udp/443` du script reste là, sans effet.
-
-**IPv6** : la chaîne et les accroches sont posées à l'identique par `ip6tables` quand le démon gère
-la chaîne `DOCKER-USER` en IPv6, et `--check` les vérifie aussi dans cette famille. Sans cette
-chaîne, le script le dit et ne pose rien. Si la chaîne existe mais qu'aucune liste IPv6 n'est
-mémorisée, il s'arrête en erreur plutôt que de laisser l'IPv6 sans filtre.
-
-> ⛔ **Non vérifié sur le VPS : `docker-proxy` en IPv6.** Quand le réseau d'un conteneur n'a pas
-> d'IPv6, Docker peut publier `[::]:80` et `[::]:443` par son proxy en espace utilisateur. Ce
-> trafic passe par `INPUT`, jamais par `DOCKER-USER` : `CF-ORIGIN` ne le voit pas et `--check`
-> reste vert. À contrôler en lecture sur le VPS (`ss -lntup | grep docker-proxy`) et, si l'hôte a
-> une IPv6 publique, par un `curl -6` direct depuis l'extérieur.
-
-> ✅ **Constaté puis corrigé le 2026-12-09.** Le VPS publiait bien `[::]:80` et `[::]:443` par
-> `docker-proxy`, et Cloudflare Access était contourné en IPv6 direct. Il y a eu deux
-> corrections : publication `0.0.0.0:80:80` et `0.0.0.0:443:443`, et retrait de `443:443/udp`.
-> Le VPS faisait aussi tourner un `sync-cloudflare-origin-firewall.sh` antérieur à #129, sans
-> accroche `udp/443`. L'UDP 443 était donc joignable depuis n'importe quelle IP en IPv4.
-> Redéploiement du script à faire. Plus tard, il faudra soit garder les ports en IPv4 seul, soit
-> activer l'IPv6 sur le réseau Docker. Contrôle : `sudo ss -lntup | grep docker-proxy` ne doit
-> plus montrer de `[::]:80` ni de `[::]:443` (sans `sudo`, `ss -p` n'affiche pas le nom des
-> processus des autres utilisateurs, et le `grep` ne trouve rien).
-
-**Ports filtrés** : `DOCKER-USER` est évalué après la traduction, donc il filtre les ports des
-**conteneurs**. Caddy publie 80 et 443 (TCP, IPv4 seul), ils coïncident. Un autre projet qui publierait
-`8080:80` serait aussi filtré.
-
-> ⚠️ **`CF-ORIGIN` filtre par IP, pas par zone (constaté le 2026-12-09).** N'importe quel compte
-> Cloudflare peut pointer une zone à lui sur l'IP de l'origine et réécrire le `Host` : ses requêtes
-> sortent des mêmes plages, passent le filtre et atteignent un site sans passer par l'application
-> Access de cette zone. Correction partielle : les noms passés au tunnel (apex, `www`, `watchdog`,
-> `promethee`) importent `tunnel_seul` dans le `Caddyfile`, qui coupe (`abort`) toute requête HTTPS
-> d'une IP non privée. `ntfy` et `collecte`, encore servis par l'ancien chemin, restent exposés à
-> ce contournement jusqu'à leur passage au tunnel. Limite : `www` renvoie encore sa redirection
-> vers l'apex, `redir` passant avant `abort` dans l'ordre des directives.
-
-Le port 22 n'est pas concerné : voir §6.1.
-
-**Ce que ce filtrage ne fait pas.** Il rejette au niveau de l'hôte, donc les paquets ont déjà
-consommé la bande passante du VPS. Contre une attaque volumétrique, seule une règle **en amont** —
-le pare-feu cloud Hetzner — évite la saturation du lien. Restreindre 80/443 aux plages Cloudflare
-dans la console Hetzner ajouterait cette couche, au prix d'une resynchronisation manuelle à chaque
-évolution des plages, que ce script ne peut pas faire à ta place faute de jeton d'API (R-22).
+- **2026-08-12 → 2026-12-09 : filtre `CF-ORIGIN`.** Chaîne iptables/ip6tables accrochée à
+  `DOCKER-USER`, qui ne laissait passer vers 80/443 que les plages Cloudflare, posée par
+  `sync-cloudflare-origin-firewall.sh` et entretenue par les unités `cloudflare-origin-firewall.service`
+  et `cloudflare-origin-firewall-refresh.timer`. **Retiré le 2026-12-09, étape 5d : l'origine
+  n'expose plus de port web.** Le script reste lisible dans l'historique git.
+- **2026-12-09 : `docker-proxy` en IPv6.** Docker publiait `[::]:80/443` par `docker-proxy`, qui
+  passe par `INPUT` et jamais par `DOCKER-USER` : Access était contourné en IPv6 direct. Corrigé
+  par une publication en IPv4 seul (#163), puis sans objet à l'étape 5.
+- **2026-12-09 : HTTP/3.** `443/udp` retiré du compose (#163) : Cloudflare ne parle pas QUIC aux
+  origines. HTTP/2 et HTTP/3 sont servis aux visiteurs par Cloudflare.
+- **2026-12-09 : `CF-ORIGIN` filtrait par IP, pas par zone.** N'importe quel compte Cloudflare
+  pouvait pointer une zone sur l'IP de l'origine et contourner Access. Coupé pour les noms passés
+  au tunnel (`abort`, #166), puis sans objet à l'étape 5.
 
 ### 6.4 Tunnel Cloudflare `portfolio-edge`, sans route — exécuté le 2026-12-09
 
@@ -672,17 +618,32 @@ n'y apparaîtrait pas, mais recevrait le 404 de `config.yml`. Le tableau de bord
 Networks → Tunnels, *Public hostnames* vide) reste le contrôle direct.
 
 > ⚠️ **Le tunnel a besoin de la sortie vers le port 7844, en UDP (QUIC) et en TCP (repli
-> HTTP/2).** `ufw` autorise tout le sortant (§1.1), et `CF-ORIGIN` ne filtre que les ports
-> 80/443 : rien ne la bloque aujourd'hui. Mais un pare-feu sortant ajouté plus tard, en
-> particulier des règles sortantes dans le pare-feu cloud Hetzner, qui refuse alors tout ce
-> qu'elles ne citent pas, ferait tomber le tunnel.
+> HTTP/2).** `ufw` autorise tout le sortant (§1.1) : rien ne la bloque aujourd'hui. Avant toute
+> règle sortante dans le pare-feu Hetzner, voir le §6.3.
 
-> ⛔ **Aucun CNAME vers le tunnel tant que Caddy est en HTTPS seul.** Une requête reçue par le
-> tunnel en `http://caddy:80` serait redirigée vers `https://`, et repasserait par le tunnel,
-> en boucle.
+> ⛔ **Les sites Caddy restent en `http://`.** Un site en HTTPS seul redirigerait vers `https://`
+> une requête reçue du tunnel en `http://caddy:80`, qui repasserait par le tunnel, en boucle.
 
 **Retour arrière** : `docker compose rm -sf cloudflared`, puis remettre la sauvegarde du compose.
 Le tunnel continue d'exister côté Cloudflare. Le supprimer demande un nouveau `login`, hors du VPS.
+
+### 6.5 Secret de `collecte`
+
+Caddy ne démarre pas sans `/data/secrets/collecte-basic-auth` (volume
+`caddy_data`), qui porte l'authentification de `collecte` : une ligne `utilisateur hash`. Il n'est
+pas versionné (dépôt public). Pour le reconstruire, l'utilisateur est `prometheus` et le mot de
+passe est celui qu'utilise le Prometheus de la maison :
+
+```sh
+cd /srv/edge
+docker compose exec caddy caddy hash-password          # saisir le mot de passe, sans écho
+# puis, avec le hash obtenu, ENTRE APOSTROPHES : il contient des `$` que le shell développerait
+docker compose exec caddy sh -c 'umask 077; mkdir -p /data/secrets && printf "prometheus %s\n" "$1" > /data/secrets/collecte-basic-auth' sh '<hash>'
+docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+Si Caddy est déjà arrêté faute de ce fichier, `exec` est impossible : passer par
+`docker compose run --rm --entrypoint sh caddy`, qui monte le même volume.
 
 ---
 
@@ -892,15 +853,14 @@ git log -1 --format=%cd --date=short origin/main   # + 60 jours = l'échéance
 jamais ce risque. Il n'existe que quand le projet **dort**, c'est-à-dire quand personne ne regarde.
 À vérifier dans *Actions → Sonde externe* si la pause se prolonge.
 
-⚠️ **Aucun relevé d'expiration de certificat, et ce n'est pas un oubli.** Le site étant proxifié, le
-certificat vu de l'extérieur est celui de **Cloudflare**, qu'il renouvelle seul : en mesurer les
-jours restants promettrait « TLS surveillé » en observant ce qui ne peut pas casser. Le certificat
-qui peut réellement expirer est celui de **Caddy sur l'origine** ; en mode *Full (strict)*, son
-expiration fait répondre Cloudflare en **526**, que la sonde nomme explicitement. Le relevé TLS est
-donc pris au bon endroit.
+⚠️ **Aucun relevé d'expiration de certificat, et ce n'est pas un oubli.** Le seul certificat est
+celui de **Cloudflare**, qu'il renouvelle seul : en mesurer les jours restants promettrait « TLS
+surveillé » en observant ce qui ne peut pas casser. Depuis le 2026-12-09, l'origine n'en a plus
+(§6.3) : Cloudflare rejoint Caddy par le tunnel, en HTTP. Jusque-là, le certificat de Caddy pouvait
+expirer, et Cloudflare répondait alors **526**, que la sonde nomme encore.
 
 ⚠️ **Ce qu'elle ne surveille pas du tout** : le disque, la mémoire, les mises à jour de sécurité, la
-dérive du pare-feu `CF-ORIGIN` (§6.3, `--check` sort en 1). Ce sont d'autres moitiés de R-15, et
+dérive du pare-feu de l'hôte (§6.3). Ce sont d'autres moitiés de R-15, et
 elles relèvent de la Phase 15 — les nommer ici évite de croire le risque couvert.
 
 ---

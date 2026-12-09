@@ -2,62 +2,56 @@
 #
 # Ce fichier appartient au reverse proxy, PAS au portfolio : le VPS est destiné à
 # héberger d'autres projets, et le cycle de vie du portfolio (déploiement, arrêt,
-# rollback) ne doit jamais toucher au TLS des autres sites. Le portfolio rejoint
-# le proxy par un réseau Docker externe partagé et n'expose aucun port.
+# rollback) ne doit jamais toucher aux autres sites. Le portfolio rejoint le proxy
+# par un réseau Docker externe partagé et n'expose aucun port.
 #
 # Le domaine vient de l'environnement — jamais écrit en dur ici (P1-17).
 #   SITE_DOMAIN=aurelienfeignon.com
+#
+# Depuis le 2026-12-09 (étape 5 du tunnel), tout le trafic arrive par cloudflared
+# (réseau `edge`, http://caddy:80). Le TLS est terminé par Cloudflare : Caddy ne
+# sert que du HTTP, n'écoute que :80, ne publie aucun port et ne gère plus aucun
+# certificat.
+#
+# Tout nouveau site s'écrit `http://nom` et importe `https_seul`. Sans le
+# préfixe http://, Caddy rallumerait le HTTPS automatique : redirection vers
+# https:// d'une requête reçue du tunnel, qui reviendrait par lui, en boucle.
+# Sans `https_seul`, le visiteur venu en http:// serait servi en clair.
 {
 	servers {
-		# Étape 2 du tunnel (2026-12-09). Seuls les pairs privés (cloudflared, dans
-		# le réseau `edge`) sont crus pour X-Forwarded-* et CF-Connecting-IP. Le
-		# chemin actuel (Cloudflare -> 443) n'est pas concerné : son pair est une
-		# IP Cloudflare publique, traitée exactement comme avant.
-		# ⛔ Suppose les ports publiés en IPv4 seul (#163) : publiés aussi en [::],
-		# les clients IPv6 arriveraient par docker-proxy avec une source privée
-		# (passerelle du pont) et seraient crus comme le tunnel.
+		# Aucun port publié : seuls des pairs du réseau `edge` joignent Caddy, et ils
+		# sont crus pour X-Forwarded-* (dont X-Forwarded-Proto: https, dont dépend le
+		# CSRF de healthchecks) et CF-Connecting-IP. Ce n'est pas seulement
+		# cloudflared : tout conteneur de `edge` est cru, mais il joint déjà les
+		# services en direct, sans Caddy ni Access, donc cette confiance ne lui
+		# donne rien de plus.
+		# ⛔ Ne jamais republier 80/443 sans revoir ce bloc : tout client arrivant
+		# par docker-proxy aurait une source privée, serait cru, et contournerait
+		# Access (l'ancien chemin n'est plus filtré par rien).
 		trusted_proxies static private_ranges
 		client_ip_headers CF-Connecting-IP X-Forwarded-For
 	}
 }
 
-# HTTP en clair réservé au tunnel : toute requête HTTP qui ne vient pas d'un pair
-# privé (donc pas de cloudflared) est renvoyée vers HTTPS, comme le faisait la
-# redirection automatique de Caddy, désactivée dès qu'un site est déclaré en http://.
-(tunnel_http) {
-	@hors_tunnel {
-		protocol http
-		not remote_ip private_ranges
-	}
-	redir @hors_tunnel https://{host}{uri} permanent
+# Le visiteur arrivé en http:// chez Cloudflare est renvoyé vers https:// :
+# Caddy ne voit que du HTTP, et seul X-Forwarded-Proto (posé par Cloudflare, cru
+# grâce à trusted_proxies) dit en quoi le visiteur est venu. Sans cela, il serait
+# servi en clair, et le HSTS, ignoré sur HTTP, ne le rattraperait jamais.
+# 308 et non 301 : la méthode et le corps sont conservés (ntfy, collecte).
+# Sans X-Forwarded-Proto (test local depuis le réseau `edge`), rien ne change.
+(https_seul) {
+	@en_clair header X-Forwarded-Proto http
+	redir @en_clair https://{host}{uri} 308
 }
 
-# Ancien chemin fermé pour les noms passés au tunnel (2026-12-09). Le tunnel
-# arrive en HTTP depuis un pair privé ; toute requête HTTPS d'une IP publique
-# vient donc de l'ancien chemin Cloudflare -> origine, que n'importe quelle zone
-# Cloudflare peut emprunter en réécrivant le Host (contournement d'Access).
-# `abort` ferme la connexion sans réponse. Les tests locaux (pairs privés)
-# restent servis.
-# ⚠️ Dans l'ordre fixe des directives, `redir`, `handle`, `handle_path`, `route`
-# et `try_files` passent AVANT `abort` : un site qui en utilise répondrait encore
-# sur l'ancien chemin. Vérifier par `caddy adapt` que `abort` précède le
-# premier handler qui sert du contenu, ou placer `abort` dans un `route` en tête.
-(tunnel_seul) {
-	@ancien_chemin {
-		protocol https
-		not remote_ip private_ranges
-	}
-	abort @ancien_chemin
-}
-
-{$SITE_DOMAIN}, http://{$SITE_DOMAIN} {
-	import tunnel_seul
-	import tunnel_http
+http://{$SITE_DOMAIN} {
+	import https_seul
 	encode zstd gzip
 
 	header {
 		# HSTS : un an, sous-domaines inclus. Posé ici et non dans l'application,
 		# pour que l'en-tête existe même si le conteneur applicatif est arrêté.
+		# Cloudflare le transmet au navigateur, qui le reçoit en HTTPS.
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
@@ -80,32 +74,27 @@
 }
 
 # Une seule origine canonique : `www` redirige, il ne sert pas.
-www.{$SITE_DOMAIN}, http://www.{$SITE_DOMAIN} {
-	import tunnel_seul
-	# Limite connue : dans l'ordre fixe des directives de Caddy, `redir` passe
-	# avant `abort`. Sur l'ancien chemin, www renvoie donc encore la redirection
-	# vers l'apex : elle ne révèle rien, et disparaît à l'étape 5.
+http://www.{$SITE_DOMAIN} {
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
 
-watchdog.{$SITE_DOMAIN}, http://watchdog.{$SITE_DOMAIN} {
-	import tunnel_seul
-	import tunnel_http
+http://watchdog.{$SITE_DOMAIN} {
+	import https_seul
 	encode zstd gzip
 
 	reverse_proxy augure-healthchecks:8000
 }
 
 # Collecte de secours Augure (infra/secours, 2026-10-25)
-ntfy.{$SITE_DOMAIN}, http://ntfy.{$SITE_DOMAIN} {
-	import tunnel_http
+http://ntfy.{$SITE_DOMAIN} {
+	import https_seul
 	reverse_proxy ntfy:80
 }
 
-collecte.{$SITE_DOMAIN}, http://collecte.{$SITE_DOMAIN} {
-	import tunnel_http
+http://collecte.{$SITE_DOMAIN} {
+	import https_seul
 	# Le hash bcrypt n'est pas versionné (dépôt public) : il vit dans le volume de
-	# données, comme le certificat Origin de promethee.
+	# données (/data/secrets/collecte-basic-auth, une ligne « utilisateur hash »).
 	basic_auth {
 		import /data/secrets/collecte-basic-auth
 	}
@@ -121,14 +110,7 @@ collecte.{$SITE_DOMAIN}, http://collecte.{$SITE_DOMAIN} {
 	}
 }
 
-promethee.{$SITE_DOMAIN} {
-	import tunnel_seul
-	tls /data/promethee-tls/origin.pem /data/promethee-tls/origin.key
-	reverse_proxy promethee:8080
-}
-
-# Bloc séparé : la directive `tls` ci-dessus ne peut pas s'appliquer à un site http://.
 http://promethee.{$SITE_DOMAIN} {
-	import tunnel_http
+	import https_seul
 	reverse_proxy promethee:8080
 }
