@@ -7,8 +7,33 @@
 #
 # Le domaine vient de l'environnement — jamais écrit en dur ici (P1-17).
 #   SITE_DOMAIN=aurelienfeignon.com
+{
+	servers {
+		# Étape 2 du tunnel (2026-12-09). Seuls les pairs privés (cloudflared, dans
+		# le réseau `edge`) sont crus pour X-Forwarded-* et CF-Connecting-IP. Le
+		# chemin actuel (Cloudflare -> 443) n'est pas concerné : son pair est une
+		# IP Cloudflare publique, traitée exactement comme avant.
+		# ⛔ Suppose les ports publiés en IPv4 seul (#163) : publiés aussi en [::],
+		# les clients IPv6 arriveraient par docker-proxy avec une source privée
+		# (passerelle du pont) et seraient crus comme le tunnel.
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP X-Forwarded-For
+	}
+}
 
-{$SITE_DOMAIN} {
+# HTTP en clair réservé au tunnel : toute requête HTTP qui ne vient pas d'un pair
+# privé (donc pas de cloudflared) est renvoyée vers HTTPS, comme le faisait la
+# redirection automatique de Caddy, désactivée dès qu'un site est déclaré en http://.
+(tunnel_http) {
+	@hors_tunnel {
+		protocol http
+		not remote_ip private_ranges
+	}
+	redir @hors_tunnel https://{host}{uri} permanent
+}
+
+{$SITE_DOMAIN}, http://{$SITE_DOMAIN} {
+	import tunnel_http
 	encode zstd gzip
 
 	header {
@@ -36,6 +61,49 @@
 }
 
 # Une seule origine canonique : `www` redirige, il ne sert pas.
-www.{$SITE_DOMAIN} {
+www.{$SITE_DOMAIN}, http://www.{$SITE_DOMAIN} {
 	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+watchdog.{$SITE_DOMAIN}, http://watchdog.{$SITE_DOMAIN} {
+	import tunnel_http
+	encode zstd gzip
+
+	reverse_proxy augure-healthchecks:8000
+}
+
+# Collecte de secours Augure (infra/secours, 2026-10-25)
+ntfy.{$SITE_DOMAIN}, http://ntfy.{$SITE_DOMAIN} {
+	import tunnel_http
+	reverse_proxy ntfy:80
+}
+
+collecte.{$SITE_DOMAIN}, http://collecte.{$SITE_DOMAIN} {
+	import tunnel_http
+	# Le hash bcrypt n'est pas versionné (dépôt public) : il vit dans le volume de
+	# données, comme le certificat Origin de promethee.
+	basic_auth {
+		import /data/secrets/collecte-basic-auth
+	}
+	# Fraîcheur par flux des deux workers (même basic_auth) ; le reste va à la capture.
+	handle_path /hl/* {
+		reverse_proxy hl-c:9488
+	}
+	handle_path /liquidations/* {
+		reverse_proxy liquidation:9487
+	}
+	handle {
+		reverse_proxy capture:9490
+	}
+}
+
+promethee.{$SITE_DOMAIN} {
+	tls /data/promethee-tls/origin.pem /data/promethee-tls/origin.key
+	reverse_proxy promethee:8080
+}
+
+# Bloc séparé : la directive `tls` ci-dessus ne peut pas s'appliquer à un site http://.
+http://promethee.{$SITE_DOMAIN} {
+	import tunnel_http
+	reverse_proxy promethee:8080
 }
