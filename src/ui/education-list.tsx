@@ -4,8 +4,9 @@
  *
  * Il reprend la carte d'une expérience — intitulé, « École · niveau », année —
  * sans lien : un diplôme n'a pas de fiche. Le titre du bloc est un `h2`, au
- * niveau des postes, et chaque diplôme un `h3` sous lui ; la liste porte le nom
- * de ce titre (`aria-labelledby`).
+ * niveau des postes, et chaque diplôme un `h3` sous lui ; la liste, et elle
+ * seule, porte le nom de ce titre (`aria-labelledby`) : le nommer deux fois le
+ * ferait annoncer deux fois.
  */
 import list from './experience-list.module.css'
 import page from './page.module.css'
@@ -30,14 +31,14 @@ export function EducationList({
   readonly items: readonly EducationEntry[]
 }) {
   return (
-    <section className={styles.block} aria-labelledby={HEADING_ID}>
+    <div className={styles.block}>
       <h2 id={HEADING_ID} className={page.sectionHeading}>
         {heading}
       </h2>
       {/* `role="list"` : voir `bare-list.module.css`, la raison y vit une fois. */}
       <ul className={list.list} role="list" aria-labelledby={HEADING_ID}>
         {items.map(({ title, year, school, level }) => (
-          <li key={title} className={list.item}>
+          <li key={`${title}-${year}`} className={list.item}>
             <h3 className={`${list.role} ${styles.title}`}>{title}</h3>
             <CompanyLine company={school} location={level} className={list.where} />
             <p className={styles.year}>
@@ -46,6 +47,6 @@ export function EducationList({
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   )
 }

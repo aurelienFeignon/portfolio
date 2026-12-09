@@ -25,14 +25,17 @@ test.describe('expériences', () => {
     await page.goto('/fr/experiences')
 
     const main = page.getByRole('main')
-    const entries = main.getByRole('heading', { level: 2 })
+    // Un poste est un `h2` **qui porte un lien** : le bloc Formation, en dessous,
+    // a lui aussi un `h2` et des `<time>`, qui suffiraient sinon à faire passer
+    // les deux comptes d'une page sans aucune expérience. Relevé en revue.
+    const entries = main.getByRole('heading', { level: 2 }).filter({ has: page.getByRole('link') })
     await expect(entries).not.toHaveCount(0)
 
     // `datetime` porte la précision **stockée**, ni plus ni moins : le contenu
     // écrit `2021` quand seule l'année est connue, et un jour exact quand il
     // l'est. Le domaine du schéma est exactement celui de `<time datetime>`.
     const stamps = await main
-      .locator('time')
+      .locator('li:has(h2 a) time')
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('datetime')))
 
     // Sans ce compte, la boucle qui suit passe sur une liste vide — c'est-à-dire
