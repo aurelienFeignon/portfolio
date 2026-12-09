@@ -10,6 +10,7 @@ import { contentRepository } from '@/content/repository'
 import { getMessages } from '@/i18n/messages'
 import { entityPath, homePath } from '@/routing/paths'
 import type { Section } from '@/routing/sections'
+import { EducationList } from '@/ui/education-list'
 import { ExperienceList } from '@/ui/experience-list'
 import { JsonLd } from '@/ui/json-ld'
 
@@ -59,6 +60,7 @@ export default async function ExperiencesPage({ params }: LocaleParams) {
           endedAt: experience.endedAt,
         }))}
       />
+      <EducationList heading={messages.education.heading} items={messages.education.items} />
     </ReadingPanel>
   )
 }

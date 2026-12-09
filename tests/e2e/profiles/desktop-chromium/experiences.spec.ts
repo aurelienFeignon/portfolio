@@ -46,6 +46,17 @@ test.describe('expériences', () => {
     await expect(page).toHaveURL(/\/fr\/experiences\/[^/]+$/)
   })
 
+  test('la liste se termine sur la formation, dans chaque langue', async ({ page }) => {
+    for (const [path, name] of [
+      ['/fr/experiences', 'Formation'],
+      ['/en/experiences', 'Education'],
+    ] as const) {
+      await page.goto(path)
+      const education = page.getByRole('main').getByRole('list', { name })
+      await expect(education.getByRole('heading', { level: 3 })).not.toHaveCount(0)
+    }
+  })
+
   test('la fiche nomme ses réalisations et résout sa pile technique', async ({ page }) => {
     await page.goto(await detailPath(page.request, 'fr', 'experiences'))
 

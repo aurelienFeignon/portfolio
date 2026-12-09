@@ -84,6 +84,24 @@ export const en: Messages = {
     },
   },
 
+  education: {
+    heading: 'Education',
+    items: [
+      {
+        title: 'Application Designer & Developer',
+        year: 2022,
+        school: 'ENI School',
+        level: 'EQF level 6 (Bachelor)',
+      },
+      {
+        title: 'Web & Mobile Web Developer',
+        year: 2021,
+        school: 'ENI School',
+        level: 'EQF level 5',
+      },
+    ],
+  },
+
   project: {
     facts: {
       label: 'At a glance',
