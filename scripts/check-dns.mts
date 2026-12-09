@@ -38,10 +38,8 @@ async function resolve(resolver: (typeof RESOLVERS)[number], name: string, type:
 }
 
 /**
- * Plages publiées par Cloudflare — même source que
- * `deploy/sync-cloudflare-origin-firewall.sh`, qui s'en sert pour n'autoriser
- * que Cloudflare sur l'origine. Les deux vérifient donc la même chose depuis
- * les deux bouts : que le trafic passe bien par le proxy et par lui seul.
+ * Plages publiées par Cloudflare : un nom proxifié doit résoudre dans ces
+ * plages, c'est-à-dire que le trafic passe bien par le proxy.
  */
 async function cloudflareRanges(): Promise<string[]> {
   const lists = await Promise.all(
