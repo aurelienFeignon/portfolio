@@ -1,0 +1,4 @@
+# Identifiants du tunnel (credentials.json, <UUID>.json) et certificat de compte :
+# posés à la main ou gardés hors du VPS, jamais versionnés.
+*.json
+cert.pem

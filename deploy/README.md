@@ -5,7 +5,8 @@ Ce dossier porte la configuration d'exécution sur le VPS (ADR-0008).
 | Fichier | Rôle | Tâche |
 |---|---|---|
 | [`Caddyfile`](./Caddyfile) | Pile « edge » : TLS automatique, en-têtes de sécurité, cache des assets immuables | P1-13 |
-| [`edge.compose.yml`](./edge.compose.yml) | Pile « edge » (Caddy épinglé par digest, bornes mémoire, `no-new-privileges`), copiée en `/srv/edge/docker-compose.yml` ; versionnée le 2026-11-23, elle n'existait jusque-là que sur le VPS | P1-13 |
+| [`edge.compose.yml`](./edge.compose.yml) | Pile « edge » (Caddy et cloudflared épinglés par digest, bornes mémoire, `no-new-privileges`), copiée en `/srv/edge/docker-compose.yml` ; versionnée le 2026-11-23, elle n'existait jusque-là que sur le VPS | P1-13 |
+| [`cloudflared/config.yml`](./cloudflared/config.yml) | Pile « edge » : tunnel Cloudflare `portfolio-edge` vers Caddy, liste explicite des noms exposés (404 pour les autres) ; copié en `/srv/edge/cloudflared/config.yml`. Les identifiants (`credentials.json`) ne sont jamais versionnés | — |
 | [`portfolio.compose.yml`](./portfolio.compose.yml) | Pile applicative, copiée en `/srv/portfolio/docker-compose.yml` | P1-15 |
 | [`deploy.sh`](./deploy.sh) | Point d'entrée unique de la clé de déploiement de la CI | P1-15 |
 | [`sync-cloudflare-origin-firewall.sh`](./sync-cloudflare-origin-firewall.sh) | Restreint 80/tcp, 443/tcp et 443/udp de l'origine aux plages Cloudflare (IPv4 et IPv6) | P1-15 |
