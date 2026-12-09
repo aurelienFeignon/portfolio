@@ -1,0 +1,57 @@
+---
+slug: infrastructure
+title: Self-hosted infrastructure
+summary: "Three Debian servers I run on my own: a hardened reverse proxy, language models served on my GPU with bonsai-server, and dependency updates automated by a self-hosted Renovate instance."
+type: personal
+featured: true
+technologies:
+  - linux-administration
+  - docker
+  - traefik
+  - cloudflare-tunnel
+  - llama-cpp
+  - cuda
+  - python
+  - prometheus
+  - github-actions
+figures:
+  - value: '3'
+    label: Debian servers, two VPS and a home server
+  - value: '27B'
+    label: parameters served by bonsai-server
+  - value: '2×/day'
+    label: Renovate runs across all my repositories
+startedAt: '2025'
+links:
+  repository: https://github.com/aurelienFeignon/bonsai-server
+---
+
+Augure, Dedale and this portfolio run on machines I administer myself: two VPS and a home server with
+an NVIDIA GPU. This page gathers what keeps them running — nothing spectacular on its own, but this is
+where security, costs and maintenance are settled.
+
+## Exposing without being exposed
+
+- **Traefik** faces the Internet, with Let's Encrypt certificates and access logs watched by
+  Fail2Ban. It reads Docker through a read-only socket proxy, so that a flaw in the proxy does not
+  hand over the host — a fix that came out of my own audit tool,
+  debian-host-audit.
+- Augure's services go through a **Cloudflare tunnel** protected by Cloudflare Access; its entry point
+  only listens on the local machine, so that a request sent straight to the public address cannot
+  bypass authentication.
+
+## Serving my own models
+
+**bonsai-server**, released as open source, serves
+an OpenAI-compatible language model on NVIDIA GPUs, with llama.cpp built for CUDA. The current profile
+loads a quantised **Ternary-Bonsai-2-27B**. The weight download is resumable and checks revision,
+size and SHA-256 before activating the file; weights are mounted read-only and the API requires a
+key. Augure uses it to compare a self-hosted model with Gemini 3 Flash and cut its costs, alongside
+Ollama.
+
+## Keeping dependencies up to date
+
+A **self-hosted Renovate instance** runs twice a day across all my repositories, authenticated by a
+GitHub App, and publishes its metrics for monitoring. The policy is written once and shared: a version
+must be three days old before a PR is opened, PRs arrive on Mondays except for security fixes, and
+automatic merging is only allowed where continuous integration actually runs.

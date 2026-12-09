@@ -4,7 +4,7 @@
   "year": 2026,
   "chipSizing": "uniform",
   "plan": {
-    "bounds": { "minX": -14.4, "minZ": -15.100000000000001, "maxX": 14.4, "maxZ": 7 },
+    "bounds": { "minX": -14.4, "minZ": -15.100000000000001, "maxX": 14.4, "maxZ": 10.1 },
     "district": {
       "processors": [
         {
@@ -17,7 +17,7 @@
           "labelAnchor": [0, -1.9000000000000001]
         },
         {
-          "slug": "dedale",
+          "slug": "debian-host-audit",
           "primary": false,
           "ref": "U2",
           "center": [-3.8, 0],
@@ -26,7 +26,7 @@
           "labelAnchor": [-3.8, -1.2]
         },
         {
-          "slug": "hephaistos3d",
+          "slug": "dedale",
           "primary": false,
           "ref": "U3",
           "center": [3.8, 0],
@@ -35,7 +35,7 @@
           "labelAnchor": [3.8, -1.2]
         },
         {
-          "slug": "ncm",
+          "slug": "hephaistos3d",
           "primary": false,
           "ref": "U4",
           "center": [0, -3.8],
@@ -44,7 +44,7 @@
           "labelAnchor": [0, -5]
         },
         {
-          "slug": "portfolio",
+          "slug": "ncm",
           "primary": false,
           "ref": "U5",
           "center": [-3.8, -3.8],
@@ -53,28 +53,55 @@
           "labelAnchor": [-3.8, -5]
         },
         {
-          "slug": "askor",
+          "slug": "portfolio",
           "primary": false,
           "ref": "U6",
           "center": [3.8, -3.8],
           "size": 1.8,
           "height": 0.35,
           "labelAnchor": [3.8, -5]
+        },
+        {
+          "slug": "infrastructure",
+          "primary": false,
+          "ref": "U7",
+          "center": [-3.8, 3.8],
+          "size": 1.8,
+          "height": 0.35,
+          "labelAnchor": [-3.8, 2.6]
+        },
+        {
+          "slug": "askor",
+          "primary": false,
+          "ref": "U8",
+          "center": [3.8, 3.8],
+          "size": 1.8,
+          "height": 0.35,
+          "labelAnchor": [3.8, 2.6]
         }
       ],
-      "bounds": { "minX": -5.7, "minZ": -5.7, "maxX": 5.7, "maxZ": 2.6 }
+      "bounds": { "minX": -5.7, "minZ": -5.7, "maxX": 5.7, "maxZ": 5.7 }
     },
     "zones": [
       {
         "family": "framework",
         "tone": "violet",
-        "bounds": { "minX": -12.9, "maxX": -7.7, "minZ": -4.700000000000001, "maxZ": 2.6 },
+        "bounds": { "minX": -12.9, "maxX": -7.7, "minZ": -3.000000000000001, "maxZ": 5.7 },
         "chips": [
           {
             "slug": "api-platform",
             "family": "framework",
             "ref": "IC1",
-            "center": [-12.05, -3.8500000000000005],
+            "center": [-12.05, -2.150000000000001],
+            "size": 0.9,
+            "height": 0.2,
+            "tone": "violet"
+          },
+          {
+            "slug": "fastapi",
+            "family": "framework",
+            "ref": "IC2",
+            "center": [-10.650000000000002, -2.150000000000001],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -82,8 +109,8 @@
           {
             "slug": "highcharts",
             "family": "framework",
-            "ref": "IC2",
-            "center": [-10.650000000000002, -3.8500000000000005],
+            "ref": "IC3",
+            "center": [-9.250000000000002, -2.150000000000001],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -91,8 +118,8 @@
           {
             "slug": "mercure",
             "family": "framework",
-            "ref": "IC3",
-            "center": [-9.250000000000002, -3.8500000000000005],
+            "ref": "IC4",
+            "center": [-12.05, -0.7500000000000011],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -100,8 +127,8 @@
           {
             "slug": "nextjs",
             "family": "framework",
-            "ref": "IC4",
-            "center": [-12.05, -2.450000000000001],
+            "ref": "IC5",
+            "center": [-10.650000000000002, -0.7500000000000011],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -109,8 +136,8 @@
           {
             "slug": "nodejs",
             "family": "framework",
-            "ref": "IC5",
-            "center": [-10.650000000000002, -2.450000000000001],
+            "ref": "IC6",
+            "center": [-9.250000000000002, -0.7500000000000011],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -118,8 +145,8 @@
           {
             "slug": "prisma",
             "family": "framework",
-            "ref": "IC6",
-            "center": [-9.250000000000002, -2.450000000000001],
+            "ref": "IC7",
+            "center": [-12.05, 0.6499999999999988],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -127,8 +154,17 @@
           {
             "slug": "pydantic",
             "family": "framework",
-            "ref": "IC7",
-            "center": [-12.05, -1.0500000000000014],
+            "ref": "IC8",
+            "center": [-10.650000000000002, 0.6499999999999988],
+            "size": 0.9,
+            "height": 0.2,
+            "tone": "violet"
+          },
+          {
+            "slug": "pytorch",
+            "family": "framework",
+            "ref": "IC9",
+            "center": [-9.250000000000002, 0.6499999999999988],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -136,8 +172,8 @@
           {
             "slug": "react",
             "family": "framework",
-            "ref": "IC8",
-            "center": [-10.650000000000002, -1.0500000000000014],
+            "ref": "IC10",
+            "center": [-12.05, 2.049999999999999],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -145,8 +181,8 @@
           {
             "slug": "react-flow",
             "family": "framework",
-            "ref": "IC9",
-            "center": [-9.250000000000002, -1.0500000000000014],
+            "ref": "IC11",
+            "center": [-10.650000000000002, 2.049999999999999],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -154,8 +190,8 @@
           {
             "slug": "symfony",
             "family": "framework",
-            "ref": "IC10",
-            "center": [-12.05, 0.3499999999999986],
+            "ref": "IC12",
+            "center": [-9.250000000000002, 2.049999999999999],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -163,8 +199,26 @@
           {
             "slug": "tensorflow",
             "family": "framework",
-            "ref": "IC11",
-            "center": [-10.650000000000002, 0.3499999999999986],
+            "ref": "IC13",
+            "center": [-12.05, 3.4499999999999993],
+            "size": 0.9,
+            "height": 0.2,
+            "tone": "violet"
+          },
+          {
+            "slug": "threejs",
+            "family": "framework",
+            "ref": "IC14",
+            "center": [-10.650000000000002, 3.4499999999999993],
+            "size": 0.9,
+            "height": 0.2,
+            "tone": "violet"
+          },
+          {
+            "slug": "websocket",
+            "family": "framework",
+            "ref": "IC15",
+            "center": [-9.250000000000002, 3.4499999999999993],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -172,8 +226,8 @@
           {
             "slug": "xgboost",
             "family": "framework",
-            "ref": "IC12",
-            "center": [-9.250000000000002, 0.3499999999999986],
+            "ref": "IC16",
+            "center": [-12.05, 4.85],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
@@ -181,26 +235,26 @@
           {
             "slug": "zustand",
             "family": "framework",
-            "ref": "IC13",
-            "center": [-12.05, 1.749999999999999],
+            "ref": "IC17",
+            "center": [-10.650000000000002, 4.85],
             "size": 0.9,
             "height": 0.2,
             "tone": "violet"
           }
         ],
-        "exit": [-7.7, -1.0500000000000005],
-        "labelAnchor": [-10.3, -5.000000000000001]
+        "exit": [-7.7, 1.3499999999999996],
+        "labelAnchor": [-10.3, -3.3000000000000007]
       },
       {
         "family": "infrastructure",
         "tone": "amber",
-        "bounds": { "minX": 7.7, "maxX": 12.9, "minZ": -3.3000000000000003, "maxZ": 2.6 },
+        "bounds": { "minX": 7.7, "maxX": 12.9, "minZ": -1.6000000000000005, "maxZ": 5.7 },
         "chips": [
           {
             "slug": "cloudflare-tunnel",
             "family": "infrastructure",
-            "ref": "IC14",
-            "center": [8.549999999999999, -2.45],
+            "ref": "IC18",
+            "center": [8.549999999999999, -0.7500000000000007],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -208,8 +262,8 @@
           {
             "slug": "cuda",
             "family": "infrastructure",
-            "ref": "IC15",
-            "center": [9.95, -2.45],
+            "ref": "IC19",
+            "center": [9.95, -0.7500000000000007],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -217,8 +271,26 @@
           {
             "slug": "docker",
             "family": "infrastructure",
-            "ref": "IC16",
-            "center": [11.35, -2.45],
+            "ref": "IC20",
+            "center": [11.35, -0.7500000000000007],
+            "size": 0.9,
+            "height": 0.2,
+            "tone": "amber"
+          },
+          {
+            "slug": "linux-administration",
+            "family": "infrastructure",
+            "ref": "IC21",
+            "center": [8.549999999999999, 0.6499999999999992],
+            "size": 0.9,
+            "height": 0.2,
+            "tone": "amber"
+          },
+          {
+            "slug": "llama-cpp",
+            "family": "infrastructure",
+            "ref": "IC22",
+            "center": [9.95, 0.6499999999999992],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -226,8 +298,8 @@
           {
             "slug": "minio",
             "family": "infrastructure",
-            "ref": "IC17",
-            "center": [8.549999999999999, -1.0500000000000005],
+            "ref": "IC23",
+            "center": [11.35, 0.6499999999999992],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -235,8 +307,8 @@
           {
             "slug": "mysql",
             "family": "infrastructure",
-            "ref": "IC18",
-            "center": [9.95, -1.0500000000000005],
+            "ref": "IC24",
+            "center": [8.549999999999999, 2.0499999999999994],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -244,8 +316,8 @@
           {
             "slug": "nvidia-triton",
             "family": "infrastructure",
-            "ref": "IC19",
-            "center": [11.35, -1.0500000000000005],
+            "ref": "IC25",
+            "center": [9.95, 2.0499999999999994],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -253,8 +325,8 @@
           {
             "slug": "postgresql",
             "family": "infrastructure",
-            "ref": "IC20",
-            "center": [8.549999999999999, 0.3499999999999995],
+            "ref": "IC26",
+            "center": [11.35, 2.0499999999999994],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -262,8 +334,8 @@
           {
             "slug": "rabbitmq",
             "family": "infrastructure",
-            "ref": "IC21",
-            "center": [9.95, 0.3499999999999995],
+            "ref": "IC27",
+            "center": [8.549999999999999, 3.4499999999999993],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -271,8 +343,8 @@
           {
             "slug": "redis",
             "family": "infrastructure",
-            "ref": "IC22",
-            "center": [11.35, 0.3499999999999995],
+            "ref": "IC28",
+            "center": [9.95, 3.4499999999999993],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -280,8 +352,8 @@
           {
             "slug": "timescaledb",
             "family": "infrastructure",
-            "ref": "IC23",
-            "center": [8.549999999999999, 1.7499999999999993],
+            "ref": "IC29",
+            "center": [11.35, 3.4499999999999993],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
@@ -289,15 +361,15 @@
           {
             "slug": "traefik",
             "family": "infrastructure",
-            "ref": "IC24",
-            "center": [9.95, 1.7499999999999993],
+            "ref": "IC30",
+            "center": [8.549999999999999, 4.85],
             "size": 0.9,
             "height": 0.2,
             "tone": "amber"
           }
         ],
-        "exit": [7.7, -0.3500000000000001],
-        "labelAnchor": [10.3, -3.6]
+        "exit": [7.7, 2.05],
+        "labelAnchor": [10.3, -1.9000000000000006]
       },
       {
         "family": "practice",
@@ -307,7 +379,7 @@
           {
             "slug": "automated-testing",
             "family": "practice",
-            "ref": "IC25",
+            "ref": "IC31",
             "center": [-1.7500000000000002, -12.750000000000002],
             "size": 0.9,
             "height": 0.2,
@@ -316,7 +388,7 @@
           {
             "slug": "autonomous-agents",
             "family": "practice",
-            "ref": "IC26",
+            "ref": "IC32",
             "center": [-0.35000000000000026, -12.750000000000002],
             "size": 0.9,
             "height": 0.2,
@@ -325,7 +397,7 @@
           {
             "slug": "distributed-reliability",
             "family": "practice",
-            "ref": "IC27",
+            "ref": "IC33",
             "center": [1.0499999999999996, -12.750000000000002],
             "size": 0.9,
             "height": 0.2,
@@ -334,7 +406,7 @@
           {
             "slug": "documented-architecture",
             "family": "practice",
-            "ref": "IC28",
+            "ref": "IC34",
             "center": [-1.7500000000000002, -11.350000000000001],
             "size": 0.9,
             "height": 0.2,
@@ -343,7 +415,7 @@
           {
             "slug": "event-driven-architecture",
             "family": "practice",
-            "ref": "IC29",
+            "ref": "IC35",
             "center": [-0.35000000000000026, -11.350000000000001],
             "size": 0.9,
             "height": 0.2,
@@ -352,7 +424,7 @@
           {
             "slug": "llm-integration",
             "family": "practice",
-            "ref": "IC30",
+            "ref": "IC36",
             "center": [1.0499999999999996, -11.350000000000001],
             "size": 0.9,
             "height": 0.2,
@@ -361,7 +433,7 @@
           {
             "slug": "microservices",
             "family": "practice",
-            "ref": "IC31",
+            "ref": "IC37",
             "center": [-1.7500000000000002, -9.950000000000003],
             "size": 0.9,
             "height": 0.2,
@@ -370,8 +442,17 @@
           {
             "slug": "prompt-engineering",
             "family": "practice",
-            "ref": "IC32",
+            "ref": "IC38",
             "center": [-0.35000000000000026, -9.950000000000003],
+            "size": 0.9,
+            "height": 0.2,
+            "tone": "teal"
+          },
+          {
+            "slug": "rag",
+            "family": "practice",
+            "ref": "IC39",
+            "center": [1.0499999999999996, -9.950000000000003],
             "size": 0.9,
             "height": 0.2,
             "tone": "teal"
@@ -379,8 +460,8 @@
           {
             "slug": "structured-outputs",
             "family": "practice",
-            "ref": "IC33",
-            "center": [1.0499999999999996, -9.950000000000003],
+            "ref": "IC40",
+            "center": [-1.7500000000000002, -8.550000000000002],
             "size": 0.9,
             "height": 0.2,
             "tone": "teal"
@@ -388,8 +469,8 @@
           {
             "slug": "time-series",
             "family": "practice",
-            "ref": "IC34",
-            "center": [-1.7500000000000002, -8.550000000000002],
+            "ref": "IC41",
+            "center": [-0.35000000000000026, -8.550000000000002],
             "size": 0.9,
             "height": 0.2,
             "tone": "teal"
@@ -397,8 +478,8 @@
           {
             "slug": "tool-calling",
             "family": "practice",
-            "ref": "IC35",
-            "center": [-0.35000000000000026, -8.550000000000002],
+            "ref": "IC42",
+            "center": [1.0499999999999996, -8.550000000000002],
             "size": 0.9,
             "height": 0.2,
             "tone": "teal"
@@ -415,7 +496,7 @@
           {
             "slug": "claude-code",
             "family": "tooling",
-            "ref": "IC36",
+            "ref": "IC43",
             "center": [-12.05, -9.950000000000001],
             "size": 0.9,
             "height": 0.2,
@@ -424,7 +505,7 @@
           {
             "slug": "codex",
             "family": "tooling",
-            "ref": "IC37",
+            "ref": "IC44",
             "center": [-10.650000000000002, -9.950000000000001],
             "size": 0.9,
             "height": 0.2,
@@ -433,7 +514,7 @@
           {
             "slug": "github-actions",
             "family": "tooling",
-            "ref": "IC38",
+            "ref": "IC45",
             "center": [-9.250000000000002, -9.950000000000001],
             "size": 0.9,
             "height": 0.2,
@@ -442,7 +523,7 @@
           {
             "slug": "grafana",
             "family": "tooling",
-            "ref": "IC39",
+            "ref": "IC46",
             "center": [-12.05, -8.55],
             "size": 0.9,
             "height": 0.2,
@@ -451,8 +532,17 @@
           {
             "slug": "opencode",
             "family": "tooling",
-            "ref": "IC40",
+            "ref": "IC47",
             "center": [-10.650000000000002, -8.55],
+            "size": 0.9,
+            "height": 0.2,
+            "tone": "sky"
+          },
+          {
+            "slug": "prometheus",
+            "family": "tooling",
+            "ref": "IC48",
+            "center": [-9.250000000000002, -8.55],
             "size": 0.9,
             "height": 0.2,
             "tone": "sky"
@@ -469,7 +559,7 @@
           {
             "slug": "php",
             "family": "language",
-            "ref": "IC41",
+            "ref": "IC49",
             "center": [8.549999999999999, -8.55],
             "size": 0.9,
             "height": 0.2,
@@ -478,7 +568,7 @@
           {
             "slug": "python",
             "family": "language",
-            "ref": "IC42",
+            "ref": "IC50",
             "center": [9.95, -8.55],
             "size": 0.9,
             "height": 0.2,
@@ -487,7 +577,7 @@
           {
             "slug": "typescript",
             "family": "language",
-            "ref": "IC43",
+            "ref": "IC51",
             "center": [11.35, -8.55],
             "size": 0.9,
             "height": 0.2,
@@ -504,7 +594,7 @@
       "step": 3.3333333333333335,
       "rows": 1,
       "lanes": 2,
-      "originZ": 4.6,
+      "originZ": 7.7,
       "segments": [
         {
           "experience": "askor",
@@ -514,10 +604,10 @@
           "endYear": 2026,
           "ongoing": true,
           "points": [
-            [-10, 4.6],
-            [10, 4.6]
+            [-10, 7.7],
+            [10, 7.7]
           ],
-          "labelAnchor": [-1.666666666666666, 4.6]
+          "labelAnchor": [-1.666666666666666, 7.7]
         },
         {
           "experience": "augure",
@@ -527,28 +617,28 @@
           "endYear": 2026,
           "ongoing": true,
           "points": [
-            [3.333333333333334, 4.6],
-            [4.2333333333333325, 5.5],
-            [10, 5.5]
+            [3.333333333333334, 7.7],
+            [4.2333333333333325, 8.6],
+            [10, 8.6]
           ],
-          "labelAnchor": [5, 5.5]
+          "labelAnchor": [5, 8.6]
         }
       ],
       "idleYears": [],
       "jogs": [],
       "milestones": [
-        { "year": 2021, "at": [-8.333333333333334, 4.6] },
-        { "year": 2022, "at": [-5, 4.6] },
-        { "year": 2023, "at": [-1.666666666666666, 4.6] },
-        { "year": 2024, "at": [1.6666666666666679, 4.6] },
-        { "year": 2025, "at": [5, 4.6] },
-        { "year": 2026, "at": [8.333333333333336, 4.6] }
+        { "year": 2021, "at": [-8.333333333333334, 7.7] },
+        { "year": 2022, "at": [-5, 7.7] },
+        { "year": 2023, "at": [-1.666666666666666, 7.7] },
+        { "year": 2024, "at": [1.6666666666666679, 7.7] },
+        { "year": 2025, "at": [5, 7.7] },
+        { "year": 2026, "at": [8.333333333333336, 7.7] }
       ],
       "spine": [
-        [-10, 4.6],
-        [10, 4.6]
+        [-10, 7.7],
+        [10, 7.7]
       ],
-      "bounds": { "minX": -10, "maxX": 10, "minZ": 4.6, "maxZ": 5.5 }
+      "bounds": { "minX": -10, "maxX": 10, "minZ": 7.7, "maxZ": 8.6 }
     },
     "traces": {
       "mode": "family-bus",
@@ -583,6 +673,7 @@
         { "skill": "tool-calling", "project": "augure" },
         { "skill": "traefik", "project": "augure" },
         { "skill": "typescript", "project": "augure" },
+        { "skill": "websocket", "project": "augure" },
         { "skill": "xgboost", "project": "augure" },
         { "skill": "api-platform", "project": "askor" },
         { "skill": "highcharts", "project": "askor" },
@@ -590,30 +681,48 @@
         { "skill": "microservices", "project": "askor" },
         { "skill": "mysql", "project": "askor" },
         { "skill": "php", "project": "askor" },
-        { "skill": "python", "project": "askor" },
         { "skill": "react", "project": "askor" },
         { "skill": "react-flow", "project": "askor" },
         { "skill": "symfony", "project": "askor" },
         { "skill": "zustand", "project": "askor" },
+        { "skill": "automated-testing", "project": "debian-host-audit" },
+        { "skill": "docker", "project": "debian-host-audit" },
+        { "skill": "github-actions", "project": "debian-host-audit" },
+        { "skill": "linux-administration", "project": "debian-host-audit" },
+        { "skill": "python", "project": "debian-host-audit" },
         { "skill": "automated-testing", "project": "dedale" },
         { "skill": "docker", "project": "dedale" },
         { "skill": "documented-architecture", "project": "dedale" },
         { "skill": "llm-integration", "project": "dedale" },
-        { "skill": "minio", "project": "dedale" },
         { "skill": "nextjs", "project": "dedale" },
         { "skill": "nodejs", "project": "dedale" },
         { "skill": "postgresql", "project": "dedale" },
+        { "skill": "prometheus", "project": "dedale" },
         { "skill": "python", "project": "dedale" },
         { "skill": "rabbitmq", "project": "dedale" },
+        { "skill": "rag", "project": "dedale" },
         { "skill": "structured-outputs", "project": "dedale" },
         { "skill": "typescript", "project": "dedale" },
         { "skill": "automated-testing", "project": "hephaistos3d" },
         { "skill": "cuda", "project": "hephaistos3d" },
         { "skill": "docker", "project": "hephaistos3d" },
         { "skill": "documented-architecture", "project": "hephaistos3d" },
+        { "skill": "fastapi", "project": "hephaistos3d" },
+        { "skill": "github-actions", "project": "hephaistos3d" },
         { "skill": "nextjs", "project": "hephaistos3d" },
+        { "skill": "pydantic", "project": "hephaistos3d" },
         { "skill": "python", "project": "hephaistos3d" },
+        { "skill": "pytorch", "project": "hephaistos3d" },
         { "skill": "typescript", "project": "hephaistos3d" },
+        { "skill": "cloudflare-tunnel", "project": "infrastructure" },
+        { "skill": "cuda", "project": "infrastructure" },
+        { "skill": "docker", "project": "infrastructure" },
+        { "skill": "github-actions", "project": "infrastructure" },
+        { "skill": "linux-administration", "project": "infrastructure" },
+        { "skill": "llama-cpp", "project": "infrastructure" },
+        { "skill": "prometheus", "project": "infrastructure" },
+        { "skill": "python", "project": "infrastructure" },
+        { "skill": "traefik", "project": "infrastructure" },
         { "skill": "automated-testing", "project": "ncm" },
         { "skill": "cuda", "project": "ncm" },
         { "skill": "documented-architecture", "project": "ncm" },
@@ -624,6 +733,7 @@
         { "skill": "github-actions", "project": "portfolio" },
         { "skill": "nextjs", "project": "portfolio" },
         { "skill": "react", "project": "portfolio" },
+        { "skill": "threejs", "project": "portfolio" },
         { "skill": "typescript", "project": "portfolio" }
       ],
       "busLinks": [
@@ -637,10 +747,10 @@
           "links": [],
           "busLink": { "project": "augure", "experience": "augure", "year": 2025 },
           "points": [
-            [1.6, 1.5249999999999986],
-            [1.7249999999999996, 1.5249999999999986],
-            [4.225, 4.024999999999999],
-            [4.225, 5.5]
+            [1.4749999999999996, 1.6],
+            [1.4749999999999996, 4.524999999999999],
+            [4.225, 7.274999999999999],
+            [4.225, 8.6]
           ]
         },
         {
@@ -649,15 +759,11 @@
           "links": [],
           "busLink": { "project": "askor", "experience": "askor", "year": 2021 },
           "points": [
-            [2.9, -2.9750000000000014],
-            [2.7249999999999996, -2.9750000000000014],
-            [1.7249999999999996, -1.9750000000000014],
-            [-1.7750000000000004, -1.9750000000000014],
-            [-2.2750000000000004, -1.4750000000000014],
-            [-2.2750000000000004, 0.7749999999999986],
-            [-5.525, 4.024999999999999],
-            [-7.025, 4.024999999999999],
-            [-7.025, 4.6]
+            [2.9, 4.274999999999999],
+            [-2.0250000000000004, 4.274999999999999],
+            [-5.025, 7.274999999999999],
+            [-7.025, 7.274999999999999],
+            [-7.025, 7.7]
           ]
         },
         {
@@ -665,6 +771,7 @@
           "kind": "link",
           "links": [
             { "skill": "automated-testing", "project": "augure" },
+            { "skill": "automated-testing", "project": "debian-host-audit" },
             { "skill": "automated-testing", "project": "dedale" },
             { "skill": "automated-testing", "project": "hephaistos3d" },
             { "skill": "automated-testing", "project": "ncm" },
@@ -768,20 +875,22 @@
         {
           "net": "zone:practice",
           "kind": "link",
-          "links": [
-            { "skill": "structured-outputs", "project": "augure" },
-            { "skill": "structured-outputs", "project": "dedale" }
-          ],
+          "links": [{ "skill": "rag", "project": "dedale" }],
           "points": [
             [0.7249999999999996, -9.500000000000004],
-            [0.7249999999999996, -8.475000000000001],
+            [0.7249999999999996, -9.475000000000001],
+            [0.22499999999999964, -8.975000000000001],
+            [0.22499999999999964, -7.975000000000001],
             [-0.025000000000000355, -7.725000000000001]
           ]
         },
         {
           "net": "zone:practice",
           "kind": "link",
-          "links": [{ "skill": "time-series", "project": "augure" }],
+          "links": [
+            { "skill": "structured-outputs", "project": "augure" },
+            { "skill": "structured-outputs", "project": "dedale" }
+          ],
           "points": [
             [-1.3000000000000003, -8.225000000000001],
             [-1.2750000000000004, -8.225000000000001],
@@ -792,9 +901,19 @@
         {
           "net": "zone:practice",
           "kind": "link",
-          "links": [{ "skill": "tool-calling", "project": "augure" }],
+          "links": [{ "skill": "time-series", "project": "augure" }],
           "points": [
             [-0.025000000000000355, -8.100000000000003],
+            [-0.025000000000000355, -7.725000000000001]
+          ]
+        },
+        {
+          "net": "zone:practice",
+          "kind": "link",
+          "links": [{ "skill": "tool-calling", "project": "augure" }],
+          "points": [
+            [0.5999999999999996, -8.225000000000001],
+            [0.47499999999999964, -8.225000000000001],
             [-0.025000000000000355, -7.725000000000001]
           ]
         },
@@ -813,9 +932,11 @@
             { "skill": "time-series", "project": "augure" },
             { "skill": "tool-calling", "project": "augure" },
             { "skill": "microservices", "project": "askor" },
+            { "skill": "automated-testing", "project": "debian-host-audit" },
             { "skill": "automated-testing", "project": "dedale" },
             { "skill": "documented-architecture", "project": "dedale" },
             { "skill": "llm-integration", "project": "dedale" },
+            { "skill": "rag", "project": "dedale" },
             { "skill": "structured-outputs", "project": "dedale" },
             { "skill": "automated-testing", "project": "hephaistos3d" },
             { "skill": "documented-architecture", "project": "hephaistos3d" },
@@ -833,8 +954,8 @@
           "net": "zone:practice",
           "kind": "link",
           "links": [
-            { "skill": "automated-testing", "project": "ncm" },
-            { "skill": "documented-architecture", "project": "ncm" }
+            { "skill": "automated-testing", "project": "hephaistos3d" },
+            { "skill": "documented-architecture", "project": "hephaistos3d" }
           ],
           "points": [
             [-0.025000000000000355, -5.975000000000001],
@@ -845,8 +966,8 @@
           "net": "zone:practice",
           "kind": "link",
           "links": [
-            { "skill": "automated-testing", "project": "portfolio" },
-            { "skill": "documented-architecture", "project": "portfolio" }
+            { "skill": "automated-testing", "project": "ncm" },
+            { "skill": "documented-architecture", "project": "ncm" }
           ],
           "points": [
             [-0.025000000000000355, -5.975000000000001],
@@ -857,7 +978,10 @@
         {
           "net": "zone:practice",
           "kind": "link",
-          "links": [{ "skill": "microservices", "project": "askor" }],
+          "links": [
+            { "skill": "automated-testing", "project": "portfolio" },
+            { "skill": "documented-architecture", "project": "portfolio" }
+          ],
           "points": [
             [-0.025000000000000355, -5.975000000000001],
             [1.4749999999999996, -4.475000000000001],
@@ -888,17 +1012,12 @@
         {
           "net": "zone:practice",
           "kind": "link",
-          "links": [
-            { "skill": "automated-testing", "project": "dedale" },
-            { "skill": "documented-architecture", "project": "dedale" },
-            { "skill": "llm-integration", "project": "dedale" },
-            { "skill": "structured-outputs", "project": "dedale" }
-          ],
+          "links": [{ "skill": "automated-testing", "project": "debian-host-audit" }],
           "points": [
             [-0.025000000000000355, -5.975000000000001],
-            [-2.5250000000000004, -3.4750000000000014],
-            [-2.5250000000000004, -1.9750000000000014],
-            [-3.0250000000000004, -1.4750000000000014],
+            [-1.5250000000000004, -4.475000000000001],
+            [-1.5250000000000004, -2.4750000000000014],
+            [-3.0250000000000004, -0.9750000000000014],
             [-3.0250000000000004, -0.9]
           ]
         },
@@ -906,27 +1025,49 @@
           "net": "zone:practice",
           "kind": "link",
           "links": [
-            { "skill": "automated-testing", "project": "hephaistos3d" },
-            { "skill": "documented-architecture", "project": "hephaistos3d" }
+            { "skill": "automated-testing", "project": "dedale" },
+            { "skill": "documented-architecture", "project": "dedale" },
+            { "skill": "llm-integration", "project": "dedale" },
+            { "skill": "rag", "project": "dedale" },
+            { "skill": "structured-outputs", "project": "dedale" }
           ],
           "points": [
-            [-0.025000000000000355, -6.975000000000001],
-            [6.475, -6.975000000000001],
-            [7.225, -6.225000000000001],
-            [7.225, 0.02499999999999858],
-            [6.475, 0.7749999999999986],
-            [4.7, 0.7749999999999986]
+            [-0.025000000000000355, -5.975000000000001],
+            [1.2249999999999996, -4.725000000000001],
+            [1.2249999999999996, -2.7250000000000014],
+            [2.9749999999999996, -0.9750000000000014],
+            [2.9749999999999996, -0.9]
+          ]
+        },
+        {
+          "net": "zone:practice",
+          "kind": "link",
+          "links": [{ "skill": "microservices", "project": "askor" }],
+          "points": [
+            [-0.025000000000000355, -7.725000000000001],
+            [0.22499999999999964, -7.975000000000001],
+            [5.225, -7.975000000000001],
+            [6.975, -6.225000000000001],
+            [6.975, 1.5249999999999986],
+            [6.725, 1.7749999999999986],
+            [6.725, 2.7749999999999986],
+            [6.225, 2.7749999999999986],
+            [4.725, 4.274999999999999],
+            [4.7, 4.274999999999999]
           ]
         },
         {
           "net": "zone:infrastructure",
           "kind": "link",
-          "links": [{ "skill": "cloudflare-tunnel", "project": "augure" }],
+          "links": [
+            { "skill": "cloudflare-tunnel", "project": "augure" },
+            { "skill": "cloudflare-tunnel", "project": "infrastructure" }
+          ],
           "points": [
-            [8.225, -2],
-            [8.225, -1.9750000000000014],
-            [7.725, -1.4750000000000014],
-            [7.725, -0.22500000000000142]
+            [8.225, -0.30000000000000066],
+            [8.225, -0.22500000000000142],
+            [7.725, 0.2749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -935,15 +1076,17 @@
           "links": [
             { "skill": "cuda", "project": "augure" },
             { "skill": "cuda", "project": "hephaistos3d" },
+            { "skill": "cuda", "project": "infrastructure" },
             { "skill": "cuda", "project": "ncm" }
           ],
           "points": [
-            [9.5, -2.2250000000000014],
-            [9.475, -2.2250000000000014],
-            [8.975, -1.7250000000000014],
-            [7.975, -1.7250000000000014],
-            [7.725, -1.4750000000000014],
-            [7.725, -0.22500000000000142]
+            [9.725, -0.30000000000000066],
+            [9.725, -0.22500000000000142],
+            [9.225, 0.2749999999999986],
+            [9.225, 1.2749999999999986],
+            [8.225, 1.2749999999999986],
+            [7.725, 1.7749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -951,32 +1094,60 @@
           "kind": "link",
           "links": [
             { "skill": "docker", "project": "augure" },
+            { "skill": "docker", "project": "debian-host-audit" },
             { "skill": "docker", "project": "dedale" },
             { "skill": "docker", "project": "hephaistos3d" },
+            { "skill": "docker", "project": "infrastructure" },
             { "skill": "docker", "project": "portfolio" }
           ],
           "points": [
-            [10.9, -2.2250000000000014],
-            [10.725, -2.2250000000000014],
-            [10.225, -1.7250000000000014],
-            [9.475, -1.7250000000000014],
-            [9.475, -0.7250000000000014],
-            [8.975, -0.22500000000000142],
-            [7.725, -0.22500000000000142]
+            [10.975, -0.30000000000000066],
+            [10.975, -0.22500000000000142],
+            [10.475, 0.2749999999999986],
+            [10.475, 1.2749999999999986],
+            [8.225, 1.2749999999999986],
+            [7.725, 1.7749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
           "net": "zone:infrastructure",
           "kind": "link",
           "links": [
-            { "skill": "minio", "project": "augure" },
-            { "skill": "minio", "project": "dedale" }
+            { "skill": "linux-administration", "project": "debian-host-audit" },
+            { "skill": "linux-administration", "project": "infrastructure" }
           ],
           "points": [
-            [8.225, -0.6000000000000005],
-            [8.225, -0.4750000000000014],
-            [7.975, -0.22500000000000142],
-            [7.725, -0.22500000000000142]
+            [8.225, 1.0999999999999992],
+            [8.225, 1.2749999999999986],
+            [7.725, 1.7749999999999986],
+            [7.725, 2.0249999999999986]
+          ]
+        },
+        {
+          "net": "zone:infrastructure",
+          "kind": "link",
+          "links": [{ "skill": "llama-cpp", "project": "infrastructure" }],
+          "points": [
+            [9.5, 1.0249999999999986],
+            [9.475, 1.0249999999999986],
+            [8.975, 1.5249999999999986],
+            [7.975, 1.5249999999999986],
+            [7.725, 1.7749999999999986],
+            [7.725, 2.0249999999999986]
+          ]
+        },
+        {
+          "net": "zone:infrastructure",
+          "kind": "link",
+          "links": [{ "skill": "minio", "project": "augure" }],
+          "points": [
+            [10.9, 1.0249999999999986],
+            [10.725, 1.0249999999999986],
+            [10.225, 1.5249999999999986],
+            [7.975, 1.5249999999999986],
+            [7.725, 1.7749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -984,10 +1155,8 @@
           "kind": "link",
           "links": [{ "skill": "mysql", "project": "askor" }],
           "points": [
-            [9.5, -0.7250000000000014],
-            [9.475, -0.7250000000000014],
-            [8.975, -0.22500000000000142],
-            [7.725, -0.22500000000000142]
+            [8.1, 2.0249999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -995,10 +1164,12 @@
           "kind": "link",
           "links": [{ "skill": "nvidia-triton", "project": "augure" }],
           "points": [
-            [10.9, -0.7250000000000014],
-            [10.725, -0.7250000000000014],
-            [10.225, -0.22500000000000142],
-            [7.725, -0.22500000000000142]
+            [9.5, 1.7749999999999986],
+            [9.475, 1.7749999999999986],
+            [9.225, 1.5249999999999986],
+            [7.975, 1.5249999999999986],
+            [7.725, 1.7749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -1009,9 +1180,12 @@
             { "skill": "postgresql", "project": "dedale" }
           ],
           "points": [
-            [8.1, 0.02499999999999858],
-            [7.975, 0.02499999999999858],
-            [7.725, -0.22500000000000142]
+            [10.9, 1.7749999999999986],
+            [10.725, 1.7749999999999986],
+            [10.475, 1.5249999999999986],
+            [7.975, 1.5249999999999986],
+            [7.725, 1.7749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -1022,10 +1196,10 @@
             { "skill": "rabbitmq", "project": "dedale" }
           ],
           "points": [
-            [9.5, 0.02499999999999858],
-            [9.475, 0.02499999999999858],
-            [9.225, -0.22500000000000142],
-            [7.725, -0.22500000000000142]
+            [8.225, 2.999999999999999],
+            [8.225, 2.7749999999999986],
+            [7.725, 2.2749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -1033,10 +1207,12 @@
           "kind": "link",
           "links": [{ "skill": "redis", "project": "augure" }],
           "points": [
-            [10.9, 0.02499999999999858],
-            [10.725, 0.02499999999999858],
-            [10.475, -0.22500000000000142],
-            [7.725, -0.22500000000000142]
+            [9.5, 3.0249999999999986],
+            [9.475, 3.0249999999999986],
+            [8.975, 2.5249999999999986],
+            [7.975, 2.5249999999999986],
+            [7.725, 2.2749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -1044,23 +1220,26 @@
           "kind": "link",
           "links": [{ "skill": "timescaledb", "project": "augure" }],
           "points": [
-            [8.225, 1.2999999999999994],
-            [8.225, 1.2749999999999986],
-            [7.725, 0.7749999999999986],
-            [7.725, -0.22500000000000142]
+            [10.9, 3.0249999999999986],
+            [10.725, 3.0249999999999986],
+            [10.225, 2.5249999999999986],
+            [7.975, 2.5249999999999986],
+            [7.725, 2.2749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
           "net": "zone:infrastructure",
           "kind": "link",
-          "links": [{ "skill": "traefik", "project": "augure" }],
+          "links": [
+            { "skill": "traefik", "project": "augure" },
+            { "skill": "traefik", "project": "infrastructure" }
+          ],
           "points": [
-            [9.5, 1.5249999999999986],
-            [9.475, 1.5249999999999986],
-            [8.975, 1.0249999999999986],
-            [7.975, 1.0249999999999986],
-            [7.975, 0.02499999999999858],
-            [7.725, -0.22500000000000142]
+            [8.225, 4.3999999999999995],
+            [8.225, 4.274999999999999],
+            [7.725, 3.7749999999999986],
+            [7.725, 2.0249999999999986]
           ]
         },
         {
@@ -1078,30 +1257,25 @@
             { "skill": "timescaledb", "project": "augure" },
             { "skill": "traefik", "project": "augure" },
             { "skill": "mysql", "project": "askor" },
+            { "skill": "docker", "project": "debian-host-audit" },
+            { "skill": "linux-administration", "project": "debian-host-audit" },
             { "skill": "docker", "project": "dedale" },
-            { "skill": "minio", "project": "dedale" },
             { "skill": "postgresql", "project": "dedale" },
             { "skill": "rabbitmq", "project": "dedale" },
             { "skill": "cuda", "project": "hephaistos3d" },
             { "skill": "docker", "project": "hephaistos3d" },
+            { "skill": "cloudflare-tunnel", "project": "infrastructure" },
+            { "skill": "cuda", "project": "infrastructure" },
+            { "skill": "docker", "project": "infrastructure" },
+            { "skill": "linux-administration", "project": "infrastructure" },
+            { "skill": "llama-cpp", "project": "infrastructure" },
+            { "skill": "traefik", "project": "infrastructure" },
             { "skill": "cuda", "project": "ncm" },
             { "skill": "docker", "project": "portfolio" }
           ],
           "points": [
-            [7.725, -0.22500000000000142],
-            [5.975, -0.22500000000000142]
-          ]
-        },
-        {
-          "net": "zone:infrastructure",
-          "kind": "link",
-          "links": [
-            { "skill": "cuda", "project": "hephaistos3d" },
-            { "skill": "docker", "project": "hephaistos3d" }
-          ],
-          "points": [
-            [5.975, -0.22500000000000142],
-            [4.7, -0.22500000000000142]
+            [7.725, 2.0249999999999986],
+            [5.975, 2.0249999999999986]
           ]
         },
         {
@@ -1109,8 +1283,33 @@
           "kind": "link",
           "links": [{ "skill": "mysql", "project": "askor" }],
           "points": [
-            [5.975, -0.22500000000000142],
-            [4.475, -1.7250000000000014],
+            [5.975, 2.0249999999999986],
+            [4.725, 3.2749999999999986],
+            [4.7, 3.2749999999999986]
+          ]
+        },
+        {
+          "net": "zone:infrastructure",
+          "kind": "link",
+          "links": [
+            { "skill": "docker", "project": "dedale" },
+            { "skill": "postgresql", "project": "dedale" },
+            { "skill": "rabbitmq", "project": "dedale" }
+          ],
+          "points": [
+            [5.975, 2.0249999999999986],
+            [4.725, 0.7749999999999986],
+            [4.7, 0.7749999999999986]
+          ]
+        },
+        {
+          "net": "zone:infrastructure",
+          "kind": "link",
+          "links": [{ "skill": "docker", "project": "portfolio" }],
+          "points": [
+            [5.975, 2.0249999999999986],
+            [5.975, -1.2250000000000014],
+            [4.475, -2.7250000000000014],
             [4.475, -2.9]
           ]
         },
@@ -1130,9 +1329,71 @@
             { "skill": "traefik", "project": "augure" }
           ],
           "points": [
-            [5.975, -0.22500000000000142],
-            [4.975, -1.2250000000000014],
-            [1.6, -1.2250000000000014]
+            [5.975, 2.0249999999999986],
+            [2.2249999999999996, 2.0249999999999986],
+            [1.7249999999999996, 1.5249999999999986],
+            [1.6, 1.5249999999999986]
+          ]
+        },
+        {
+          "net": "zone:infrastructure",
+          "kind": "link",
+          "links": [
+            { "skill": "cuda", "project": "hephaistos3d" },
+            { "skill": "docker", "project": "hephaistos3d" }
+          ],
+          "points": [
+            [5.975, 2.0249999999999986],
+            [5.225, 1.2749999999999986],
+            [5.225, -1.2250000000000014],
+            [4.475, -1.9750000000000014],
+            [2.4749999999999996, -1.9750000000000014],
+            [1.4749999999999996, -2.9750000000000014],
+            [0.9, -2.9750000000000014]
+          ]
+        },
+        {
+          "net": "zone:infrastructure",
+          "kind": "link",
+          "links": [
+            { "skill": "cloudflare-tunnel", "project": "infrastructure" },
+            { "skill": "cuda", "project": "infrastructure" },
+            { "skill": "docker", "project": "infrastructure" },
+            { "skill": "linux-administration", "project": "infrastructure" },
+            { "skill": "llama-cpp", "project": "infrastructure" },
+            { "skill": "traefik", "project": "infrastructure" }
+          ],
+          "points": [
+            [5.975, 2.0249999999999986],
+            [5.475, 2.5249999999999986],
+            [2.2249999999999996, 2.5249999999999986],
+            [1.7249999999999996, 3.0249999999999986],
+            [-2.9, 3.0249999999999986]
+          ]
+        },
+        {
+          "net": "zone:infrastructure",
+          "kind": "link",
+          "links": [
+            { "skill": "docker", "project": "debian-host-audit" },
+            { "skill": "linux-administration", "project": "debian-host-audit" }
+          ],
+          "points": [
+            [6.975, 2.0249999999999986],
+            [6.975, 3.2749999999999986],
+            [4.725, 5.524999999999999],
+            [2.9749999999999996, 5.524999999999999],
+            [2.7249999999999996, 5.274999999999999],
+            [2.4749999999999996, 5.274999999999999],
+            [2.4749999999999996, 5.024999999999999],
+            [2.2249999999999996, 5.024999999999999],
+            [2.2249999999999996, 4.024999999999999],
+            [1.7249999999999996, 3.5249999999999986],
+            [-1.5250000000000004, 3.5249999999999986],
+            [-2.5250000000000004, 2.5249999999999986],
+            [-2.5250000000000004, 1.0249999999999986],
+            [-2.7750000000000004, 0.7749999999999986],
+            [-2.9, 0.7749999999999986]
           ]
         },
         {
@@ -1140,67 +1401,12 @@
           "kind": "link",
           "links": [{ "skill": "cuda", "project": "ncm" }],
           "points": [
-            [6.725, -0.22500000000000142],
-            [6.725, -6.225000000000001],
-            [6.475, -6.475000000000001],
-            [3.4749999999999996, -6.475000000000001],
-            [3.2249999999999996, -6.225000000000001],
-            [3.2249999999999996, -5.725000000000001],
-            [2.2249999999999996, -4.725000000000001],
-            [2.2249999999999996, -4.225000000000001],
-            [1.4749999999999996, -3.4750000000000014],
-            [0.9, -3.4750000000000014]
-          ]
-        },
-        {
-          "net": "zone:infrastructure",
-          "kind": "link",
-          "links": [
-            { "skill": "docker", "project": "dedale" },
-            { "skill": "minio", "project": "dedale" },
-            { "skill": "postgresql", "project": "dedale" },
-            { "skill": "rabbitmq", "project": "dedale" }
-          ],
-          "points": [
-            [6.725, -0.22500000000000142],
-            [6.725, -5.475000000000001],
-            [6.475, -5.725000000000001],
-            [6.475, -6.225000000000001],
-            [6.225, -6.475000000000001],
-            [3.7249999999999996, -6.475000000000001],
-            [3.4749999999999996, -6.225000000000001],
-            [3.4749999999999996, -5.725000000000001],
-            [2.4749999999999996, -4.725000000000001],
-            [2.4749999999999996, -3.9750000000000014],
-            [0.9749999999999996, -2.4750000000000014],
-            [-2.2750000000000004, -2.4750000000000014],
-            [-2.2750000000000004, -1.7250000000000014],
-            [-2.5250000000000004, -1.7250000000000014],
-            [-2.5250000000000004, -0.9750000000000014],
-            [-2.7750000000000004, -0.7250000000000014],
-            [-2.9, -0.7250000000000014]
-          ]
-        },
-        {
-          "net": "zone:infrastructure",
-          "kind": "link",
-          "links": [{ "skill": "docker", "project": "portfolio" }],
-          "points": [
-            [6.725, -0.22500000000000142],
-            [6.725, -5.475000000000001],
-            [6.975, -5.725000000000001],
-            [6.975, -6.225000000000001],
-            [6.725, -6.225000000000001],
-            [6.475, -6.475000000000001],
-            [4.475, -6.475000000000001],
-            [4.225, -6.725000000000001],
-            [3.7249999999999996, -6.725000000000001],
-            [3.4749999999999996, -6.475000000000001],
-            [-0.7750000000000004, -6.475000000000001],
-            [-2.5250000000000004, -4.725000000000001],
-            [-2.5250000000000004, -4.225000000000001],
-            [-2.7750000000000004, -3.9750000000000014],
-            [-2.9, -3.9750000000000014]
+            [7.475, 2.0249999999999986],
+            [7.475, -7.475000000000001],
+            [1.7249999999999996, -13.225000000000001],
+            [-2.2750000000000004, -13.225000000000001],
+            [-4.025, -11.475000000000001],
+            [-4.025, -4.7]
           ]
         },
         {
@@ -1208,11 +1414,16 @@
           "kind": "link",
           "links": [
             { "skill": "github-actions", "project": "augure" },
+            { "skill": "github-actions", "project": "debian-host-audit" },
+            { "skill": "github-actions", "project": "hephaistos3d" },
+            { "skill": "github-actions", "project": "infrastructure" },
             { "skill": "github-actions", "project": "portfolio" }
           ],
           "points": [
             [-9.525, -9.500000000000002],
-            [-9.525, -8.475000000000001],
+            [-9.525, -9.475000000000001],
+            [-10.025, -8.975000000000001],
+            [-10.025, -7.975000000000001],
             [-10.275, -7.725000000000001]
           ]
         },
@@ -1229,10 +1440,28 @@
         },
         {
           "net": "zone:tooling",
+          "kind": "link",
+          "links": [
+            { "skill": "prometheus", "project": "dedale" },
+            { "skill": "prometheus", "project": "infrastructure" }
+          ],
+          "points": [
+            [-9.700000000000001, -8.225000000000001],
+            [-9.775, -8.225000000000001],
+            [-10.275, -7.725000000000001]
+          ]
+        },
+        {
+          "net": "zone:tooling",
           "kind": "trunk",
           "links": [
             { "skill": "github-actions", "project": "augure" },
             { "skill": "grafana", "project": "augure" },
+            { "skill": "github-actions", "project": "debian-host-audit" },
+            { "skill": "prometheus", "project": "dedale" },
+            { "skill": "github-actions", "project": "hephaistos3d" },
+            { "skill": "github-actions", "project": "infrastructure" },
+            { "skill": "prometheus", "project": "infrastructure" },
             { "skill": "github-actions", "project": "portfolio" }
           ],
           "points": [
@@ -1244,11 +1473,24 @@
         {
           "net": "zone:tooling",
           "kind": "link",
-          "links": [{ "skill": "github-actions", "project": "portfolio" }],
+          "links": [{ "skill": "github-actions", "project": "debian-host-audit" }],
           "points": [
-            [-6.275, -5.975000000000001],
-            [-4.775, -4.475000000000001],
-            [-4.7, -4.475000000000001]
+            [-6.025, -5.975000000000001],
+            [-6.025, -2.4750000000000014],
+            [-4.525, -0.9750000000000014],
+            [-4.525, -0.9]
+          ]
+        },
+        {
+          "net": "zone:tooling",
+          "kind": "link",
+          "links": [{ "skill": "github-actions", "project": "hephaistos3d" }],
+          "points": [
+            [-6.025, -5.975000000000001],
+            [-3.0250000000000004, -5.975000000000001],
+            [-1.7750000000000004, -4.725000000000001],
+            [-1.7750000000000004, -4.225000000000001],
+            [-0.9, -4.225000000000001]
           ]
         },
         {
@@ -1259,15 +1501,58 @@
             { "skill": "grafana", "project": "augure" }
           ],
           "points": [
-            [-6.525, -5.975000000000001],
-            [-6.525, -0.7250000000000014],
-            [-6.025, -0.22500000000000142],
-            [-5.275, -0.22500000000000142],
-            [-5.025, -0.4750000000000014],
-            [-5.025, -1.4750000000000014],
-            [-4.275, -2.2250000000000014],
-            [-1.5250000000000004, -2.2250000000000014],
-            [-1.5250000000000004, -1.6]
+            [-6.025, -5.975000000000001],
+            [-5.025, -4.975000000000001],
+            [-5.025, 1.5249999999999986],
+            [-4.775, 1.7749999999999986],
+            [-2.0250000000000004, 1.7749999999999986],
+            [-1.7750000000000004, 1.5249999999999986],
+            [-1.6, 1.5249999999999986]
+          ]
+        },
+        {
+          "net": "zone:tooling",
+          "kind": "link",
+          "links": [
+            { "skill": "github-actions", "project": "infrastructure" },
+            { "skill": "prometheus", "project": "infrastructure" }
+          ],
+          "points": [
+            [-6.025, -5.975000000000001],
+            [-6.025, 0.7749999999999986],
+            [-6.275, 1.0249999999999986],
+            [-6.275, 1.5249999999999986],
+            [-4.775, 3.0249999999999986],
+            [-4.7, 3.0249999999999986]
+          ]
+        },
+        {
+          "net": "zone:tooling",
+          "kind": "link",
+          "links": [{ "skill": "github-actions", "project": "portfolio" }],
+          "points": [
+            [-7.275, -5.975000000000001],
+            [-5.775, -7.475000000000001],
+            [3.2249999999999996, -7.475000000000001],
+            [3.4749999999999996, -7.225000000000001],
+            [3.4749999999999996, -4.7]
+          ]
+        },
+        {
+          "net": "zone:tooling",
+          "kind": "link",
+          "links": [{ "skill": "prometheus", "project": "dedale" }],
+          "points": [
+            [-7.025, -5.975000000000001],
+            [-7.025, -8.975000000000001],
+            [-2.2750000000000004, -13.725000000000001],
+            [1.7249999999999996, -13.725000000000001],
+            [7.975, -7.475000000000001],
+            [7.975, -0.7250000000000014],
+            [7.725, -0.4750000000000014],
+            [4.975, -0.4750000000000014],
+            [4.725, -0.22500000000000142],
+            [4.7, -0.22500000000000142]
           ]
         },
         {
@@ -1275,12 +1560,27 @@
           "kind": "link",
           "links": [{ "skill": "api-platform", "project": "askor" }],
           "points": [
-            [-11.600000000000001, -3.4750000000000014],
-            [-11.525, -3.4750000000000014],
-            [-11.025, -2.9750000000000014],
-            [-8.775, -2.9750000000000014],
-            [-7.775, -1.9750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-11.775, -1.7000000000000008],
+            [-11.775, -1.4750000000000014],
+            [-11.275, -0.9750000000000014],
+            [-11.275, -0.22500000000000142],
+            [-9.025, -0.22500000000000142],
+            [-7.775, 1.0249999999999986],
+            [-7.775, 1.2749999999999986]
+          ]
+        },
+        {
+          "net": "zone:framework",
+          "kind": "link",
+          "links": [{ "skill": "fastapi", "project": "hephaistos3d" }],
+          "points": [
+            [-10.275, -1.7000000000000008],
+            [-10.275, -1.4750000000000014],
+            [-9.775, -0.9750000000000014],
+            [-9.775, -0.22500000000000142],
+            [-9.025, -0.22500000000000142],
+            [-7.775, 1.0249999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1288,12 +1588,10 @@
           "kind": "link",
           "links": [{ "skill": "highcharts", "project": "askor" }],
           "points": [
-            [-10.200000000000003, -3.4750000000000014],
-            [-10.025, -3.4750000000000014],
-            [-9.525, -2.9750000000000014],
-            [-8.775, -2.9750000000000014],
-            [-7.775, -1.9750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-9.025, -1.7000000000000008],
+            [-9.025, -1.4750000000000014],
+            [-7.775, -0.22500000000000142],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1301,10 +1599,12 @@
           "kind": "link",
           "links": [{ "skill": "mercure", "project": "askor" }],
           "points": [
-            [-9.025, -3.4000000000000004],
-            [-9.025, -3.2250000000000014],
-            [-7.775, -1.9750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-11.600000000000001, -0.4750000000000014],
+            [-11.525, -0.4750000000000014],
+            [-11.025, 0.02499999999999858],
+            [-8.775, 0.02499999999999858],
+            [-7.775, 1.0249999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1316,11 +1616,12 @@
             { "skill": "nextjs", "project": "portfolio" }
           ],
           "points": [
-            [-11.600000000000001, -2.2250000000000014],
-            [-11.525, -2.2250000000000014],
-            [-11.025, -1.7250000000000014],
-            [-8.525, -1.7250000000000014],
-            [-7.775, -0.9750000000000014]
+            [-10.200000000000003, -0.4750000000000014],
+            [-10.025, -0.4750000000000014],
+            [-9.525, 0.02499999999999858],
+            [-8.775, 0.02499999999999858],
+            [-7.775, 1.0249999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1331,11 +1632,10 @@
             { "skill": "nodejs", "project": "dedale" }
           ],
           "points": [
-            [-10.200000000000003, -2.2250000000000014],
-            [-10.025, -2.2250000000000014],
-            [-9.525, -1.7250000000000014],
-            [-8.525, -1.7250000000000014],
-            [-7.775, -0.9750000000000014]
+            [-9.025, -0.3000000000000011],
+            [-9.025, -0.22500000000000142],
+            [-7.775, 1.0249999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1343,22 +1643,35 @@
           "kind": "link",
           "links": [{ "skill": "prisma", "project": "augure" }],
           "points": [
-            [-9.025, -2.000000000000001],
-            [-9.025, -1.9750000000000014],
-            [-8.775, -1.9750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-11.600000000000001, 1.0249999999999986],
+            [-11.525, 1.0249999999999986],
+            [-11.275, 1.2749999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
           "net": "zone:framework",
           "kind": "link",
-          "links": [{ "skill": "pydantic", "project": "augure" }],
+          "links": [
+            { "skill": "pydantic", "project": "augure" },
+            { "skill": "pydantic", "project": "hephaistos3d" }
+          ],
           "points": [
-            [-11.600000000000001, -0.7250000000000014],
-            [-11.525, -0.7250000000000014],
-            [-11.275, -0.4750000000000014],
-            [-8.275, -0.4750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-10.200000000000003, 1.0249999999999986],
+            [-10.025, 1.0249999999999986],
+            [-9.775, 1.2749999999999986],
+            [-7.775, 1.2749999999999986]
+          ]
+        },
+        {
+          "net": "zone:framework",
+          "kind": "link",
+          "links": [{ "skill": "pytorch", "project": "hephaistos3d" }],
+          "points": [
+            [-8.800000000000002, 1.0249999999999986],
+            [-8.775, 1.0249999999999986],
+            [-8.525, 1.2749999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1370,11 +1683,10 @@
             { "skill": "react", "project": "portfolio" }
           ],
           "points": [
-            [-10.200000000000003, -0.7250000000000014],
-            [-10.025, -0.7250000000000014],
-            [-9.775, -0.4750000000000014],
-            [-8.275, -0.4750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-11.600000000000001, 1.7749999999999986],
+            [-11.525, 1.7749999999999986],
+            [-11.025, 1.2749999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1385,8 +1697,10 @@
             { "skill": "react-flow", "project": "askor" }
           ],
           "points": [
-            [-8.800000000000002, -0.9750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-10.200000000000003, 1.7749999999999986],
+            [-10.025, 1.7749999999999986],
+            [-9.525, 1.2749999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1394,11 +1708,10 @@
           "kind": "link",
           "links": [{ "skill": "symfony", "project": "askor" }],
           "points": [
-            [-11.600000000000001, 0.02499999999999858],
-            [-11.525, 0.02499999999999858],
-            [-11.025, -0.4750000000000014],
-            [-8.275, -0.4750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-8.800000000000002, 1.7749999999999986],
+            [-8.775, 1.7749999999999986],
+            [-8.275, 1.2749999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1406,11 +1719,36 @@
           "kind": "link",
           "links": [{ "skill": "tensorflow", "project": "augure" }],
           "points": [
-            [-10.200000000000003, 0.02499999999999858],
-            [-10.025, 0.02499999999999858],
-            [-9.525, -0.4750000000000014],
-            [-8.275, -0.4750000000000014],
-            [-7.775, -0.9750000000000014]
+            [-11.600000000000001, 3.0249999999999986],
+            [-11.525, 3.0249999999999986],
+            [-11.025, 2.5249999999999986],
+            [-8.775, 2.5249999999999986],
+            [-7.775, 1.5249999999999986],
+            [-7.775, 1.2749999999999986]
+          ]
+        },
+        {
+          "net": "zone:framework",
+          "kind": "link",
+          "links": [{ "skill": "threejs", "project": "portfolio" }],
+          "points": [
+            [-10.200000000000003, 3.0249999999999986],
+            [-10.025, 3.0249999999999986],
+            [-9.525, 2.5249999999999986],
+            [-8.775, 2.5249999999999986],
+            [-7.775, 1.5249999999999986],
+            [-7.775, 1.2749999999999986]
+          ]
+        },
+        {
+          "net": "zone:framework",
+          "kind": "link",
+          "links": [{ "skill": "websocket", "project": "augure" }],
+          "points": [
+            [-9.025, 2.999999999999999],
+            [-9.025, 2.7749999999999986],
+            [-7.775, 1.5249999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1418,9 +1756,13 @@
           "kind": "link",
           "links": [{ "skill": "xgboost", "project": "augure" }],
           "points": [
-            [-8.800000000000002, 0.02499999999999858],
-            [-8.775, 0.02499999999999858],
-            [-7.775, -0.9750000000000014]
+            [-11.775, 4.3999999999999995],
+            [-11.775, 4.274999999999999],
+            [-11.275, 3.7749999999999986],
+            [-11.275, 2.7749999999999986],
+            [-9.025, 2.7749999999999986],
+            [-7.775, 1.5249999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1428,10 +1770,10 @@
           "kind": "link",
           "links": [{ "skill": "zustand", "project": "askor" }],
           "points": [
-            [-11.600000000000001, 1.5249999999999986],
-            [-9.275, 1.5249999999999986],
-            [-7.775, 0.02499999999999858],
-            [-7.775, -0.9750000000000014]
+            [-10.200000000000003, 4.524999999999999],
+            [-9.275, 4.524999999999999],
+            [-7.775, 3.0249999999999986],
+            [-7.775, 1.2749999999999986]
           ]
         },
         {
@@ -1444,6 +1786,7 @@
             { "skill": "react", "project": "augure" },
             { "skill": "react-flow", "project": "augure" },
             { "skill": "tensorflow", "project": "augure" },
+            { "skill": "websocket", "project": "augure" },
             { "skill": "xgboost", "project": "augure" },
             { "skill": "api-platform", "project": "askor" },
             { "skill": "highcharts", "project": "askor" },
@@ -1454,39 +1797,17 @@
             { "skill": "zustand", "project": "askor" },
             { "skill": "nextjs", "project": "dedale" },
             { "skill": "nodejs", "project": "dedale" },
+            { "skill": "fastapi", "project": "hephaistos3d" },
             { "skill": "nextjs", "project": "hephaistos3d" },
+            { "skill": "pydantic", "project": "hephaistos3d" },
+            { "skill": "pytorch", "project": "hephaistos3d" },
             { "skill": "nextjs", "project": "portfolio" },
-            { "skill": "react", "project": "portfolio" }
+            { "skill": "react", "project": "portfolio" },
+            { "skill": "threejs", "project": "portfolio" }
           ],
           "points": [
-            [-7.775, -0.9750000000000014],
-            [-6.025, -0.9750000000000014]
-          ]
-        },
-        {
-          "net": "zone:framework",
-          "kind": "link",
-          "links": [
-            { "skill": "nextjs", "project": "dedale" },
-            { "skill": "nodejs", "project": "dedale" }
-          ],
-          "points": [
-            [-6.025, -0.9750000000000014],
-            [-5.775, -0.7250000000000014],
-            [-4.7, -0.7250000000000014]
-          ]
-        },
-        {
-          "net": "zone:framework",
-          "kind": "link",
-          "links": [
-            { "skill": "nextjs", "project": "portfolio" },
-            { "skill": "react", "project": "portfolio" }
-          ],
-          "points": [
-            [-6.275, -0.9750000000000014],
-            [-4.525, -2.7250000000000014],
-            [-4.525, -2.9]
+            [-7.775, 1.2749999999999986],
+            [-6.025, 1.2749999999999986]
           ]
         },
         {
@@ -1499,28 +1820,50 @@
             { "skill": "react", "project": "augure" },
             { "skill": "react-flow", "project": "augure" },
             { "skill": "tensorflow", "project": "augure" },
+            { "skill": "websocket", "project": "augure" },
             { "skill": "xgboost", "project": "augure" }
           ],
           "points": [
-            [-6.025, -0.9750000000000014],
-            [-5.775, -1.2250000000000014],
-            [-1.6, -1.2250000000000014]
+            [-6.025, 1.2749999999999986],
+            [-1.6, 1.2749999999999986]
           ]
         },
         {
           "net": "zone:framework",
           "kind": "link",
-          "links": [{ "skill": "nextjs", "project": "hephaistos3d" }],
+          "links": [
+            { "skill": "fastapi", "project": "hephaistos3d" },
+            { "skill": "nextjs", "project": "hephaistos3d" },
+            { "skill": "pydantic", "project": "hephaistos3d" },
+            { "skill": "pytorch", "project": "hephaistos3d" }
+          ],
           "points": [
-            [-7.775, -0.9750000000000014],
-            [-7.775, 0.5249999999999986],
-            [-10.525, 3.2749999999999986],
-            [-10.525, 6.024999999999999],
-            [10.475, 6.024999999999999],
-            [10.475, 4.024999999999999],
-            [7.475, 4.024999999999999],
-            [4.475, 1.0249999999999986],
-            [4.475, 0.9]
+            [-6.525, 1.2749999999999986],
+            [-6.525, -6.225000000000001],
+            [-6.275, -6.475000000000001],
+            [2.9749999999999996, -6.475000000000001],
+            [3.2249999999999996, -6.225000000000001],
+            [3.2249999999999996, -5.725000000000001],
+            [2.2249999999999996, -4.725000000000001],
+            [2.2249999999999996, -4.225000000000001],
+            [1.7249999999999996, -3.7250000000000014],
+            [0.9, -3.7250000000000014]
+          ]
+        },
+        {
+          "net": "zone:framework",
+          "kind": "link",
+          "links": [
+            { "skill": "nextjs", "project": "dedale" },
+            { "skill": "nodejs", "project": "dedale" }
+          ],
+          "points": [
+            [-6.025, 1.2749999999999986],
+            [-5.025, 2.2749999999999986],
+            [2.7249999999999996, 2.2749999999999986],
+            [2.7249999999999996, 1.2749999999999986],
+            [2.9749999999999996, 1.0249999999999986],
+            [2.9749999999999996, 0.9]
           ]
         },
         {
@@ -1536,11 +1879,37 @@
             { "skill": "zustand", "project": "askor" }
           ],
           "points": [
-            [-7.025, -0.9750000000000014],
-            [-7.025, -8.475000000000001],
-            [-2.2750000000000004, -13.225000000000001],
-            [1.7249999999999996, -13.225000000000001],
-            [3.9749999999999996, -10.975000000000001],
+            [-6.025, 1.2749999999999986],
+            [-5.025, 2.2749999999999986],
+            [-3.0250000000000004, 2.2749999999999986],
+            [-2.7750000000000004, 2.0249999999999986],
+            [-2.2750000000000004, 2.0249999999999986],
+            [-2.0250000000000004, 2.2749999999999986],
+            [0.7249999999999996, 2.2749999999999986],
+            [1.2249999999999996, 2.7749999999999986],
+            [1.2249999999999996, 3.2749999999999986],
+            [2.9, 3.2749999999999986]
+          ]
+        },
+        {
+          "net": "zone:framework",
+          "kind": "link",
+          "links": [
+            { "skill": "nextjs", "project": "portfolio" },
+            { "skill": "react", "project": "portfolio" },
+            { "skill": "threejs", "project": "portfolio" }
+          ],
+          "points": [
+            [-6.775, 1.2749999999999986],
+            [-6.775, -5.225000000000001],
+            [-6.275, -5.725000000000001],
+            [-6.275, -6.225000000000001],
+            [-6.025, -6.475000000000001],
+            [-3.7750000000000004, -6.475000000000001],
+            [-3.5250000000000004, -6.225000000000001],
+            [3.7249999999999996, -6.225000000000001],
+            [3.7249999999999996, -5.725000000000001],
+            [3.9749999999999996, -5.475000000000001],
             [3.9749999999999996, -4.7]
           ]
         },
@@ -1560,9 +1929,10 @@
           "kind": "link",
           "links": [
             { "skill": "python", "project": "augure" },
-            { "skill": "python", "project": "askor" },
+            { "skill": "python", "project": "debian-host-audit" },
             { "skill": "python", "project": "dedale" },
             { "skill": "python", "project": "hephaistos3d" },
+            { "skill": "python", "project": "infrastructure" },
             { "skill": "python", "project": "ncm" }
           ],
           "points": [
@@ -1592,11 +1962,12 @@
             { "skill": "python", "project": "augure" },
             { "skill": "typescript", "project": "augure" },
             { "skill": "php", "project": "askor" },
-            { "skill": "python", "project": "askor" },
+            { "skill": "python", "project": "debian-host-audit" },
             { "skill": "python", "project": "dedale" },
             { "skill": "typescript", "project": "dedale" },
             { "skill": "python", "project": "hephaistos3d" },
             { "skill": "typescript", "project": "hephaistos3d" },
+            { "skill": "python", "project": "infrastructure" },
             { "skill": "python", "project": "ncm" },
             { "skill": "typescript", "project": "portfolio" }
           ],
@@ -1609,10 +1980,7 @@
         {
           "net": "zone:language",
           "kind": "link",
-          "links": [
-            { "skill": "php", "project": "askor" },
-            { "skill": "python", "project": "askor" }
-          ],
+          "links": [{ "skill": "typescript", "project": "portfolio" }],
           "points": [
             [6.225, -5.975000000000001],
             [4.725, -4.475000000000001],
@@ -1622,7 +1990,10 @@
         {
           "net": "zone:language",
           "kind": "link",
-          "links": [{ "skill": "python", "project": "ncm" }],
+          "links": [
+            { "skill": "python", "project": "hephaistos3d" },
+            { "skill": "typescript", "project": "hephaistos3d" }
+          ],
           "points": [
             [5.975, -5.975000000000001],
             [2.9749999999999996, -5.975000000000001],
@@ -1636,14 +2007,16 @@
           "net": "zone:language",
           "kind": "link",
           "links": [
-            { "skill": "python", "project": "hephaistos3d" },
-            { "skill": "typescript", "project": "hephaistos3d" }
+            { "skill": "python", "project": "dedale" },
+            { "skill": "typescript", "project": "dedale" }
           ],
           "points": [
-            [6.225, -5.975000000000001],
-            [6.225, 0.02499999999999858],
-            [5.975, 0.2749999999999986],
-            [4.7, 0.2749999999999986]
+            [6.475, -5.975000000000001],
+            [6.475, -1.2250000000000014],
+            [6.225, -0.9750000000000014],
+            [4.975, -0.9750000000000014],
+            [4.725, -0.7250000000000014],
+            [4.7, -0.7250000000000014]
           ]
         },
         {
@@ -1654,167 +2027,291 @@
             { "skill": "typescript", "project": "augure" }
           ],
           "points": [
+            [6.475, -5.975000000000001],
+            [6.475, 3.2749999999999986],
+            [4.725, 5.024999999999999],
+            [2.7249999999999996, 5.024999999999999],
+            [2.4749999999999996, 4.774999999999999],
+            [2.4749999999999996, 1.7749999999999986],
+            [1.7249999999999996, 1.0249999999999986],
+            [1.6, 1.0249999999999986]
+          ]
+        },
+        {
+          "net": "zone:language",
+          "kind": "link",
+          "links": [{ "skill": "python", "project": "ncm" }],
+          "points": [
             [5.975, -5.975000000000001],
-            [5.975, -3.7250000000000014],
-            [4.725, -2.4750000000000014],
-            [2.7249999999999996, -2.4750000000000014],
-            [1.7249999999999996, -1.4750000000000014],
-            [1.6, -1.4750000000000014]
+            [4.975, -6.975000000000001],
+            [-3.0250000000000004, -6.975000000000001],
+            [-3.2750000000000004, -6.725000000000001],
+            [-3.2750000000000004, -4.7]
           ]
         },
         {
           "net": "zone:language",
           "kind": "link",
-          "links": [{ "skill": "typescript", "project": "portfolio" }],
+          "links": [{ "skill": "php", "project": "askor" }],
           "points": [
-            [7.975, -5.975000000000001],
-            [6.475, -7.475000000000001],
-            [-0.27500000000000036, -7.475000000000001],
-            [-3.0250000000000004, -4.725000000000001],
-            [-3.0250000000000004, -4.7]
+            [6.475, -5.975000000000001],
+            [6.475, 1.5249999999999986],
+            [6.225, 1.7749999999999986],
+            [6.225, 2.2749999999999986],
+            [4.725, 3.7749999999999986],
+            [4.7, 3.7749999999999986]
           ]
         },
         {
           "net": "zone:language",
           "kind": "link",
-          "links": [
-            { "skill": "python", "project": "dedale" },
-            { "skill": "typescript", "project": "dedale" }
-          ],
+          "links": [{ "skill": "python", "project": "debian-host-audit" }],
           "points": [
-            [7.975, -5.975000000000001],
-            [6.225, -7.725000000000001],
-            [0.7249999999999996, -7.725000000000001],
+            [5.975, -5.975000000000001],
+            [5.225, -6.725000000000001],
+            [3.2249999999999996, -6.725000000000001],
+            [2.9749999999999996, -6.975000000000001],
+            [0.47499999999999964, -6.975000000000001],
             [0.22499999999999964, -7.225000000000001],
-            [-5.775, -7.225000000000001],
-            [-6.775, -6.225000000000001],
-            [-6.775, -5.725000000000001],
-            [-7.275, -5.725000000000001],
-            [-7.525, -5.475000000000001],
-            [-7.525, -0.7250000000000014],
-            [-6.525, 0.2749999999999986],
-            [-4.7, 0.2749999999999986]
+            [-0.27500000000000036, -7.225000000000001],
+            [-0.5250000000000004, -6.975000000000001],
+            [-3.5250000000000004, -6.975000000000001],
+            [-3.7750000000000004, -6.725000000000001],
+            [-4.275, -6.725000000000001],
+            [-4.275, -5.725000000000001],
+            [-3.7750000000000004, -5.725000000000001],
+            [-3.0250000000000004, -4.975000000000001],
+            [-2.7750000000000004, -4.975000000000001],
+            [-2.5250000000000004, -4.725000000000001],
+            [-2.5250000000000004, -1.9750000000000014],
+            [-3.5250000000000004, -0.9750000000000014],
+            [-3.5250000000000004, -0.9]
+          ]
+        },
+        {
+          "net": "zone:language",
+          "kind": "link",
+          "links": [{ "skill": "python", "project": "infrastructure" }],
+          "points": [
+            [9.225, -6.725000000000001],
+            [1.7249999999999996, -14.225000000000001],
+            [-2.2750000000000004, -14.225000000000001],
+            [-7.525, -8.975000000000001],
+            [-7.525, -0.9750000000000014],
+            [-7.275, -0.7250000000000014],
+            [-7.275, 1.5249999999999986],
+            [-5.275, 3.5249999999999986],
+            [-4.7, 3.5249999999999986]
           ]
         }
       ],
       "vias": [
         {
-          "at": [-1.2750000000000004, -1.9750000000000014],
-          "net": "zone:practice",
-          "crosses": "experience:askor"
+          "at": [1.4749999999999996, 4.274999999999999],
+          "net": "experience:askor",
+          "crosses": "experience:augure"
         },
         {
-          "at": [-3.0250000000000004, -1.2250000000000014],
+          "at": [-1.5250000000000004, -4.225000000000001],
           "net": "zone:practice",
-          "crosses": "zone:framework"
+          "crosses": "zone:tooling"
         },
-        { "at": [7.225, -5.975000000000001], "net": "zone:practice", "crosses": "zone:language" },
         {
-          "at": [7.225, -0.22500000000000142],
+          "at": [1.2249999999999996, -3.9750000000000014],
+          "net": "zone:practice",
+          "crosses": "zone:language"
+        },
+        { "at": [6.975, -5.975000000000001], "net": "zone:practice", "crosses": "zone:language" },
+        {
+          "at": [6.725, 2.0249999999999986],
           "net": "zone:practice",
           "crosses": "zone:infrastructure"
         },
+        { "at": [6.475, 2.7749999999999986], "net": "zone:practice", "crosses": "zone:language" },
         {
-          "at": [6.725, -5.975000000000001],
+          "at": [5.225, -0.9750000000000014],
           "net": "zone:infrastructure",
           "crosses": "zone:language"
         },
         {
-          "at": [3.2249999999999996, -5.975000000000001],
-          "net": "zone:infrastructure",
-          "crosses": "zone:language"
-        },
-        {
-          "at": [2.2249999999999996, -4.475000000000001],
+          "at": [1.2249999999999996, -2.9750000000000014],
           "net": "zone:infrastructure",
           "crosses": "zone:practice"
         },
         {
-          "at": [6.475, -5.975000000000001],
+          "at": [2.4749999999999996, 2.5249999999999986],
           "net": "zone:infrastructure",
           "crosses": "zone:language"
         },
         {
-          "at": [3.4749999999999996, -5.975000000000001],
+          "at": [1.4749999999999996, 3.0249999999999986],
           "net": "zone:infrastructure",
-          "crosses": "zone:language"
+          "crosses": "experience:augure"
         },
         {
-          "at": [2.4749999999999996, -4.475000000000001],
+          "at": [2.2249999999999996, 4.274999999999999],
           "net": "zone:infrastructure",
-          "crosses": "zone:practice"
+          "crosses": "experience:askor"
         },
         {
-          "at": [-1.2750000000000004, -2.4750000000000014],
+          "at": [1.4749999999999996, 3.5249999999999986],
           "net": "zone:infrastructure",
-          "crosses": "zone:practice"
+          "crosses": "experience:augure"
         },
         {
-          "at": [-2.2750000000000004, -2.2250000000000014],
+          "at": [-2.5250000000000004, 2.2749999999999986],
+          "net": "zone:infrastructure",
+          "crosses": "zone:framework"
+        },
+        {
+          "at": [-2.5250000000000004, 1.7749999999999986],
           "net": "zone:infrastructure",
           "crosses": "zone:tooling"
         },
         {
-          "at": [-2.5250000000000004, -1.2250000000000014],
+          "at": [-2.5250000000000004, 1.2749999999999986],
           "net": "zone:infrastructure",
           "crosses": "zone:framework"
         },
         {
-          "at": [6.975, -5.975000000000001],
+          "at": [7.475, -5.975000000000001],
           "net": "zone:infrastructure",
           "crosses": "zone:language"
         },
         {
-          "at": [3.9749999999999996, -6.725000000000001],
+          "at": [-4.025, -7.475000000000001],
+          "net": "zone:infrastructure",
+          "crosses": "zone:tooling"
+        },
+        {
+          "at": [-4.025, -6.475000000000001],
           "net": "zone:infrastructure",
           "crosses": "zone:framework"
         },
+        {
+          "at": [-4.025, -5.975000000000001],
+          "net": "zone:infrastructure",
+          "crosses": "zone:tooling"
+        },
+        {
+          "at": [-1.7750000000000004, -4.475000000000001],
+          "net": "zone:tooling",
+          "crosses": "zone:practice"
+        },
+        {
+          "at": [-1.2750000000000004, -4.225000000000001],
+          "net": "zone:tooling",
+          "crosses": "zone:practice"
+        },
+        { "at": [-5.025, 1.2749999999999986], "net": "zone:tooling", "crosses": "zone:framework" },
+        { "at": [-6.275, 1.2749999999999986], "net": "zone:tooling", "crosses": "zone:framework" },
+        {
+          "at": [-0.025000000000000355, -7.475000000000001],
+          "net": "zone:tooling",
+          "crosses": "zone:practice"
+        },
+        {
+          "at": [3.4749999999999996, -6.975000000000001],
+          "net": "zone:tooling",
+          "crosses": "zone:language"
+        },
+        {
+          "at": [3.4749999999999996, -5.975000000000001],
+          "net": "zone:tooling",
+          "crosses": "zone:language"
+        },
+        { "at": [7.975, -5.975000000000001], "net": "zone:tooling", "crosses": "zone:language" },
+        {
+          "at": [7.475, -0.4750000000000014],
+          "net": "zone:tooling",
+          "crosses": "zone:infrastructure"
+        },
+        { "at": [6.975, -0.4750000000000014], "net": "zone:tooling", "crosses": "zone:practice" },
+        { "at": [6.475, -0.4750000000000014], "net": "zone:tooling", "crosses": "zone:language" },
+        {
+          "at": [5.975, -0.4750000000000014],
+          "net": "zone:tooling",
+          "crosses": "zone:infrastructure"
+        },
+        {
+          "at": [5.225, -0.4750000000000014],
+          "net": "zone:tooling",
+          "crosses": "zone:infrastructure"
+        },
+        { "at": [-6.525, -5.975000000000001], "net": "zone:framework", "crosses": "zone:tooling" },
         {
           "at": [-0.025000000000000355, -6.475000000000001],
-          "net": "zone:infrastructure",
-          "crosses": "zone:practice"
-        },
-        {
-          "at": [-2.5250000000000004, -4.475000000000001],
-          "net": "zone:infrastructure",
-          "crosses": "zone:practice"
-        },
-        { "at": [-6.525, -0.9750000000000014], "net": "zone:tooling", "crosses": "zone:framework" },
-        { "at": [-5.025, -0.7250000000000014], "net": "zone:tooling", "crosses": "zone:framework" },
-        { "at": [-5.025, -1.2250000000000014], "net": "zone:tooling", "crosses": "zone:framework" },
-        {
-          "at": [-2.5250000000000004, -2.2250000000000014],
-          "net": "zone:tooling",
-          "crosses": "zone:practice"
-        },
-        {
-          "at": [-1.5250000000000004, -1.9750000000000014],
-          "net": "zone:tooling",
-          "crosses": "experience:askor"
-        },
-        {
-          "at": [-2.2750000000000004, -1.2250000000000014],
           "net": "zone:framework",
-          "crosses": "experience:askor"
+          "crosses": "zone:practice"
         },
-        { "at": [-7.025, -5.975000000000001], "net": "zone:framework", "crosses": "zone:tooling" },
         {
-          "at": [3.9749999999999996, -7.475000000000001],
+          "at": [3.2249999999999996, -5.975000000000001],
           "net": "zone:framework",
           "crosses": "zone:language"
         },
         {
-          "at": [3.9749999999999996, -6.975000000000001],
+          "at": [2.2249999999999996, -4.475000000000001],
           "net": "zone:framework",
           "crosses": "zone:practice"
         },
         {
-          "at": [3.9749999999999996, -6.475000000000001],
+          "at": [1.2249999999999996, -3.7250000000000014],
+          "net": "zone:framework",
+          "crosses": "zone:practice"
+        },
+        {
+          "at": [1.4749999999999996, 2.2749999999999986],
+          "net": "zone:framework",
+          "crosses": "experience:augure"
+        },
+        {
+          "at": [2.4749999999999996, 2.2749999999999986],
+          "net": "zone:framework",
+          "crosses": "zone:language"
+        },
+        {
+          "at": [2.7249999999999996, 2.0249999999999986],
           "net": "zone:framework",
           "crosses": "zone:infrastructure"
         },
         {
-          "at": [3.9749999999999996, -5.975000000000001],
+          "at": [-2.5250000000000004, 2.0249999999999986],
+          "net": "zone:framework",
+          "crosses": "zone:infrastructure"
+        },
+        {
+          "at": [1.2249999999999996, 3.0249999999999986],
+          "net": "zone:framework",
+          "crosses": "zone:infrastructure"
+        },
+        {
+          "at": [1.4749999999999996, 3.2749999999999986],
+          "net": "zone:framework",
+          "crosses": "experience:augure"
+        },
+        {
+          "at": [2.4749999999999996, 3.2749999999999986],
+          "net": "zone:framework",
+          "crosses": "zone:language"
+        },
+        { "at": [-6.275, -5.975000000000001], "net": "zone:framework", "crosses": "zone:tooling" },
+        {
+          "at": [-3.2750000000000004, -6.225000000000001],
+          "net": "zone:framework",
+          "crosses": "zone:language"
+        },
+        {
+          "at": [-0.025000000000000355, -6.225000000000001],
+          "net": "zone:framework",
+          "crosses": "zone:practice"
+        },
+        {
+          "at": [3.4749999999999996, -6.225000000000001],
+          "net": "zone:framework",
+          "crosses": "zone:tooling"
+        },
+        {
+          "at": [3.7249999999999996, -5.975000000000001],
           "net": "zone:framework",
           "crosses": "zone:language"
         },
@@ -1824,523 +2321,494 @@
           "crosses": "zone:practice"
         },
         {
-          "at": [6.225, -0.22500000000000142],
+          "at": [5.975, -0.9750000000000014],
           "net": "zone:language",
           "crosses": "zone:infrastructure"
         },
         {
-          "at": [4.475, -2.4750000000000014],
+          "at": [6.475, 2.0249999999999986],
           "net": "zone:language",
           "crosses": "zone:infrastructure"
         },
         {
-          "at": [-0.025000000000000355, -7.475000000000001],
+          "at": [2.4749999999999996, 4.274999999999999],
+          "net": "zone:language",
+          "crosses": "experience:askor"
+        },
+        {
+          "at": [2.4749999999999996, 2.0249999999999986],
+          "net": "zone:language",
+          "crosses": "zone:infrastructure"
+        },
+        {
+          "at": [-0.025000000000000355, -6.975000000000001],
           "net": "zone:language",
           "crosses": "zone:practice"
         },
         {
-          "at": [3.9749999999999996, -7.725000000000001],
+          "at": [-3.2750000000000004, -6.475000000000001],
           "net": "zone:language",
           "crosses": "zone:framework"
+        },
+        {
+          "at": [-3.2750000000000004, -5.975000000000001],
+          "net": "zone:language",
+          "crosses": "zone:tooling"
+        },
+        {
+          "at": [6.225, 2.0249999999999986],
+          "net": "zone:language",
+          "crosses": "zone:infrastructure"
+        },
+        {
+          "at": [3.4749999999999996, -6.725000000000001],
+          "net": "zone:language",
+          "crosses": "zone:tooling"
         },
         {
           "at": [-0.025000000000000355, -7.225000000000001],
           "net": "zone:language",
           "crosses": "zone:practice"
         },
-        { "at": [-6.775, -5.975000000000001], "net": "zone:language", "crosses": "zone:tooling" },
-        { "at": [-7.025, -5.725000000000001], "net": "zone:language", "crosses": "zone:framework" },
-        { "at": [-7.525, -0.9750000000000014], "net": "zone:language", "crosses": "zone:framework" }
+        {
+          "at": [-4.025, -6.725000000000001],
+          "net": "zone:language",
+          "crosses": "zone:infrastructure"
+        },
+        { "at": [-4.275, -6.475000000000001], "net": "zone:language", "crosses": "zone:framework" },
+        { "at": [-4.275, -5.975000000000001], "net": "zone:language", "crosses": "zone:tooling" },
+        {
+          "at": [-4.025, -5.725000000000001],
+          "net": "zone:language",
+          "crosses": "zone:infrastructure"
+        },
+        {
+          "at": [-2.5250000000000004, -4.475000000000001],
+          "net": "zone:language",
+          "crosses": "zone:practice"
+        },
+        { "at": [-7.525, -5.975000000000001], "net": "zone:language", "crosses": "zone:tooling" },
+        { "at": [-7.275, 1.2749999999999986], "net": "zone:language", "crosses": "zone:framework" }
       ],
       "unrouted": [],
       "unroutedBusLinks": []
     },
     "passives": [
-      { "kind": "capacitor", "ref": "C1", "center": [4.725, -13.350000000000001], "rotated": true },
-      { "kind": "resistor", "ref": "R1", "center": [-8.65, -7.225000000000001], "rotated": false },
-      { "kind": "capacitor", "ref": "C2", "center": [-4.4, 1.7749999999999986], "rotated": false },
       {
         "kind": "capacitor",
-        "ref": "C3",
-        "center": [-13.15, -14.225000000000001],
+        "ref": "C1",
+        "center": [-2.9000000000000004, -11.475000000000001],
         "rotated": false
       },
-      { "kind": "resistor", "ref": "R2", "center": [10.475, -6.600000000000001], "rotated": true },
-      { "kind": "resistor", "ref": "R3", "center": [11.975, -5.100000000000001], "rotated": true },
-      { "kind": "capacitor", "ref": "C4", "center": [9.225, -4.350000000000001], "rotated": true },
+      { "kind": "capacitor", "ref": "C2", "center": [11.225, 4.649999999999999], "rotated": true },
       {
         "kind": "resistor",
-        "ref": "R4",
-        "center": [-13.15, -13.225000000000001],
-        "rotated": false
+        "ref": "R1",
+        "center": [-11.525, -14.600000000000001],
+        "rotated": true
       },
-      { "kind": "capacitor", "ref": "C5", "center": [12.6, 3.7749999999999986], "rotated": false },
-      { "kind": "capacitor", "ref": "C6", "center": [-7.65, -7.975000000000001], "rotated": false },
+      { "kind": "capacitor", "ref": "C3", "center": [12.6, 9.774999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R2", "center": [11.725, -5.350000000000001], "rotated": true },
+      { "kind": "capacitor", "ref": "C4", "center": [6.725, 6.399999999999999], "rotated": true },
+      { "kind": "resistor", "ref": "R3", "center": [-12.775, 8.649999999999999], "rotated": true },
+      { "kind": "resistor", "ref": "R4", "center": [-5.9, -11.475000000000001], "rotated": false },
+      { "kind": "resistor", "ref": "R5", "center": [6.6, 9.274999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R6", "center": [-6.025, -13.850000000000001], "rotated": true },
+      { "kind": "capacitor", "ref": "C5", "center": [4.35, -14.725000000000001], "rotated": false },
+      { "kind": "capacitor", "ref": "C6", "center": [-9.4, 5.024999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R7", "center": [-12.525, 6.649999999999999], "rotated": true },
+      { "kind": "resistor", "ref": "R8", "center": [12.35, -11.975000000000001], "rotated": false },
+      { "kind": "capacitor", "ref": "C7", "center": [13.35, 8.774999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R9", "center": [5.6, -13.475000000000001], "rotated": false },
+      {
+        "kind": "resistor",
+        "ref": "R10",
+        "center": [-13.025, -8.350000000000001],
+        "rotated": true
+      },
       {
         "kind": "capacitor",
-        "ref": "C7",
-        "center": [12.85, -1.4750000000000014],
-        "rotated": false
+        "ref": "C8",
+        "center": [12.725, -10.350000000000001],
+        "rotated": true
       },
-      { "kind": "capacitor", "ref": "C8", "center": [7.1, -10.475000000000001], "rotated": false },
       {
-        "kind": "capacitor",
-        "ref": "C9",
-        "center": [1.3499999999999996, 2.2749999999999986],
+        "kind": "resistor",
+        "ref": "R11",
+        "center": [10.975, -11.850000000000001],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R12", "center": [14.225, 0.6499999999999986], "rotated": true },
+      { "kind": "resistor", "ref": "R13", "center": [11.725, 6.899999999999999], "rotated": true },
+      {
+        "kind": "resistor",
+        "ref": "R14",
+        "center": [-3.0250000000000004, -9.100000000000001],
+        "rotated": true
+      },
+      {
+        "kind": "resistor",
+        "ref": "R15",
+        "center": [-9.025, -14.600000000000001],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R16", "center": [12.1, 5.024999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R17", "center": [9.225, -4.100000000000001], "rotated": true },
+      { "kind": "capacitor", "ref": "C9", "center": [4.6, -13.975000000000001], "rotated": false },
+      {
+        "kind": "resistor",
+        "ref": "R18",
+        "center": [-12.9, -2.4750000000000014],
         "rotated": false
       },
       {
         "kind": "capacitor",
         "ref": "C10",
-        "center": [11.6, -12.725000000000001],
+        "center": [5.85, -10.975000000000001],
         "rotated": false
       },
-      { "kind": "resistor", "ref": "R5", "center": [11.35, -13.475000000000001], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C11",
-        "center": [-10.775, -12.350000000000001],
-        "rotated": true
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C12",
-        "center": [13.1, -2.9750000000000014],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C13",
-        "center": [-12.9, -5.975000000000001],
-        "rotated": false
-      },
-      { "kind": "capacitor", "ref": "C14", "center": [-10.9, 6.774999999999999], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C15",
-        "center": [10.225, 2.8999999999999986],
-        "rotated": true
-      },
+      { "kind": "resistor", "ref": "R19", "center": [5.975, -14.350000000000001], "rotated": true },
       {
         "kind": "resistor",
-        "ref": "R6",
-        "center": [2.9749999999999996, 1.3999999999999986],
+        "ref": "R20",
+        "center": [-1.7750000000000004, 5.649999999999999],
         "rotated": true
-      },
-      {
-        "kind": "resistor",
-        "ref": "R7",
-        "center": [1.3499999999999996, -8.475000000000001],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C16",
-        "center": [-5.525, -12.850000000000001],
-        "rotated": true
-      },
-      { "kind": "resistor", "ref": "R8", "center": [12.1, -6.225000000000001], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C17",
-        "center": [-12.65, -4.725000000000001],
-        "rotated": false
-      },
-      { "kind": "resistor", "ref": "R9", "center": [5.6, 3.0249999999999986], "rotated": false },
-      { "kind": "capacitor", "ref": "C18", "center": [12.1, -7.225000000000001], "rotated": false },
-      { "kind": "capacitor", "ref": "C19", "center": [10.6, -7.225000000000001], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C20",
-        "center": [-13.65, -3.2250000000000014],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C21",
-        "center": [12.475, -10.350000000000001],
-        "rotated": true
-      },
-      { "kind": "resistor", "ref": "R10", "center": [-5.275, -8.350000000000001], "rotated": true },
-      {
-        "kind": "capacitor",
-        "ref": "C22",
-        "center": [3.0999999999999996, -10.225000000000001],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C23",
-        "center": [-13.025, 4.149999999999999],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C24", "center": [10.975, 4.649999999999999], "rotated": true },
-      {
-        "kind": "capacitor",
-        "ref": "C25",
-        "center": [1.9749999999999996, 6.649999999999999],
-        "rotated": true
-      },
-      { "kind": "resistor", "ref": "R11", "center": [-8.275, 6.649999999999999], "rotated": true },
-      { "kind": "capacitor", "ref": "C26", "center": [-4.775, 6.649999999999999], "rotated": true },
-      {
-        "kind": "resistor",
-        "ref": "R12",
-        "center": [-13.525, 3.1499999999999986],
-        "rotated": true
-      },
-      {
-        "kind": "resistor",
-        "ref": "R13",
-        "center": [-9.525, -14.350000000000001],
-        "rotated": true
-      },
-      {
-        "kind": "resistor",
-        "ref": "R14",
-        "center": [-2.5250000000000004, -10.850000000000001],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C27", "center": [4.35, 6.524999999999999], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C28",
-        "center": [-12.775, -8.600000000000001],
-        "rotated": true
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C29",
-        "center": [12.975, -14.600000000000001],
-        "rotated": true
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C30",
-        "center": [-8.525, -9.850000000000001],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C31", "center": [6.1, -13.225000000000001], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C32",
-        "center": [2.2249999999999996, -8.850000000000001],
-        "rotated": true
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C33",
-        "center": [-8.025, -14.600000000000001],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C34", "center": [14.1, 5.774999999999999], "rotated": false },
-      {
-        "kind": "resistor",
-        "ref": "R15",
-        "center": [-3.1500000000000004, -14.475000000000001],
-        "rotated": false
-      },
-      {
-        "kind": "resistor",
-        "ref": "R16",
-        "center": [1.3499999999999996, 6.774999999999999],
-        "rotated": false
-      },
-      { "kind": "resistor", "ref": "R17", "center": [-7.4, -13.475000000000001], "rotated": false },
-      { "kind": "capacitor", "ref": "C35", "center": [8.35, -7.725000000000001], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C36",
-        "center": [-13.275, -5.350000000000001],
-        "rotated": true
-      },
-      {
-        "kind": "resistor",
-        "ref": "R18",
-        "center": [1.2249999999999996, -13.850000000000001],
-        "rotated": true
-      },
-      {
-        "kind": "resistor",
-        "ref": "R19",
-        "center": [-0.5250000000000004, 2.3999999999999986],
-        "rotated": true
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C37",
-        "center": [-7.525, 2.1499999999999986],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C38", "center": [13.225, 5.399999999999999], "rotated": true },
-      { "kind": "resistor", "ref": "R20", "center": [-7.525, -7.350000000000001], "rotated": true },
-      {
-        "kind": "capacitor",
-        "ref": "C39",
-        "center": [-12.15, -10.975000000000001],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C40",
-        "center": [-7.65, -9.725000000000001],
-        "rotated": false
       },
       {
         "kind": "resistor",
         "ref": "R21",
-        "center": [0.34999999999999964, 2.2749999999999986],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C41",
-        "center": [8.475, -12.850000000000001],
+        "center": [2.4749999999999996, -3.1000000000000014],
         "rotated": true
       },
-      { "kind": "capacitor", "ref": "C42", "center": [8.6, 2.5249999999999986], "rotated": false },
-      { "kind": "resistor", "ref": "R22", "center": [12.1, 2.7749999999999986], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C43",
-        "center": [7.475, -11.100000000000001],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C44", "center": [6.975, 2.6499999999999986], "rotated": true },
+      { "kind": "resistor", "ref": "R22", "center": [13.1, 8.024999999999999], "rotated": false },
       {
         "kind": "resistor",
         "ref": "R23",
-        "center": [-6.15, -12.975000000000001],
+        "center": [-12.4, -13.725000000000001],
         "rotated": false
       },
       {
         "kind": "capacitor",
-        "ref": "C45",
-        "center": [5.35, -12.975000000000001],
+        "ref": "C11",
+        "center": [-11.15, -4.975000000000001],
         "rotated": false
       },
       {
         "kind": "resistor",
         "ref": "R24",
-        "center": [-2.5250000000000004, -9.100000000000001],
+        "center": [-12.275, -3.8500000000000014],
         "rotated": true
       },
+      { "kind": "resistor", "ref": "R25", "center": [12.35, 4.274999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R26", "center": [9.85, -14.225000000000001], "rotated": false },
       {
         "kind": "capacitor",
-        "ref": "C46",
-        "center": [11.975, -4.100000000000001],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C47", "center": [7.475, -8.350000000000001], "rotated": true },
-      {
-        "kind": "capacitor",
-        "ref": "C48",
-        "center": [-5.15, -11.225000000000001],
-        "rotated": false
-      },
-      { "kind": "capacitor", "ref": "C49", "center": [8.1, -13.475000000000001], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C50",
-        "center": [12.85, -2.4750000000000014],
+        "ref": "C12",
+        "center": [9.35, -11.475000000000001],
         "rotated": false
       },
       {
         "kind": "capacitor",
-        "ref": "C51",
-        "center": [-11.4, -13.475000000000001],
+        "ref": "C13",
+        "center": [3.3499999999999996, -13.975000000000001],
+        "rotated": false
+      },
+      {
+        "kind": "capacitor",
+        "ref": "C14",
+        "center": [-8.775, -13.350000000000001],
+        "rotated": true
+      },
+      {
+        "kind": "capacitor",
+        "ref": "C15",
+        "center": [-13.525, 4.399999999999999],
+        "rotated": true
+      },
+      {
+        "kind": "capacitor",
+        "ref": "C16",
+        "center": [13.1, -2.9750000000000014],
+        "rotated": false
+      },
+      {
+        "kind": "capacitor",
+        "ref": "C17",
+        "center": [-3.1500000000000004, 6.774999999999999],
         "rotated": false
       },
       {
         "kind": "resistor",
-        "ref": "R25",
-        "center": [-10.275, -14.350000000000001],
+        "ref": "R27",
+        "center": [2.2249999999999996, -8.600000000000001],
         "rotated": true
       },
       {
         "kind": "resistor",
-        "ref": "R26",
-        "center": [14.1, -0.22500000000000142],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C52",
-        "center": [-11.9, -6.475000000000001],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C53",
-        "center": [11.1, -11.975000000000001],
-        "rotated": false
-      },
-      { "kind": "resistor", "ref": "R27", "center": [5.85, -10.975000000000001], "rotated": false },
-      { "kind": "resistor", "ref": "R28", "center": [12.475, 1.1499999999999986], "rotated": true },
-      {
-        "kind": "capacitor",
-        "ref": "C54",
-        "center": [14.1, -13.975000000000001],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C55",
-        "center": [13.975, -3.6000000000000014],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C56", "center": [4.6, 2.0249999999999986], "rotated": false },
-      { "kind": "resistor", "ref": "R29", "center": [-4.15, -7.975000000000001], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C57",
-        "center": [-7.775, -11.600000000000001],
+        "ref": "R28",
+        "center": [2.7249999999999996, -14.350000000000001],
         "rotated": true
       },
       {
         "kind": "capacitor",
-        "ref": "C58",
-        "center": [-2.7750000000000004, 6.649999999999999],
+        "ref": "C18",
+        "center": [13.475, -3.8500000000000014],
         "rotated": true
       },
-      {
-        "kind": "capacitor",
-        "ref": "C59",
-        "center": [12.35, -8.725000000000001],
-        "rotated": false
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C60",
-        "center": [-4.775, -13.100000000000001],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C61", "center": [13.35, 4.774999999999999], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C62",
-        "center": [-0.025000000000000355, 2.8999999999999986],
-        "rotated": true
-      },
-      { "kind": "resistor", "ref": "R30", "center": [-6.9, 0.7749999999999986], "rotated": false },
-      {
-        "kind": "capacitor",
-        "ref": "C63",
-        "center": [13.725, -12.350000000000001],
-        "rotated": true
-      },
-      {
-        "kind": "capacitor",
-        "ref": "C64",
-        "center": [-5.65, -13.725000000000001],
-        "rotated": false
-      },
-      { "kind": "resistor", "ref": "R31", "center": [-4.9, -6.725000000000001], "rotated": false },
-      { "kind": "resistor", "ref": "R32", "center": [6.725, -8.100000000000001], "rotated": true },
-      { "kind": "resistor", "ref": "R33", "center": [-8.9, -12.725000000000001], "rotated": false },
       {
         "kind": "resistor",
-        "ref": "R34",
-        "center": [-5.025, -3.8500000000000014],
+        "ref": "R29",
+        "center": [-2.0250000000000004, -0.10000000000000142],
         "rotated": true
       },
-      { "kind": "resistor", "ref": "R35", "center": [11.475, 4.649999999999999], "rotated": true },
       {
         "kind": "capacitor",
-        "ref": "C65",
-        "center": [-13.15, -9.725000000000001],
+        "ref": "C19",
+        "center": [8.35, -11.225000000000001],
+        "rotated": false
+      },
+      {
+        "kind": "resistor",
+        "ref": "R30",
+        "center": [-13.275, -11.100000000000001],
+        "rotated": true
+      },
+      {
+        "kind": "capacitor",
+        "ref": "C20",
+        "center": [10.35, -11.225000000000001],
         "rotated": false
       },
       {
         "kind": "capacitor",
-        "ref": "C66",
-        "center": [13.725, -5.350000000000001],
+        "ref": "C21",
+        "center": [-12.775, 0.14999999999999858],
         "rotated": true
       },
-      { "kind": "resistor", "ref": "R36", "center": [12.6, -9.475000000000001], "rotated": false },
-      { "kind": "resistor", "ref": "R37", "center": [6.85, 1.5249999999999986], "rotated": false },
+      { "kind": "resistor", "ref": "R31", "center": [-9.65, -4.725000000000001], "rotated": false },
       {
         "kind": "capacitor",
-        "ref": "C67",
-        "center": [-13.525, -4.600000000000001],
+        "ref": "C22",
+        "center": [-6.275, -12.100000000000001],
+        "rotated": true
+      },
+      {
+        "kind": "resistor",
+        "ref": "R32",
+        "center": [-11.525, -6.600000000000001],
         "rotated": true
       },
       {
         "kind": "capacitor",
-        "ref": "C68",
-        "center": [3.4749999999999996, -9.350000000000001],
+        "ref": "C23",
+        "center": [-12.4, -11.725000000000001],
+        "rotated": false
+      },
+      {
+        "kind": "capacitor",
+        "ref": "C24",
+        "center": [0.47499999999999964, 5.149999999999999],
         "rotated": true
       },
+      {
+        "kind": "resistor",
+        "ref": "R33",
+        "center": [-8.15, -11.725000000000001],
+        "rotated": false
+      },
+      { "kind": "resistor", "ref": "R34", "center": [-4.15, 5.274999999999999], "rotated": false },
+      {
+        "kind": "resistor",
+        "ref": "R35",
+        "center": [-2.9000000000000004, -10.725000000000001],
+        "rotated": false
+      },
+      { "kind": "resistor", "ref": "R36", "center": [-5.9, -7.975000000000001], "rotated": false },
+      { "kind": "capacitor", "ref": "C25", "center": [14.1, -9.975000000000001], "rotated": false },
+      { "kind": "resistor", "ref": "R37", "center": [-12.65, 7.524999999999999], "rotated": false },
       {
         "kind": "resistor",
         "ref": "R38",
-        "center": [-14.025, -0.10000000000000142],
+        "center": [-7.025, -13.600000000000001],
         "rotated": true
       },
       {
         "kind": "resistor",
         "ref": "R39",
-        "center": [-13.775, 3.8999999999999986],
+        "center": [-8.525, -12.600000000000001],
         "rotated": true
       },
-      {
-        "kind": "capacitor",
-        "ref": "C69",
-        "center": [7.475, -14.350000000000001],
-        "rotated": true
-      },
-      { "kind": "resistor", "ref": "R40", "center": [-12.15, 6.024999999999999], "rotated": false },
-      {
-        "kind": "resistor",
-        "ref": "R41",
-        "center": [-2.0250000000000004, 3.1499999999999986],
-        "rotated": true
-      },
-      { "kind": "capacitor", "ref": "C70", "center": [5.6, -9.225000000000001], "rotated": false },
+      { "kind": "resistor", "ref": "R40", "center": [-9.775, -5.600000000000001], "rotated": true },
+      { "kind": "resistor", "ref": "R41", "center": [-5.275, 6.649999999999999], "rotated": true },
       {
         "kind": "resistor",
         "ref": "R42",
-        "center": [1.7249999999999996, -14.350000000000001],
+        "center": [10.725, -3.3500000000000014],
         "rotated": true
       },
       {
-        "kind": "capacitor",
-        "ref": "C71",
-        "center": [-2.1500000000000004, -6.475000000000001],
+        "kind": "resistor",
+        "ref": "R43",
+        "center": [2.0999999999999996, -9.225000000000001],
         "rotated": false
       },
       {
         "kind": "capacitor",
-        "ref": "C72",
-        "center": [11.225, -7.600000000000001],
+        "ref": "C26",
+        "center": [12.975, -5.850000000000001],
         "rotated": true
       },
-      { "kind": "resistor", "ref": "R43", "center": [4.975, -8.850000000000001], "rotated": true },
       {
         "kind": "resistor",
         "ref": "R44",
-        "center": [-2.5250000000000004, 3.6499999999999986],
+        "center": [12.975, -0.8500000000000014],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R45", "center": [12.725, -8.100000000000001], "rotated": true },
+      { "kind": "capacitor", "ref": "C27", "center": [4.225, -8.850000000000001], "rotated": true },
+      { "kind": "capacitor", "ref": "C28", "center": [7.1, -9.975000000000001], "rotated": false },
+      {
+        "kind": "capacitor",
+        "ref": "C29",
+        "center": [-2.7750000000000004, -8.350000000000001],
         "rotated": true
       },
       {
         "kind": "capacitor",
-        "ref": "C73",
-        "center": [-11.275, 4.399999999999999],
+        "ref": "C30",
+        "center": [-9.275, -13.350000000000001],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R46", "center": [11.975, -6.600000000000001], "rotated": true },
+      { "kind": "resistor", "ref": "R47", "center": [10.725, 4.399999999999999], "rotated": true },
+      { "kind": "capacitor", "ref": "C31", "center": [4.225, -9.600000000000001], "rotated": true },
+      {
+        "kind": "resistor",
+        "ref": "R48",
+        "center": [-13.275, -3.6000000000000014],
         "rotated": true
       },
       {
         "kind": "capacitor",
-        "ref": "C74",
-        "center": [-6.9, -12.475000000000001],
+        "ref": "C32",
+        "center": [-13.15, -12.975000000000001],
         "rotated": false
       },
       {
         "kind": "capacitor",
-        "ref": "C75",
-        "center": [9.85, -13.975000000000001],
+        "ref": "C33",
+        "center": [10.85, -4.225000000000001],
         "rotated": false
       },
-      { "kind": "resistor", "ref": "R45", "center": [12.35, -13.975000000000001], "rotated": false }
+      { "kind": "capacitor", "ref": "C34", "center": [8.975, 6.649999999999999], "rotated": true },
+      {
+        "kind": "capacitor",
+        "ref": "C35",
+        "center": [-5.025, -9.850000000000001],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R49", "center": [7.975, -12.350000000000001], "rotated": true },
+      {
+        "kind": "resistor",
+        "ref": "R50",
+        "center": [12.85, -3.7250000000000014],
+        "rotated": false
+      },
+      {
+        "kind": "resistor",
+        "ref": "R51",
+        "center": [0.47499999999999964, 5.899999999999999],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R52", "center": [10.975, -4.850000000000001], "rotated": true },
+      { "kind": "resistor", "ref": "R53", "center": [-13.025, 9.399999999999999], "rotated": true },
+      { "kind": "resistor", "ref": "R54", "center": [-13.9, 2.0249999999999986], "rotated": false },
+      { "kind": "resistor", "ref": "R55", "center": [13.85, 9.274999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R56", "center": [6.35, 5.274999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R57", "center": [8.475, -12.600000000000001], "rotated": true },
+      {
+        "kind": "capacitor",
+        "ref": "C36",
+        "center": [12.475, -0.3500000000000014],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R58", "center": [-8.4, 5.774999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R59", "center": [12.35, 7.274999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R60", "center": [7.1, -11.725000000000001], "rotated": false },
+      {
+        "kind": "resistor",
+        "ref": "R61",
+        "center": [11.475, -11.850000000000001],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R62", "center": [13.6, 6.274999999999999], "rotated": false },
+      { "kind": "capacitor", "ref": "C37", "center": [6.475, -7.600000000000001], "rotated": true },
+      { "kind": "resistor", "ref": "R63", "center": [-5.025, 4.149999999999999], "rotated": true },
+      {
+        "kind": "resistor",
+        "ref": "R64",
+        "center": [-10.525, -4.100000000000001],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R65", "center": [-14.025, 4.649999999999999], "rotated": true },
+      { "kind": "capacitor", "ref": "C38", "center": [-10.4, 6.524999999999999], "rotated": false },
+      {
+        "kind": "capacitor",
+        "ref": "C39",
+        "center": [-13.9, -11.725000000000001],
+        "rotated": false
+      },
+      {
+        "kind": "capacitor",
+        "ref": "C40",
+        "center": [-0.9000000000000004, -14.725000000000001],
+        "rotated": false
+      },
+      { "kind": "capacitor", "ref": "C41", "center": [6.6, 4.774999999999999], "rotated": false },
+      { "kind": "resistor", "ref": "R66", "center": [10.85, -5.725000000000001], "rotated": false },
+      {
+        "kind": "capacitor",
+        "ref": "C42",
+        "center": [-13.025, 4.899999999999999],
+        "rotated": true
+      },
+      {
+        "kind": "resistor",
+        "ref": "R67",
+        "center": [-13.525, -7.850000000000001],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R68", "center": [-13.65, 7.024999999999999], "rotated": false },
+      {
+        "kind": "capacitor",
+        "ref": "C43",
+        "center": [7.975, -13.850000000000001],
+        "rotated": true
+      },
+      {
+        "kind": "capacitor",
+        "ref": "C44",
+        "center": [-12.025, 9.649999999999999],
+        "rotated": true
+      },
+      {
+        "kind": "resistor",
+        "ref": "R69",
+        "center": [13.975, -14.350000000000001],
+        "rotated": true
+      },
+      { "kind": "resistor", "ref": "R70", "center": [8.6, -11.725000000000001], "rotated": false },
+      { "kind": "resistor", "ref": "R71", "center": [-9.775, 6.899999999999999], "rotated": true },
+      {
+        "kind": "capacitor",
+        "ref": "C45",
+        "center": [1.9749999999999996, -11.350000000000001],
+        "rotated": true
+      },
+      { "kind": "capacitor", "ref": "C46", "center": [8.225, 9.399999999999999], "rotated": true },
+      { "kind": "resistor", "ref": "R72", "center": [13.6, -5.475000000000001], "rotated": false },
+      { "kind": "resistor", "ref": "R73", "center": [4.35, 1.2749999999999986], "rotated": false },
+      { "kind": "resistor", "ref": "R74", "center": [11.35, -13.725000000000001], "rotated": false }
     ],
     "pulses": 48
   }

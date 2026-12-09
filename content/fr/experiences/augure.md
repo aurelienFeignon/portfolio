@@ -37,7 +37,7 @@ technologies:
   - automated-testing
 highlights:
   - "Assistant conversationnel agentique intégré au produit : orchestrateur de tool-calling exposant 27 outils métier au modèle, avec réponses en streaming."
-  - "Abstraction multi-fournisseurs de modèles de langage : interface client unifiée avec adaptateurs Anthropic, OpenAI et Ollama auto-hébergé, clés d'API chiffrées au repos."
+  - "Abstraction multi-fournisseurs de modèles de langage : interface client unifiée avec adaptateurs Anthropic, OpenAI, Gemini, Ollama et bonsai auto-hébergé, clés d'API chiffrées au repos."
   - "Architecture microservices événementielle : environ trente workers spécialisés orchestrés par RabbitMQ, avec files de rebut, supervision et reprises idempotentes."
   - "Pipeline de machine learning de bout en bout : ingestion, features, entraînement TensorFlow/Keras et XGBoost, inférence GPU via NVIDIA Triton."
   - RFC d'architecture de 35 chapitres et 169 décisions tracées, transformant la plateforme en laboratoire de recherche auditable.
