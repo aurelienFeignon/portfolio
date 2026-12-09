@@ -1,0 +1,57 @@
+---
+slug: debian-host-audit
+title: debian-host-audit
+summary: "A read-only security audit of a Debian 13 server in a single container: Lynis, docker-bench-security, Trivy and custom checks, merged into one report built for humans and AI agents alike."
+type: open-source
+featured: true
+technologies:
+  - python
+  - docker
+  - linux-administration
+  - github-actions
+  - automated-testing
+figures:
+  - value: '3'
+    label: tools merged, plus custom checks
+  - value: '1'
+    label: normalised report, one severity scale
+  - value: '0'
+    label: writes to the audited host
+  - value: 'SBOM'
+    label: and signed build provenance
+startedAt: '2026-11'
+links:
+  repository: https://github.com/aurelienFeignon/debian-host-audit
+---
+
+Lynis, docker-bench-security and Trivy are good tools, but each has its own output format, its own
+notion of severity, and none of them tells you when it silently audited **the wrong target**. A heavy
+platform (Wazuh, OpenVAS) is overkill for an occasional audit of a handful of machines.
+debian-host-audit is the thin layer in between: one image, one command, and a `summary.json` +
+`summary.md` report where every finding has the same shape.
+
+I use it to audit my three Debian servers, and it led to concrete fixes: for instance, the
+Internet-facing reverse proxy now reads the Docker socket only through a read-only proxy.
+
+## My work
+
+- **Audit the host, not the container**: Lynis, docker-bench and the custom checks run inside the
+  host's namespaces, with the host's own binaries. A Lynis started in a plain container audits the
+  container, and its report looks clean.
+- **Prove the target**: witness checks compare the hostname and package count Lynis saw with the
+  machine's own; if they fail, its findings are discarded and coverage is marked failed rather than
+  clean.
+- **Write nothing to the audited host**: work happens in the container's own filesystem, out of reach
+  of host users, and the report is delivered without a recursive `chown` as root.
+- **Design the report for an agent**: JSON on standard output, a `coverage_complete` field to read
+  first, and a configurable exit code by severity.
+- **Treat the image as a trust point**: every component pinned by version and SHA-256, Trivy's
+  Sigstore signature verified before pinning, image published on GHCR with an SBOM and a signed
+  provenance attestation.
+
+## Validation
+
+Continuous integration runs the unit tests and shellcheck, builds the image, then **audits the GitHub
+runner itself**: it fails if the witness or any step is not `ok`. A release is only published when its
+tag matches the `VERSION` file. Outside Debian, each part degrades explicitly instead of producing a
+false result.

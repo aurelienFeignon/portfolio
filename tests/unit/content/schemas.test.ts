@@ -273,6 +273,22 @@ describe('schéma de projet', () => {
 
     expect(failurePaths(result)).toEqual(['primary'])
   })
+
+  it('accepte un chiffre de huit caractères, la largeur que tient une tuile', () => {
+    const result = projectFrontmatterSchema.safeParse(
+      makeProjectFrontmatter({ figures: [{ value: 'React 19', label: 'montée de version' }] }),
+    )
+
+    expect(result.success).toBe(true)
+  })
+
+  it('rejette un chiffre de plus de huit caractères, qui déborderait de sa tuile', () => {
+    const result = projectFrontmatterSchema.safeParse(
+      makeProjectFrontmatter({ figures: [{ value: '12 000 000', label: 'lignes' }] }),
+    )
+
+    expect(failurePaths(result)).toEqual(['figures.0.value'])
+  })
 })
 
 describe('schéma d’expérience', () => {

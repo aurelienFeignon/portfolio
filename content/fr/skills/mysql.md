@@ -6,4 +6,4 @@ level: 3
 featured: false
 ---
 
-Persistance des résultats et versionnage des facteurs d'émission sur Askor.
+Persistance des résultats et versionnage des facteurs d'impact sur Askor.

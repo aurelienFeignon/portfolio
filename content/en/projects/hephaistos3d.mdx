@@ -1,36 +1,63 @@
 ---
 slug: hephaistos3d
 title: Hephaistos 3D
-summary: "Turning a 2D image into a 3D object on a self-hosted GPU: Idol model integration, hardware qualification and an inference engine under development."
+summary: "Turning a 2D image into a 3D object on your own NVIDIA GPU: a self-hosted application built around the Idol model, with a job queue, real progress tracking and a library."
 type: personal
 featured: true
 technologies:
   - python
+  - fastapi
+  - pytorch
+  - pydantic
   - typescript
   - nextjs
   - docker
   - cuda
+  - github-actions
   - automated-testing
   - documented-architecture
+figures:
+  - value: '~43 s'
+    label: per generation, on an RTX 5070
+  - value: '262,144'
+    label: Gaussians per object
+  - value: '7.3 GiB'
+    label: measured peak VRAM
+  - value: 'P0 → P3'
+    label: gates validated on a real GPU
 startedAt: '2026'
 links:
   repository: https://github.com/aurelienFeignon/hephaistos3d
 ---
 
-Hephaistos 3D explores single-image 3D generation using **Sperid Labs' Idol** model and
-Gaussian Splatting. The goal is to run the pipeline on my own NVIDIA infrastructure,
-from weight installation to output export.
+Hephaistos 3D turns **a single image into a 3D object**, represented as Gaussian Splatting, with
+**Sperid Labs' Idol** model, on an NVIDIA card you own. The goal is to master the whole pipeline on
+my own infrastructure, from installing the weights to exporting the result.
+
+What a user does with it:
+
+- **upload an image** (JPEG, PNG, WebP), pick a preset and start a generation;
+- **follow real progress** — the current stage and sampling step, never an invented percentage —
+  and cancel at any time;
+- **find their objects** in a library.
 
 ## My work
 
-- Design the application, API contract and separation between web interface and GPU worker.
-- Qualify the model on real hardware before building the user journey.
-- Prepare a persistent job queue, cancellation and progress based on actual computation stages.
-- Document memory constraints, architectural decisions and dependency licences.
+- Design the application, the API contract and the split between the Next.js interface, the
+  FastAPI API and the GPU worker.
+- Qualify the model on real hardware before building the user journey, and measure what it uses.
+- Build a persistent SQLite job queue, cancellation, and a GPU worker that releases all of its VRAM
+  when idle.
+- Run tests, linting and type checks on every push in continuous integration, without a GPU; tests
+  that need a card and the weights are run by hand.
+- Record technical decisions and dependency licences.
 
 ## Project status
 
-GPU feasibility is validated. **The inference engine is under development and the interface
-is not usable yet.** Browser viewing and PLY export are planned. Model weights have separate
-terms; the FLUX VAE includes a non-commercial restriction. My work is the integration,
-not the creation of Idol.
+Gates P0 to P3 are validated: the backend, the CPU/GPU Compose integration and the Studio interface
+work end to end with Idol on a real GPU. **Viewing the 3D result in the browser and downloading the
+PLY come next.** The interface has no access control yet: it only listens on the local machine.
+
+The code is released under the Apache-2.0 licence, but the weights have their own terms: the FLUX
+VAE it uses notably forbids any commercial use of the generations. I build the integration, not the
+Idol model.
