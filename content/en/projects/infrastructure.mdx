@@ -22,8 +22,6 @@ figures:
   - value: '2×/day'
     label: Renovate runs across all my repositories
 startedAt: '2025'
-links:
-  repository: https://github.com/aurelienFeignon/bonsai-server
 ---
 
 Augure, Dedale and this portfolio run on machines I administer myself: two VPS and a home server with
@@ -33,7 +31,7 @@ where security, costs and maintenance are settled.
 ## Exposing without being exposed
 
 - **Traefik** faces the Internet, with Let's Encrypt certificates and access logs watched by
-  Fail2Ban. It reads Docker through a read-only socket proxy, so that a flaw in the proxy does not
+  Fail2Ban. It reads Docker through a read-only socket proxy, so that a flaw in Traefik does not
   hand over the host — a fix that came out of my own audit tool,
   debian-host-audit.
 - Augure's services go through a **Cloudflare tunnel** protected by Cloudflare Access; its entry point

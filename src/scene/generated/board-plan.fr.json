@@ -663,6 +663,7 @@
         { "skill": "pydantic", "project": "augure" },
         { "skill": "python", "project": "augure" },
         { "skill": "rabbitmq", "project": "augure" },
+        { "skill": "rag", "project": "augure" },
         { "skill": "react", "project": "augure" },
         { "skill": "react-flow", "project": "augure" },
         { "skill": "redis", "project": "augure" },
@@ -875,7 +876,10 @@
         {
           "net": "zone:practice",
           "kind": "link",
-          "links": [{ "skill": "rag", "project": "dedale" }],
+          "links": [
+            { "skill": "rag", "project": "augure" },
+            { "skill": "rag", "project": "dedale" }
+          ],
           "points": [
             [0.7249999999999996, -9.500000000000004],
             [0.7249999999999996, -9.475000000000001],
@@ -928,6 +932,7 @@
             { "skill": "event-driven-architecture", "project": "augure" },
             { "skill": "llm-integration", "project": "augure" },
             { "skill": "microservices", "project": "augure" },
+            { "skill": "rag", "project": "augure" },
             { "skill": "structured-outputs", "project": "augure" },
             { "skill": "time-series", "project": "augure" },
             { "skill": "tool-calling", "project": "augure" },
@@ -999,6 +1004,7 @@
             { "skill": "event-driven-architecture", "project": "augure" },
             { "skill": "llm-integration", "project": "augure" },
             { "skill": "microservices", "project": "augure" },
+            { "skill": "rag", "project": "augure" },
             { "skill": "structured-outputs", "project": "augure" },
             { "skill": "time-series", "project": "augure" },
             { "skill": "tool-calling", "project": "augure" }

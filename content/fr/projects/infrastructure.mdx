@@ -22,8 +22,6 @@ figures:
   - value: '2×/jour'
     label: passes Renovate sur tous mes dépôts
 startedAt: '2025'
-links:
-  repository: https://github.com/aurelienFeignon/bonsai-server
 ---
 
 Augure, Dedale et ce portfolio tournent sur des machines que j'administre moi-même : deux VPS et un
@@ -33,8 +31,8 @@ spectaculaire pris isolément, mais c'est là que se règlent la sécurité, les
 ## Exposer sans s'exposer
 
 - **Traefik** fait face à Internet, avec certificats Let's Encrypt et journaux d'accès surveillés par
-  Fail2Ban. Il lit Docker à travers un proxy de socket en lecture seule, de sorte qu'une faille du
-  proxy ne donne pas la main sur l'hôte — une correction issue de mon propre outil d'audit,
+  Fail2Ban. Il lit Docker à travers un proxy de socket en lecture seule, de sorte qu'une faille de
+  Traefik ne donne pas la main sur l'hôte — une correction issue de mon propre outil d'audit,
   debian-host-audit.
 - Les services d'Augure passent par un **tunnel Cloudflare** protégé par Cloudflare Access ; son
   entrée n'écoute que sur la machine locale, pour qu'une requête envoyée directement à l'adresse

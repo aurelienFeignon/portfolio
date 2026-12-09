@@ -9,6 +9,7 @@ technologies:
   - nodejs
   - react
   - react-flow
+  - websocket
   - prisma
   - pydantic
   - postgresql

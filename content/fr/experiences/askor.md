@@ -17,7 +17,7 @@ technologies:
   - microservices
   - automated-testing
 highlights:
-  - "Projet stratégique « mise à jour des facteurs d'impact » : développeur principal, interface avec le métier et le Data Manager ; import ramené de plusieurs heures à quelques secondes (profilage, cache, index SQL)."
+  - "Mise à jour des facteurs d'impact, en développeur principal : import ramené de plusieurs heures à quelques secondes (profilage, cache, index SQL)."
   - "Module Questionnaire d'éco-conception, en développeur principal : arbre de questions conditionnelles, scoring par formules (rendu LaTeX), comparaison multi-recettes et export."
   - "Module Process/Flow, en développeur principal : éditeur graphique de procédés — produits finis, matières, procédés de transformation ou lignes de production — (React Flow, Zustand), calcul d'impacts à règles d'allocation multi-produits (BOM, fin de vie, KPI) et publication des sorties en produits réutilisables."
   - "Montées de version : React 18 → 19, PHP 8.3 → 8.5 ; Symfony 6.4 → 7.4 et API Platform 3 → 4 à venir ; tests unitaires et fonctionnels pour réduire la recette."

@@ -6,4 +6,4 @@ level: 3
 featured: false
 ---
 
-Engine of bonsai-server: an OpenAI-compatible language model server on NVIDIA GPUs, used by Augure and Dedale.
+Engine of bonsai-server, my OpenAI-compatible language model server for NVIDIA GPUs, presented on the infrastructure page.

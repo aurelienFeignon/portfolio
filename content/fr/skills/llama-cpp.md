@@ -6,4 +6,4 @@ level: 3
 featured: false
 ---
 
-Moteur de bonsai-server : un serveur de modèle de langage compatible OpenAI sur GPU NVIDIA, utilisé par Augure et Dedale.
+Moteur de bonsai-server, mon serveur de modèle de langage compatible OpenAI sur GPU NVIDIA, présenté sur la fiche infrastructure.

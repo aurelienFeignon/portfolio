@@ -17,7 +17,7 @@ technologies:
   - microservices
   - automated-testing
 highlights:
-  - "Strategic “impact factor update” project: lead developer, working with the business experts and the Data Manager; import cut from several hours to a few seconds (profiling, caching, SQL indexes)."
+  - "Impact factor update, as lead developer: import cut from several hours to a few seconds (profiling, caching, SQL indexes)."
   - "Eco-design Questionnaire module, as lead developer: conditional question tree, formula-based scoring (LaTeX rendering), multi-recipe comparison and export."
   - "Process/Flow module, as lead developer: graphical process editor — finished products, materials, transformation processes or production lines — (React Flow, Zustand), impact calculation with multi-product allocation rules (BOM, end-of-life, KPI) and publication of outputs as reusable products."
   - "Version upgrades: React 18 → 19, PHP 8.3 → 8.5; Symfony 6.4 → 7.4 and API Platform 3 → 4 coming next; unit and functional tests to shorten acceptance testing."
