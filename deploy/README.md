@@ -4,7 +4,7 @@ Ce dossier porte la configuration d'exécution sur le VPS (ADR-0008).
 
 | Fichier | Rôle | Tâche |
 |---|---|---|
-| [`Caddyfile`](./Caddyfile) | Pile « edge » : TLS automatique, en-têtes de sécurité, cache des assets immuables | P1-13 |
+| [`Caddyfile`](./Caddyfile) | Pile « edge » : TLS automatique, en-têtes de sécurité, cache des assets immuables ; HTTP en clair réservé au tunnel (pairs privés) | P1-13 |
 | [`edge.compose.yml`](./edge.compose.yml) | Pile « edge » (Caddy et cloudflared épinglés par digest, bornes mémoire, `no-new-privileges`), copiée en `/srv/edge/docker-compose.yml` ; versionnée le 2026-11-23, elle n'existait jusque-là que sur le VPS | P1-13 |
 | [`cloudflared/config.yml`](./cloudflared/config.yml) | Pile « edge » : tunnel Cloudflare `portfolio-edge` vers Caddy, liste explicite des noms exposés (404 pour les autres) ; copié en `/srv/edge/cloudflared/config.yml`. Les identifiants (`credentials.json`) ne sont jamais versionnés | — |
 | [`portfolio.compose.yml`](./portfolio.compose.yml) | Pile applicative, copiée en `/srv/portfolio/docker-compose.yml` | P1-15 |
@@ -108,10 +108,13 @@ réseau `edge` présent, minuterie de purge active, politique `sshd` inchangée.
 ### 1.3 Arborescence sur le serveur
 
 ```
-/srv/edge/          pile « edge », autonome (Caddy, TLS, en-têtes)
-  docker-compose.yml    copie de deploy/edge.compose.yml (image Caddy épinglée par digest)
+/srv/edge/          pile « edge », autonome (Caddy, TLS, en-têtes, tunnel Cloudflare)
+  docker-compose.yml    copie de deploy/edge.compose.yml (images Caddy et cloudflared épinglées par digest)
   Caddyfile             copie de deploy/Caddyfile de ce dépôt
   .env                  SITE_DOMAIN — permissions 600
+  cloudflared/          755
+    config.yml          copie de deploy/cloudflared/config.yml — 644
+    credentials.json    identifiants du tunnel, jamais versionnés — 65532:65532, 600 (§6.4)
 /srv/portfolio/     pile applicative
   docker-compose.yml    copie de deploy/portfolio.compose.yml
   deploy.sh            copie de deploy/deploy.sh, exécutable par la seule clé de la CI
@@ -604,6 +607,73 @@ consommé la bande passante du VPS. Contre une attaque volumétrique, seule une 
 le pare-feu cloud Hetzner — évite la saturation du lien. Restreindre 80/443 aux plages Cloudflare
 dans la console Hetzner ajouterait cette couche, au prix d'une resynchronisation manuelle à chaque
 évolution des plages, que ce script ne peut pas faire à ta place faute de jeton d'API (R-22).
+
+### 6.4 Tunnel Cloudflare `portfolio-edge`, sans route — exécuté le 2026-12-09
+
+Première étape de la bascule de l'origine vers un tunnel : le connecteur tourne, mais **aucun nom
+ne passe encore par lui**. Le trafic suit toujours le chemin du §6.3.
+
+**Mode géré en local**, et non depuis le tableau de bord : [`cloudflared/config.yml`](./cloudflared/config.yml)
+liste explicitement les noms servis (tous vers `http://caddy:80`, Caddy route par vhost) et renvoie
+404 pour tout autre. Ce qui décide de l'exposition de l'origine passe donc par une PR, comme le
+compose et le `Caddyfile`. Ajouter un nom coûte un redémarrage de `cloudflared`.
+
+**Secrets.**
+
+- `cert.pem` (produit par `cloudflared tunnel login`) a des droits sur **tout le compte**
+  Cloudflare : il ne va jamais sur le VPS. Il a servi à créer le tunnel hors du VPS, puis a été
+  détruit. `tunnel info`, `route` et `delete` demandent donc un nouveau `login`, hors du VPS.
+- `credentials.json` ne permet que de faire tourner ce tunnel. Il est posé à la main,
+  `65532:65532` (utilisateur `nonroot` de l'image) en `600`, jamais versionné
+  (`deploy/cloudflared/.gitignore`). Une copie est gardée hors du serveur.
+
+**Mise en place**, depuis les fichiers de `main` au commit de #164 :
+
+```sh
+cd /srv/edge
+diff -u docker-compose.yml <nouveau compose>     # seul le bloc `cloudflared` doit apparaître
+cp -a docker-compose.yml docker-compose.yml.backup-avant-cloudflared-<horodatage>
+sudo install -d -m 755 cloudflared
+sudo install -m 644 <config.yml> cloudflared/config.yml
+sudo install -o 65532 -g 65532 -m 600 <identifiants>.json cloudflared/credentials.json   # puis shred -u de la source
+cp <nouveau compose> docker-compose.yml          # cp, pour garder le propriétaire du fichier
+docker compose config --quiet && docker compose up -d cloudflared
+```
+
+`up -d cloudflared` ne recrée pas Caddy : son empreinte de configuration est inchangée, vérifiée
+avant et après.
+
+**Vérifié le 2026-12-09 à 09:45 UTC** :
+
+- `docker logs edge-cloudflared-1` : 4 connexions enregistrées (QUIC, datacenters de Francfort) ;
+- `edge-cloudflared-1` en `healthy`, et
+  `docker exec edge-cloudflared-1 cloudflared tunnel --metrics 127.0.0.1:2000 ready` sort en 0 ;
+- rien de nouveau n'est exposé : aucun port publié par le conteneur, aucune nouvelle écoute
+  (`sudo ss -lntup`), et les codes des six noms via Cloudflare sont inchangés.
+
+- le tunnel est actif chez Cloudflare : `/ready` des métriques donne `readyConnections: 4`, et
+  `ha_connections` vaut 4 (fra10, fra12, fra20) ;
+- aucun nom n'est routé par le tunnel : 18 requêtes via Cloudflare (3 tours sur les six noms)
+  laissent `total_requests` et `request_errors` à 0. Les six noms passent encore par l'enregistrement
+  A vers l'origine.
+
+Ces deux preuves viennent des métriques internes : le VPS n'a accès ni au tableau de bord ni à
+l'API. Limite : le comptage ne voit que les six noms. Un CNAME vers le tunnel posé sur un autre nom
+n'y apparaîtrait pas, mais recevrait le 404 de `config.yml`. Le tableau de bord (Zero Trust →
+Networks → Tunnels, *Public hostnames* vide) reste le contrôle direct.
+
+> ⚠️ **Le tunnel a besoin de la sortie vers le port 7844, en UDP (QUIC) et en TCP (repli
+> HTTP/2).** `ufw` autorise tout le sortant (§1.1), et `CF-ORIGIN` ne filtre que les ports
+> 80/443 : rien ne la bloque aujourd'hui. Mais un pare-feu sortant ajouté plus tard, en
+> particulier des règles sortantes dans le pare-feu cloud Hetzner, qui refuse alors tout ce
+> qu'elles ne citent pas, ferait tomber le tunnel.
+
+> ⛔ **Aucun CNAME vers le tunnel tant que Caddy est en HTTPS seul.** Une requête reçue par le
+> tunnel en `http://caddy:80` serait redirigée vers `https://`, et repasserait par le tunnel,
+> en boucle.
+
+**Retour arrière** : `docker compose rm -sf cloudflared`, puis remettre la sauvegarde du compose.
+Le tunnel continue d'exister côté Cloudflare. Le supprimer demande un nouveau `login`, hors du VPS.
 
 ---
 
