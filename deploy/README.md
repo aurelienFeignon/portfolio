@@ -563,24 +563,6 @@ pare-feu Hetzner, en amont, évite la saturation du lien.
   pouvait pointer une zone sur l'IP de l'origine et contourner Access. Coupé pour les noms passés
   au tunnel (`abort`, #166), puis sans objet à l'étape 5.
 
-### 6.5 Secret de `collecte`
-
-Caddy ne démarre pas sans `/data/secrets/collecte-basic-auth` (volume
-`caddy_data`), qui porte l'authentification de `collecte` : une ligne `utilisateur hash`. Il n'est
-pas versionné (dépôt public). Pour le reconstruire, l'utilisateur est `prometheus` et le mot de
-passe est celui qu'utilise le Prometheus de la maison :
-
-```sh
-cd /srv/edge
-docker compose exec caddy caddy hash-password          # saisir le mot de passe, sans écho
-# puis, avec le hash obtenu :
-docker compose exec caddy sh -c 'umask 077; mkdir -p /data/secrets && printf "prometheus %s\n" "<hash>" > /data/secrets/collecte-basic-auth'
-docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
-```
-
-Si Caddy est déjà arrêté faute de ce fichier, `exec` est impossible : passer par
-`docker compose run --rm --entrypoint sh caddy`, qui monte le même volume.
-
 ### 6.4 Tunnel Cloudflare `portfolio-edge`, sans route — exécuté le 2026-12-09
 
 Première étape de la bascule de l'origine vers un tunnel : le connecteur tourne, mais **aucun nom
@@ -644,6 +626,24 @@ Networks → Tunnels, *Public hostnames* vide) reste le contrôle direct.
 
 **Retour arrière** : `docker compose rm -sf cloudflared`, puis remettre la sauvegarde du compose.
 Le tunnel continue d'exister côté Cloudflare. Le supprimer demande un nouveau `login`, hors du VPS.
+
+### 6.5 Secret de `collecte`
+
+Caddy ne démarre pas sans `/data/secrets/collecte-basic-auth` (volume
+`caddy_data`), qui porte l'authentification de `collecte` : une ligne `utilisateur hash`. Il n'est
+pas versionné (dépôt public). Pour le reconstruire, l'utilisateur est `prometheus` et le mot de
+passe est celui qu'utilise le Prometheus de la maison :
+
+```sh
+cd /srv/edge
+docker compose exec caddy caddy hash-password          # saisir le mot de passe, sans écho
+# puis, avec le hash obtenu, ENTRE APOSTROPHES : il contient des `$` que le shell développerait
+docker compose exec caddy sh -c 'umask 077; mkdir -p /data/secrets && printf "prometheus %s\n" "$1" > /data/secrets/collecte-basic-auth' sh '<hash>'
+docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+Si Caddy est déjà arrêté faute de ce fichier, `exec` est impossible : passer par
+`docker compose run --rm --entrypoint sh caddy`, qui monte le même volume.
 
 ---
 

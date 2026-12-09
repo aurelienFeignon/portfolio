@@ -100,8 +100,8 @@ const CLOUDFLARE = await cloudflareRanges()
 
 /**
  * Depuis l'activation du proxy (2026-08-12), l'apex NE DOIT PLUS renvoyer l'IP
- * du VPS : c'est tout l'intérêt du montage. L'origine n'accepte d'ailleurs plus
- * que les plages Cloudflare. Une adresse hors de ces plages signifie soit que le
+ * du VPS : c'est tout l'intérêt du montage. L'origine n'expose d'ailleurs plus
+ * aucun port web (tunnel, 2026-12-09). Une adresse hors de ces plages signifie soit que le
  * proxy a été désactivé, soit que l'origine est de nouveau exposée — et dans les
  * deux cas le site devient injoignable ou contournable.
  */
