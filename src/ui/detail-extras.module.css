@@ -43,7 +43,6 @@
   margin: 0;
 }
 
-/* Quatre colonnes dès qu'une tuile garde la place d'une valeur lisible (voir `.figureValue`). */
 @media (min-width: 40rem) {
   .figures {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -59,7 +58,6 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-panel);
-  /* La tuile est le conteneur de sa valeur : voir `.figureValue`. */
   container-type: inline-size;
 }
 
@@ -72,9 +70,9 @@
   margin: 0;
   font-family: var(--font-mono);
   /*
-   * La valeur ne passe jamais à la ligne (« 3 000 » reste d'un bloc) : c'est donc sa taille qui
-   * s'adapte à la tuile. Huit caractères de chasse fixe (~0,6em chacun) tiennent dans 19cqi ;
-   * sous la grille à quatre colonnes, « 262 144 » ou « React 19 » débordaient de leur tuile.
+   * Sans retour à la ligne, la taille suit la tuile (`container-type` de `.figure`) : huit
+   * caractères de chasse fixe (~0,6em), la limite du schéma, tiennent dans 19cqi. Les quatre
+   * colonnes n'arrivent qu'à 40rem, où la valeur reste lisible.
    */
   font-size: min(var(--text-xl), 19cqi);
   font-weight: 600;
