@@ -32,7 +32,26 @@
 	redir @hors_tunnel https://{host}{uri} permanent
 }
 
+# Ancien chemin fermé pour les noms passés au tunnel (2026-12-09). Le tunnel
+# arrive en HTTP depuis un pair privé ; toute requête HTTPS d'une IP publique
+# vient donc de l'ancien chemin Cloudflare -> origine, que n'importe quelle zone
+# Cloudflare peut emprunter en réécrivant le Host (contournement d'Access).
+# `abort` ferme la connexion sans réponse. Les tests locaux (pairs privés)
+# restent servis.
+# ⚠️ Dans l'ordre fixe des directives, `redir`, `handle`, `handle_path`, `route`
+# et `try_files` passent AVANT `abort` : un site qui en utilise répondrait encore
+# sur l'ancien chemin. Vérifier par `caddy adapt` que `abort` précède le
+# premier handler qui sert du contenu, ou placer `abort` dans un `route` en tête.
+(tunnel_seul) {
+	@ancien_chemin {
+		protocol https
+		not remote_ip private_ranges
+	}
+	abort @ancien_chemin
+}
+
 {$SITE_DOMAIN}, http://{$SITE_DOMAIN} {
+	import tunnel_seul
 	import tunnel_http
 	encode zstd gzip
 
@@ -62,10 +81,15 @@
 
 # Une seule origine canonique : `www` redirige, il ne sert pas.
 www.{$SITE_DOMAIN}, http://www.{$SITE_DOMAIN} {
+	import tunnel_seul
+	# Limite connue : dans l'ordre fixe des directives de Caddy, `redir` passe
+	# avant `abort`. Sur l'ancien chemin, www renvoie donc encore la redirection
+	# vers l'apex : elle ne révèle rien, et disparaît à l'étape 5.
 	redir https://{$SITE_DOMAIN}{uri} permanent
 }
 
 watchdog.{$SITE_DOMAIN}, http://watchdog.{$SITE_DOMAIN} {
+	import tunnel_seul
 	import tunnel_http
 	encode zstd gzip
 
@@ -98,6 +122,7 @@ collecte.{$SITE_DOMAIN}, http://collecte.{$SITE_DOMAIN} {
 }
 
 promethee.{$SITE_DOMAIN} {
+	import tunnel_seul
 	tls /data/promethee-tls/origin.pem /data/promethee-tls/origin.key
 	reverse_proxy promethee:8080
 }
