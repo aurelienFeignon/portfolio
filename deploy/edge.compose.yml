@@ -21,9 +21,13 @@ services:
       - no-new-privileges:true
     init: true
     ports:
-      - '80:80'
-      - '443:443'
-      - '443:443/udp' # HTTP/3
+      # IPv4 seul (2026-12-09) : le réseau `edge` n'a pas d'IPv6, donc Docker
+      # publiait [::]:80/443 via docker-proxy, qui passe par INPUT et non par
+      # DOCKER-USER : le filtre Cloudflare (CF-ORIGIN) était contourné en IPv6.
+      # Pas de 443/udp : Cloudflare ne parle pas QUIC aux origines, et le DNAT
+      # UDP échappait au filtre (TCP seulement).
+      - '0.0.0.0:80:80'
+      - '0.0.0.0:443:443'
     environment:
       # Absent ou vide => Compose refuse de demarrer, plutot que de servir un
       # site sur un nom vide.
