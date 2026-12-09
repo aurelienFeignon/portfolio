@@ -568,7 +568,8 @@ certificat n'est donc pas cassé par ce filtrage.
 
 **HTTP/3 (443/udp)** : le compose `edge` publie aussi `443:443/udp`. Avant, l'accroche ne visait que
 `-p tcp`, et ce port restait ouvert à tous. Une seconde accroche `udp/443` envoie désormais ce trafic
-dans la même chaîne `CF-ORIGIN`.
+dans la même chaîne `CF-ORIGIN`. **Retiré le 2026-12-09** : le compose ne publie plus `443/udp`
+(Cloudflare ne parle pas QUIC aux origines). L'accroche `udp/443` du script reste là, sans effet.
 
 **IPv6** : la chaîne et les accroches sont posées à l'identique par `ip6tables` quand le démon gère
 la chaîne `DOCKER-USER` en IPv6, et `--check` les vérifie aussi dans cette famille. Sans cette
@@ -581,8 +582,18 @@ mémorisée, il s'arrête en erreur plutôt que de laisser l'IPv6 sans filtre.
 > reste vert. À contrôler en lecture sur le VPS (`ss -lntup | grep docker-proxy`) et, si l'hôte a
 > une IPv6 publique, par un `curl -6` direct depuis l'extérieur.
 
+> ✅ **Constaté puis corrigé le 2026-12-09.** Le VPS publiait bien `[::]:80` et `[::]:443` par
+> `docker-proxy`, et Cloudflare Access était contourné en IPv6 direct. Il y a eu deux
+> corrections : publication `0.0.0.0:80:80` et `0.0.0.0:443:443`, et retrait de `443:443/udp`.
+> Le VPS faisait aussi tourner un `sync-cloudflare-origin-firewall.sh` antérieur à #129, sans
+> accroche `udp/443`. L'UDP 443 était donc joignable depuis n'importe quelle IP en IPv4.
+> Redéploiement du script à faire. Plus tard, il faudra soit garder les ports en IPv4 seul, soit
+> activer l'IPv6 sur le réseau Docker. Contrôle : `sudo ss -lntup | grep docker-proxy` ne doit
+> plus montrer de `[::]:80` ni de `[::]:443` (sans `sudo`, `ss -p` n'affiche pas le nom des
+> processus des autres utilisateurs, et le `grep` ne trouve rien).
+
 **Ports filtrés** : `DOCKER-USER` est évalué après la traduction, donc il filtre les ports des
-**conteneurs**. Caddy publie `80:80` et `443:443`, ils coïncident. Un autre projet qui publierait
+**conteneurs**. Caddy publie 80 et 443 (TCP, IPv4 seul), ils coïncident. Un autre projet qui publierait
 `8080:80` serait aussi filtré.
 
 Le port 22 n'est pas concerné : voir §6.1.
