@@ -64,6 +64,69 @@ fait échouer la commande, donc le build), et la scène ne fait que le dessiner.
 ⚠️ **Ce qui suit sur NEXUS est historique** (en production du 2026-10-23 au 2026-10-31, #58, `854d1fe`) — D11 : le bureau 3D est
 remplacé par un noyau numérique et trois univers, avec navigation hybride et `ReadingPanel` en verre
 lumineux. Pour l'historique, `docs/nexus-prototype.md` §6 (enquête de performance). Les Phases 7 à 9 sont réorientées dans la roadmap.
+### Reprise du 2026-12-10
+
+**Intégré à `main`**
+
+- #161 aligne les contenus FR et EN sur les CV et les dépôts GitHub. Les deux PDF du CV ont été mis à jour.
+- #162 corrige le débordement des chiffres clés de l'accueil et ajoute un test E2E qui vérifie
+  qu'ils restent dans leurs tuiles.
+- #168 et #170 terminent et documentent la migration de l'origine vers Cloudflare Tunnel. Caddy sert
+  en HTTP sur le réseau Docker et `cloudflared` transporte le trafic. Voir `deploy/README.md` §6.4.
+- #169 met à jour Node.js vers 24.24.0.
+
+**Branche `feat/bloc-formation`**
+
+- La page Expériences affiche sous les postes les deux diplômes de l'École ENI (2022 et 2021),
+  dans un bloc « Formation » en français et « Education » en anglais.
+- La liste des diplômes est nommée par son titre. Le test E2E des expériences compte les postes
+  séparément. Un test de composant couvre les titres, la liste et le balisage des années.
+- La validation visuelle reste à faire sur la [page Expériences](http://localhost:3000/fr/experiences).
+
+### ⭐⭐⭐ Reprise du 2026-12-08 : refonte étendue à tout le site, D16, nouvelle machine
+
+**Machine** : le dépôt est maintenant sur `/home/debian/projects/portfolio` (Debian), sous **Docker
+rootless** — `.env` porte `HOST_UID=0` / `HOST_GID=0` (#154). Push et pull par HTTPS avec le jeton de
+`gh` : `git -c credential.helper= -c credential.helper='!gh auth git-credential' push -u
+https://github.com/aurelienFeignon/portfolio.git <branche>`. Fusion : `gh pr merge N --squash
+--delete-branch --match-head-commit <sha>`, puis suivre le run de `main` (5 jobs, déploiement compris).
+La pile augure, le pilote K2 et le journal des plages ne concernent PAS cette machine.
+⚠️ Échecs **locaux seulement**, connus : test `chmod` de `file-rate-limiter` (rootless ignore le
+chmod) ; sur le serveur de dev, cibles tactiles ×2 (bouton Next Dev Tools) et `meta robots` dupliqué
+de la 404 (échoue aussi sur `main`). La CI, elle, est verte.
+
+**Fusionné et déployé le 2026-12-08** (production à jour, les 5 jobs verts à chaque fois) :
+- #154 à #156 : `HOST_UID/GID` rootless ; garde d'isolation de la scène compatible maps indexées
+  (Next 16.5) ; `cross-spawn` / `source-map-js` rafraîchis (audit `--prod` propre). Renovate #150, #152.
+- **#157 — D16 / P8-26 : aucune carte 3D sur téléphone** (palier `none` sous 60rem, sans sonde WebGL ;
+  la scène est CACHÉE et non démontée quand la fenêtre rétrécit — démonter perd le contexte WebGL).
+- **#158 / #159 — P8-27 : toutes les pages au style de l'accueil.** Sections : variante `stage` de
+  `ReadingPanel` (contenu sur le fond, carte dans un cadre fixe à droite) ; fiches projet ET expérience
+  sur le modèle `Augure` (variante `reading`, colonne latérale : carte dans son cadre, « En bref »,
+  fiche suivante) ; contact, confidentialité, 404 : pages de lecture sans carte. La scène n'est visible
+  QUE dans un `[data-scene-frame]` mesuré (`scene-mount.tsx`).
+- **#160** (`376086a`) : liens externes en
+  nouvel onglet (`externalLink()`, `_blank` + `noopener`, garde E2E sur tout le sitemap) ; **sélecteur de
+  langue du bas des pages retiré** (doublon de « FR EN » de l'en-tête — choix de l'utilisateur : depuis
+  une fiche, changer de langue mène à la SECTION traduite).
+
+▶️ **À faire / à proposer** :
+1. **Validation visuelle par l'utilisateur** des pages refaites (ordinateur et téléphone), et des
+   libellés FR/EN de « En bref » de la fiche projet (Cadre, Période, Origine, Code, Projet suivant…) —
+   il a dit « on changera si ça me choque ».
+2. Entre 60rem et 64rem, le cadre d'une fiche est masqué : pas de carte sur les fiches dans cette plage
+   (préexistant, simple à corriger).
+3. Cadrage caméra de la section Expériences : bande vide en haut du cadre.
+4. Renovate : **#151 (Next 16.5)** attend un rebase de Renovate — accord de l'utilisateur pour la fusionner
+   dès sa CI verte ; #149 (Playwright 1.65.2) attend l'image Docker correspondante.
+5. Proposés, non engagés : test `chmod` compatible rootless ; audit des dépendances de dev (11
+   alertes) ; `lockFileMaintenance` Renovate.
+6. Toujours ouverts : P8-05, P8-11, P8-24 (CWV et GPU réels, à faire par l'utilisateur), P8-25 (validation
+   des maquettes) ; Phase 10 (P10-10, P10-17, entrée dans la navigation, levée de Cloudflare Access).
+
+⭐ Règle permanente : avant chaque push, `/code-review`, `/security-review` et `/simplify`. La fusion
+se fait toujours à la demande de l'utilisateur.
+
 ### ⭐⭐ Reprise du 2026-12-04 : refonte du design, D15
 
 **D15 (2026-12-04)** : la refonte suit les maquettes Claude Design (dossier de passation hors dépôt,
@@ -381,10 +444,12 @@ anticipée : c'est l'utilisateur qui valide.
   d'optimisation supplémentaire justifiée sur cet appareil. P8-11 reste ouverte pour les appareils
   non couverts. Le banc SwiftShader ne permet pas d'affirmer un gain sur un GPU réel.
 
-### Environnement de cette machine
+### Environnement de développement
 
-Le dépôt est sur `/opt/portfolio`. Le serveur de développement sert `http://localhost:3000/fr`
-(`make up-d`, puis **`make down` après** : fuite mémoire connue). ⚠️ Le port **3001** est tenu par
+Sur la machine actuelle, `make up-d` sert `http://localhost:3000/fr`. Arrêter le serveur avec
+`make down` après usage. Voir la reprise du 2026-12-08 pour la configuration Docker rootless.
+
+Sur l'ancienne machine (`/opt/portfolio`), le port **3001** était tenu par
 le Grafana de la pile augure : `make e2e-prod` échoue à recréer `portfolio-prod-web-1` sur ce port.
 Contournement utilisé le 2026-11-17 — une surcharge jetable qui retire la publication du port
 (les tests passent par `http://web:3000`, réseau interne) :
@@ -392,7 +457,7 @@ Contournement utilisé le 2026-11-17 — une surcharge jetable qui retire la pub
 `services: { web: { ports: !reset [] } }`. Captures mobiles : service `e2e` + script Playwright
 jetable, viewport 393 × 852, `--use-angle=swiftshader`.
 
-⛔⛔ **Cette machine est l'hôte de la pile augure, et des campagnes de mesure (« K2 », chantier
+⛔⛔ **L'ancienne machine est l'hôte de la pile augure, et des campagnes de mesure (« K2 », chantier
 MMA) y gèlent des plages** (novembre 2026, peut durer). **Avant tout conteneur, test, build, push
 ou fusion** : lire `~/mma-nocturne/COORDINATION-PLAGES-GELEES-K2-2026-11.md`, et demander au
 pilote K2 (session `augure-dev-*`, via `ListAgents`) ce qui est permis. Le 2026-11-25 : conteneurs

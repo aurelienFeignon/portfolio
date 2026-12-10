@@ -170,6 +170,29 @@ export const fr = {
     },
   },
 
+  /**
+   * Le bloc « Formation » de la page Expériences, repris mot pour mot du CV. Une
+   * donnée d'interface et non une entité de `content/` : deux diplômes, sans
+   * fiche à ouvrir.
+   */
+  education: {
+    heading: 'Formation',
+    items: [
+      {
+        title: 'Concepteur Développeur d’Applications',
+        year: 2022,
+        school: 'École ENI',
+        level: 'RNCP 6 (Bac+3/4)',
+      },
+      {
+        title: 'Développeur Web et Web Mobile',
+        year: 2021,
+        school: 'École ENI',
+        level: 'RNCP 5 (Bac+2)',
+      },
+    ],
+  },
+
   /** La colonne latérale d'une fiche de projet (P8-27), sur le modèle de la fiche d'expérience. */
   project: {
     facts: {

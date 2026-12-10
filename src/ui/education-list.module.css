@@ -1,0 +1,26 @@
+/* Le bloc « Formation » : la carte d'une expérience, voir `experience-list.module.css`. */
+
+/*
+ * L'écart entre le titre et la liste vit sur le bloc, pas en marge du titre :
+ * `sectionHeading` pose déjà la marge du `h2`, et deux classes d'égale
+ * spécificité se départageraient par l'ordre de chargement des feuilles.
+ */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/*
+ * Dans une carte d'expérience, le lien du poste (cible tactile) écarte le titre
+ * de la ligne suivante ; un diplôme, sans lien, retrouve cet air ici. Un
+ * `padding` et non une marge, que `.role` remet à zéro.
+ */
+.title {
+  padding-bottom: var(--space-2);
+}
+
+/* L'année, dans la voix des périodes (`date-range.module.css`). */
+.year {
+  composes: range from './date-range.module.css';
+}
