@@ -1,5 +1,13 @@
+import type { Page } from '@playwright/test'
+
 import { detailPath } from '../support/sitemap'
 import { expect, test } from '../support/test'
+
+async function navigationPrincipale(page: Page) {
+  const menu = page.getByRole('banner').locator('summary')
+  if (await menu.isVisible()) await menu.click()
+  return page.getByRole('navigation', { name: 'Navigation principale' })
+}
 
 /**
  * Le chrome documentaire du site (P4-02) : bannière, navigation marquée, pied de
@@ -24,7 +32,7 @@ test.describe('chrome du site', () => {
     await expect(page.getByRole('banner')).toBeVisible()
     await expect(page.getByRole('contentinfo')).toBeVisible()
 
-    const nav = page.getByRole('navigation', { name: 'Navigation principale' })
+    const nav = await navigationPrincipale(page)
     await expect(nav.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'true')
     await expect(nav.locator('a[aria-current]')).toHaveCount(1)
   })
@@ -43,7 +51,7 @@ test.describe('chrome du site', () => {
     // copie maison est exactement ce que ce module a été créé pour éviter.
     await page.goto(await detailPath(page.request, 'fr', 'projects'))
 
-    const nav = page.getByRole('navigation', { name: 'Navigation principale' })
+    const nav = await navigationPrincipale(page)
     await expect(nav.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'true')
     await expect(nav.locator('a[aria-current="page"]')).toHaveCount(0)
   })
@@ -53,7 +61,7 @@ test.describe('chrome du site', () => {
     // mauvaise valeur, ou l'oublie. Une seule page ne peut pas le montrer.
     await page.goto('/fr/skills')
 
-    const nav = page.getByRole('navigation', { name: 'Navigation principale' })
+    const nav = await navigationPrincipale(page)
     await expect(nav.getByRole('link', { name: 'Compétences' })).toHaveAttribute(
       'aria-current',
       'true',

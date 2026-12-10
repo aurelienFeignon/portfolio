@@ -43,7 +43,7 @@ describe('en-tête du site', () => {
 
     const banner = screen.getByRole('banner')
     expect(banner).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Navigation principale' })).toBe(
+    expect(screen.getAllByRole('navigation', { name: 'Navigation principale' })[0]).toBe(
       banner.querySelector('nav'),
     )
   })
@@ -95,14 +95,14 @@ describe('en-tête du site', () => {
 
     expect(screen.getByRole('link', { name: MARQUE })).toHaveAttribute('aria-current', 'page')
     for (const section of ['Expériences', 'Projets', 'Compétences']) {
-      expect(screen.getByRole('link', { name: section })).not.toHaveAttribute('aria-current')
+      expect(screen.getAllByRole('link', { name: section })[0]).not.toHaveAttribute('aria-current')
     }
   })
 
   it('transmet une section à la navigation, sans marquer la marque', () => {
     renderHeader({ current: 'skills' })
 
-    expect(screen.getByRole('link', { name: 'Compétences' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Compétences' })[0]).toHaveAttribute(
       'aria-current',
       'true',
     )
@@ -112,7 +112,7 @@ describe('en-tête du site', () => {
   it('porte le bouton du CV, qui mène à la page de contact (D15)', () => {
     renderHeader()
 
-    const resume = screen.getByRole('link', { name: 'Recevoir le CV' })
+    const resume = screen.getAllByRole('link', { name: 'Recevoir le CV' })[0]
     expect(resume).toHaveAttribute('href', '/fr/contact')
     expect(resume).not.toHaveAttribute('aria-current')
   })
@@ -120,7 +120,7 @@ describe('en-tête du site', () => {
   it('marque le bouton du CV sur la page de contact', () => {
     renderHeader({ current: 'contact' })
 
-    expect(screen.getByRole('link', { name: 'Recevoir le CV' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Recevoir le CV' })[0]).toHaveAttribute(
       'aria-current',
       'page',
     )
