@@ -354,11 +354,12 @@ ssh aurel@<ip> 'SSH_ORIGINAL_COMMAND="deploy <sha40>" /srv/portfolio/deploy.sh'
 
 ---
 
-## 4.2 Le site est volontairement fermé au public
+## 4.2 Historique de la fermeture du portfolio par Cloudflare Access
 
-Depuis le 2026-08-15, `aurelienfeignon.com` est derrière **Cloudflare Access**, avec authentification
-**OTP par e-mail**, et le restera **tant que le portfolio n'est pas terminé**. Décision de
-l'utilisateur : le site est déployé et fonctionne, il n'est simplement pas encore montrable.
+Le portfolio est public et indexable depuis la bascule documentée au §6.4.
+
+À partir du 2026-08-15, l'accès au portfolio était limité par **Cloudflare Access**, avec
+authentification **OTP par e-mail**, pendant sa préparation.
 
 ⚠️ **Conséquence pour tout diagnostic.** Une requête anonyme sur n'importe quelle URL renvoie une
 redirection 302 vers `augure.cloudflareaccess.com/cdn-cgi/access/login/…`. Cela **ressemble** à une
@@ -511,7 +512,9 @@ certificat, et sert six noms (apex, `www`, `watchdog`, `ntfy`, `collecte`, `prom
 Le snippet `https_seul` du `Caddyfile` renvoie vers `https://` le visiteur venu en clair chez
 Cloudflare ; tout nouveau site doit l'importer.
 
-L'application sur le VPS et ses vérifications seront consignées ici une fois exécutées.
+**Validations après la bascule (#168).** Les six noms passent par `portfolio-edge`. Depuis
+l'extérieur, les requêtes HTTP directes vers l'origine expirent en IPv4 et en IPv6. L'accès SSH et
+le déploiement GitHub Actions via SSH ont été validés avec le pare-feu Hetzner en place.
 
 > ⛔ **Ne jamais republier 80 ou 443 sur l'origine.** Ce serait rouvrir un chemin qui ne passe pas
 > par le tunnel, que plus rien ne filtre, et qui contourne Cloudflare Access. Et c'est pire que
@@ -532,7 +535,7 @@ et une seule ouverture, `22/tcp`, en IPv4 et en IPv6 :
 22/tcp (v6)                ALLOW       Anywhere (v6)
 ```
 
-**Pare-feu réseau Hetzner cible** (documentation seulement, non appliqué à ce jour) :
+**Pare-feu réseau Hetzner** : actif lors de la validation. Règles de référence :
 
 | Sens | Règles |
 |---|---|
@@ -563,10 +566,21 @@ pare-feu Hetzner, en amont, évite la saturation du lien.
   pouvait pointer une zone sur l'IP de l'origine et contourner Access. Coupé pour les noms passés
   au tunnel (`abort`, #166), puis sans objet à l'étape 5.
 
-### 6.4 Tunnel Cloudflare `portfolio-edge`, sans route — exécuté le 2026-12-09
+### 6.4 Tunnel Cloudflare `portfolio-edge` — état après la bascule
 
-Première étape de la bascule de l'origine vers un tunnel : le connecteur tourne, mais **aucun nom
-ne passe encore par lui**. Le trafic suit toujours le chemin du §6.3.
+Les six noms publics sont routés vers le tunnel depuis le DNS Cloudflare. Les règles d'ingress
+envoient chaque requête à `http://caddy:80` sur le réseau Docker `edge`.
+
+| Service | Validation après la bascule |
+|---|---|
+| Portfolio | Portfolio public et indexable. |
+| Alias du portfolio | Redirection vers le domaine principal. |
+| Prométhée | Interface protégée par Cloudflare Access, puis connexion à l'application. |
+| Watchdog | Interface protégée par Cloudflare Access. Sondes opérationnelles pendant les dix minutes de validation. |
+| ntfy | Notification de test reçue sur le téléphone. Les scripts de publication utilisent HTTPS. |
+| Collecte | Cible UP dans Prometheus, scrapes réguliers et aucune alerte `SecoursCollecteInjoignable`. |
+
+#### Installation initiale du connecteur (#164)
 
 **Mode géré en local**, et non depuis le tableau de bord : [`cloudflared/config.yml`](./cloudflared/config.yml)
 liste explicitement les noms servis (tous vers `http://caddy:80`, Caddy route par vhost) et renvoie
@@ -598,7 +612,7 @@ docker compose config --quiet && docker compose up -d cloudflared
 `up -d cloudflared` ne recrée pas Caddy : son empreinte de configuration est inchangée, vérifiée
 avant et après.
 
-**Vérifié le 2026-12-09 à 09:45 UTC** :
+**Vérifié avant la bascule DNS, le 2026-12-09 à 09:45 UTC** :
 
 - `docker logs edge-cloudflared-1` : 4 connexions enregistrées (QUIC, datacenters de Francfort) ;
 - `edge-cloudflared-1` en `healthy`, et
@@ -624,8 +638,25 @@ Networks → Tunnels, *Public hostnames* vide) reste le contrôle direct.
 > ⛔ **Les sites Caddy restent en `http://`.** Un site en HTTPS seul redirigerait vers `https://`
 > une requête reçue du tunnel en `http://caddy:80`, qui repasserait par le tunnel, en boucle.
 
-**Retour arrière** : `docker compose rm -sf cloudflared`, puis remettre la sauvegarde du compose.
-Le tunnel continue d'exister côté Cloudflare. Le supprimer demande un nouveau `login`, hors du VPS.
+#### Retour arrière après la bascule (#168)
+
+1. **Application portfolio** — utiliser le rollback de l'image (§4), puis vérifier la révision
+   servie (§7.3 bis).
+2. **Pile edge** — rétablir une version connue du compose, du Caddyfile et de la configuration
+   d'ingress qui conserve le tunnel, Caddy en HTTP interne et zéro port publié. Préserver le
+   volume `caddy_data` (§6.5) et les identifiants du tunnel. Depuis `/srv/edge`, valider par
+   `docker compose config --quiet`, puis appliquer avec `docker compose up -d`. Si le contenu
+   de `cloudflared/config.yml` a changé, recréer le connecteur avec
+   `docker compose up -d --force-recreate cloudflared`.
+3. **DNS ou Access** — restaurer une route DNS qui pointe vers le tunnel et, selon le service,
+   une politique Access qui conserve les restrictions attendues. Garder le connecteur actif
+   pendant l'opération.
+
+Après un retour arrière, reprendre les contrôles du tableau. Vérifier qu'une session anonyme
+est bloquée sur les interfaces protégées et que les sondes restent opérationnelles. Confirmer
+que l'origine reste inaccessible en direct en IPv4 et IPv6 et que le déploiement SSH fonctionne.
+Le constat de migration valide l'état final. Ces étapes de retour arrière servent de procédure de
+reprise.
 
 ### 6.5 Secret de `collecte`
 
@@ -682,21 +713,15 @@ aurait donc été **verte sur un site éteint** — c'est-à-dire exactement la 
 rendrait la sonde décorative sans rien faire rougir. Le banc le tient avec le corps managé
 réellement observé pendant l'arrêt.
 
-### 7.2 L'application Access qui rend la sonde possible
+### 7.2 Accès public à la sonde
 
-Le site est fermé au public (§4.2) : une requête anonyme reçoit une 302 **produite par Cloudflare**,
-donc verte même conteneur arrêté. Une application Access dédiée ouvre le seul chemin sondé.
+La sonde interroge `/robots.txt` anonymement. Le portfolio est public et indexable d'après le
+constat de migration (§6.4). Une redirection vers Access fait échouer la sonde.
 
-| Champ | Valeur |
-|---|---|
-| Type | Self-hosted |
-| Nom | `portfolio — robots.txt (sonde)` |
-| Hostname / Path | `aurelienfeignon.com` / `robots.txt` |
-| Politique | **Bypass**, Include **Everyone** |
-
-L'application la plus spécifique l'emporte sur celle qui couvre `aurelienfeignon.com/*`. **Vérifié
-le 2026-08-17** : `/robots.txt` rend 200, tandis que `/`, `/fr`, `/sitemap.xml` et `/fr/skills`
-rendent toujours 302 vers `cloudflareaccess.com`. Le reste du site n'a pas bougé.
+**Historique (2026-08-17).** Pendant la fermeture du portfolio (§4.2), une exception Access
+limitée à `/robots.txt` permettait à la sonde d'interroger l'application depuis l'extérieur.
+La vérification avait confirmé une réponse 200 sur ce chemin et une redirection vers Access
+sur les autres pages vérifiées.
 
 ### 7.3 Quand l'alerte crie
 
@@ -707,11 +732,21 @@ connaître, parce qu'elles se perdent sans rien casser :
 - ⚠️ **la notification part vers le compte qui a créé ou modifié en dernier la ligne `cron`.** Si
   quelqu'un d'autre y touche, les alertes le suivent.
 
-Le message d'échec nomme lui-même quoi regarder, dans cet ordre — les trois commandes sont au §4 :
+Depuis la migration, le statut HTTP aide à choisir le premier contrôle :
 
-1. **l'état de la pile** — `status` dit si le conteneur tourne et sur quel tag ;
-2. **les journaux** du service `web`, puis ceux de `caddy` si `web` est sain ;
-3. **le retour arrière** — `rollback` ramène au tag précédent, mesuré à 9 s en P1-15.
+| Signal | Où chercher |
+|---|---|
+| `502` | Vérifier les journaux de `cloudflared` et de Caddy. Une erreur de connexion à `http://caddy:80` oriente vers Caddy ou le réseau Docker `edge`. Si Caddy répond, vérifier son accès au service `web`. |
+| `530` avec le code Cloudflare `1033` | Vérifier l'état du tunnel `portfolio-edge`, les journaux de `cloudflared`, la route DNS et l'accès sortant sur le port `7844`. |
+
+```bash
+ssh portfolio 'docker compose -f /srv/edge/docker-compose.yml ps'
+ssh portfolio 'docker compose -f /srv/edge/docker-compose.yml logs --tail 100 cloudflared caddy'
+```
+
+Si le problème vient du dernier déploiement applicatif, consulter l'état et les journaux de
+`web`, puis utiliser le rollback du §4. Pour la pile edge, suivre le §6.4.
+[Diagnostic Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/troubleshooting/).
 
 ⭐ La sonde rejoue à la main par `make check-uptime` — **le même script, le même argument**, dans le
 conteneur de développement au lieu du runner. Un mécanisme d'alerte qu'on ne peut pas rejouer est un
@@ -764,7 +799,7 @@ servir depuis la périphérie, la sonde verrait une révision périmée jusqu'à
 
 Pas une simulation : le conteneur de production a réellement été arrêté, la sonde a été lancée
 **depuis GitHub**, et le site remis debout. 58 secondes d'indisponibilité, aucun visiteur — le site
-est fermé au public.
+était alors fermé au public.
 
 ```text
 11:57:22Z   sonde (site sain)      → succès en 16 s
@@ -857,7 +892,7 @@ jamais ce risque. Il n'existe que quand le projet **dort**, c'est-à-dire quand 
 celui de **Cloudflare**, qu'il renouvelle seul : en mesurer les jours restants promettrait « TLS
 surveillé » en observant ce qui ne peut pas casser. Depuis le 2026-12-09, l'origine n'en a plus
 (§6.3) : Cloudflare rejoint Caddy par le tunnel, en HTTP. Jusque-là, le certificat de Caddy pouvait
-expirer, et Cloudflare répondait alors **526**, que la sonde nomme encore.
+expirer, et Cloudflare répondait alors **526**. Les diagnostics du tunnel sont décrits au §7.3.
 
 ⚠️ **Ce qu'elle ne surveille pas du tout** : le disque, la mémoire, les mises à jour de sécurité, la
 dérive du pare-feu de l'hôte (§6.3). Ce sont d'autres moitiés de R-15, et
