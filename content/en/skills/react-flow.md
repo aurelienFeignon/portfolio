@@ -6,4 +6,4 @@ level: 4
 featured: false
 ---
 
-Interactive workflow modelling in Askor, and network-architecture editing in Augure.
+Graphical process editor in Askor (Process/Flow module), and network-architecture editing in Augure.

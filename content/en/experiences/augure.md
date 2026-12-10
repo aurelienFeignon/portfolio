@@ -9,6 +9,7 @@ technologies:
   - nodejs
   - react
   - react-flow
+  - websocket
   - prisma
   - pydantic
   - postgresql
@@ -37,7 +38,7 @@ technologies:
   - automated-testing
 highlights:
   - "Product-integrated agentic conversational assistant: a tool-calling orchestrator exposing 27 business tools to the model, with streaming responses."
-  - "LLM multi-provider abstraction: unified client interface with Anthropic, OpenAI and self-hosted Ollama adapters, API keys encrypted at rest."
+  - "LLM multi-provider abstraction: unified client interface with Anthropic, OpenAI, Gemini, and self-hosted Ollama and bonsai adapters, API keys encrypted at rest."
   - "Event-driven microservices architecture: about thirty specialised workers orchestrated by RabbitMQ, with dead-letter queues, supervision and idempotent retries."
   - "End-to-end machine-learning pipeline: ingestion, features, TensorFlow/Keras and XGBoost training, GPU inference via NVIDIA Triton."
   - A 35-chapter architecture RFC with 169 tracked decisions, turning the platform into an auditable research lab.

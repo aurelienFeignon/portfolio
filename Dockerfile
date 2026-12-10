@@ -8,9 +8,9 @@
 #
 # L'image est pinnée par digest : le tag seul est mutable et ferait dériver
 # silencieusement l'environnement. Les deux valeurs se mettent à jour ensemble.
-#   node:24.19.0-bookworm-slim — Node 24 « Krypton », LTS active au 2026-08-11
-ARG NODE_VERSION=24.19.0
-ARG NODE_IMAGE_DIGEST=sha256:3638d9a6fe4030bd716be989438248074489337ba3275657f93595428be4fc03
+#   node:24.24.0-bookworm-slim — Node 24 « Krypton », correctifs de sécurité du 2026-12-09
+ARG NODE_VERSION=24.24.0
+ARG NODE_IMAGE_DIGEST=sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 
 # ---------------------------------------------------------------------------
 # base — socle commun : Node, pnpm via corepack, utilisateur non privilégié

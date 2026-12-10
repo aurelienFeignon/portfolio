@@ -314,34 +314,41 @@ test.describe('accessibilité — le parcours au clavier', () => {
      */
     await page.goto('/fr')
 
-    const focusable = page.locator('a[href], button:not([disabled])')
-    const count = await focusable.count()
+    /*
+     * ⚠️ **Un seul aller-retour vers la page, pas quatre par élément.** La
+     * version élément par élément (`isVisible`, `evaluate`, `focus`, `evaluate`)
+     * coûtait ~1,8 s par lien sur un runner de CI sans GPU, où la scène occupe
+     * le thread principal : à 17 liens, le test dépassait ses 30 s au hasard des
+     * runners (`main` rouge le 2026-12-09, trace : 32 `evaluate` à 587 ms en
+     * moyenne). La mesure est la même : `locator.focus()` appelle `node.focus()`
+     * dans la page, exactement ce que fait cette boucle.
+     */
+    const { count, invisible } = await page.evaluate(() => {
+      const nodes = [...document.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')]
+      const styleOf = (node: HTMLElement) => {
+        const style = getComputedStyle(node)
+        return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.boxShadow].join(
+          '|',
+        )
+      }
+      const found: string[] = []
+      for (const node of nodes) {
+        // Un élément non rendu (`display: none`, comme le lien du CV du pied de page, réservé au
+        // téléphone) ne reçoit pas le focus : la tabulation ne l'atteint pas, rien à indiquer.
+        // Même définition que `isVisible()` de Playwright : boîte non vide, pas `visibility: hidden`.
+        const box = node.getBoundingClientRect()
+        if (box.width === 0 || box.height === 0) continue
+        if (getComputedStyle(node).visibility === 'hidden') continue
+
+        const atRest = styleOf(node)
+        node.focus()
+        const atFocus = styleOf(node)
+        if (atRest === atFocus) found.push(node.outerHTML.slice(0, 80))
+      }
+      return { count: nodes.length, invisible: found }
+    })
+
     expect(count, 'aucun élément focusable sur l’accueil').toBeGreaterThan(0)
-
-    const invisible: string[] = []
-
-    for (let index = 0; index < count; index += 1) {
-      const element = focusable.nth(index)
-      // Un élément non rendu (`display: none`, comme le lien du CV du pied de page, réservé au
-      // téléphone) ne reçoit pas le focus : la tabulation ne l'atteint pas, rien à indiquer.
-      if (!(await element.isVisible())) continue
-
-      const styleOf = () =>
-        element.evaluate((node) => {
-          const style = getComputedStyle(node)
-          return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.boxShadow].join(
-            '|',
-          )
-        })
-
-      const atRest = await styleOf()
-      await element.focus()
-      const atFocus = await styleOf()
-
-      if (atRest === atFocus)
-        invisible.push(await element.evaluate((n) => n.outerHTML.slice(0, 80)))
-    }
-
     expect(invisible).toEqual([])
   })
 

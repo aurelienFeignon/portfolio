@@ -20,20 +20,48 @@ services:
     security_opt:
       - no-new-privileges:true
     init: true
-    ports:
-      - '80:80'
-      - '443:443'
-      - '443:443/udp' # HTTP/3
+    # Aucun port publié (2026-12-09, étape 5) : tout le trafic web arrive par le
+    # tunnel (service cloudflared, réseau `edge`, http://caddy:80). L'origine
+    # n'expose plus 80/443 ; le filtre CF-ORIGIN et la publication IPv4 seule
+    # (#163) deviennent sans objet.
     environment:
       # Absent ou vide => Compose refuse de demarrer, plutot que de servir un
       # site sur un nom vide.
       - SITE_DOMAIN=${SITE_DOMAIN:?SITE_DOMAIN manquant dans /srv/edge/.env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      # Les certificats vivent ici : sans ce volume, chaque redemarrage
-      # redemande un certificat et se heurte aux quotas Let's Encrypt.
+      # Porte /data/secrets/collecte-basic-auth (non versionne) : sans ce
+      # fichier, Caddy refuse de demarrer et les six sites tombent. Ce n'est
+      # PAS un cache jetable : ne pas le recreer sans sauvegarder ce secret
+      # (deploy/README.md §6.5). Il portait aussi les certificats jusqu'a
+      # l'etape 5 du tunnel (2026-12-09).
       - caddy_data:/data
       - caddy_config:/config
+    networks:
+      - edge
+
+  # Tunnel Cloudflare (deploy/cloudflared/config.yml). Aucun `ports:` : le tunnel
+  # n'ouvre que des connexions sortantes. Image épinglée par digest, comme Caddy.
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --metrics 127.0.0.1:2000 --config /etc/cloudflared/config.yml run
+    mem_limit: 128m
+    memswap_limit: 128m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ['CMD', 'cloudflared', 'tunnel', '--metrics', '127.0.0.1:2000', 'ready']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      # Le temps d'établir les connexions vers Cloudflare.
+      start_period: 20s
+    volumes:
+      # config.yml doit être lisible par l'uid 65532 (644) ; credentials.json lui
+      # appartient, en 600.
+      - ./cloudflared/config.yml:/etc/cloudflared/config.yml:ro
+      - ./cloudflared/credentials.json:/etc/cloudflared/credentials.json:ro
     networks:
       - edge
 

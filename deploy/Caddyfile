@@ -2,18 +2,56 @@
 #
 # Ce fichier appartient au reverse proxy, PAS au portfolio : le VPS est destiné à
 # héberger d'autres projets, et le cycle de vie du portfolio (déploiement, arrêt,
-# rollback) ne doit jamais toucher au TLS des autres sites. Le portfolio rejoint
-# le proxy par un réseau Docker externe partagé et n'expose aucun port.
+# rollback) ne doit jamais toucher aux autres sites. Le portfolio rejoint le proxy
+# par un réseau Docker externe partagé et n'expose aucun port.
 #
 # Le domaine vient de l'environnement — jamais écrit en dur ici (P1-17).
 #   SITE_DOMAIN=aurelienfeignon.com
+#
+# Depuis le 2026-12-09 (étape 5 du tunnel), tout le trafic arrive par cloudflared
+# (réseau `edge`, http://caddy:80). Le TLS est terminé par Cloudflare : Caddy ne
+# sert que du HTTP, n'écoute que :80, ne publie aucun port et ne gère plus aucun
+# certificat.
+#
+# Tout nouveau site s'écrit `http://nom` et importe `https_seul`. Sans le
+# préfixe http://, Caddy rallumerait le HTTPS automatique : redirection vers
+# https:// d'une requête reçue du tunnel, qui reviendrait par lui, en boucle.
+# Sans `https_seul`, le visiteur venu en http:// serait servi en clair.
+{
+	servers {
+		# Aucun port publié : seuls des pairs du réseau `edge` joignent Caddy, et ils
+		# sont crus pour X-Forwarded-* (dont X-Forwarded-Proto: https, dont dépend le
+		# CSRF de healthchecks) et CF-Connecting-IP. Ce n'est pas seulement
+		# cloudflared : tout conteneur de `edge` est cru, mais il joint déjà les
+		# services en direct, sans Caddy ni Access, donc cette confiance ne lui
+		# donne rien de plus.
+		# ⛔ Ne jamais republier 80/443 sans revoir ce bloc : tout client arrivant
+		# par docker-proxy aurait une source privée, serait cru, et contournerait
+		# Access (l'ancien chemin n'est plus filtré par rien).
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP X-Forwarded-For
+	}
+}
 
-{$SITE_DOMAIN} {
+# Le visiteur arrivé en http:// chez Cloudflare est renvoyé vers https:// :
+# Caddy ne voit que du HTTP, et seul X-Forwarded-Proto (posé par Cloudflare, cru
+# grâce à trusted_proxies) dit en quoi le visiteur est venu. Sans cela, il serait
+# servi en clair, et le HSTS, ignoré sur HTTP, ne le rattraperait jamais.
+# 308 et non 301 : la méthode et le corps sont conservés (ntfy, collecte).
+# Sans X-Forwarded-Proto (test local depuis le réseau `edge`), rien ne change.
+(https_seul) {
+	@en_clair header X-Forwarded-Proto http
+	redir @en_clair https://{host}{uri} 308
+}
+
+http://{$SITE_DOMAIN} {
+	import https_seul
 	encode zstd gzip
 
 	header {
 		# HSTS : un an, sous-domaines inclus. Posé ici et non dans l'application,
 		# pour que l'en-tête existe même si le conteneur applicatif est arrêté.
+		# Cloudflare le transmet au navigateur, qui le reçoit en HTTPS.
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
@@ -36,6 +74,43 @@
 }
 
 # Une seule origine canonique : `www` redirige, il ne sert pas.
-www.{$SITE_DOMAIN} {
+http://www.{$SITE_DOMAIN} {
 	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+http://watchdog.{$SITE_DOMAIN} {
+	import https_seul
+	encode zstd gzip
+
+	reverse_proxy augure-healthchecks:8000
+}
+
+# Collecte de secours Augure (infra/secours, 2026-10-25)
+http://ntfy.{$SITE_DOMAIN} {
+	import https_seul
+	reverse_proxy ntfy:80
+}
+
+http://collecte.{$SITE_DOMAIN} {
+	import https_seul
+	# Le hash bcrypt n'est pas versionné (dépôt public) : il vit dans le volume de
+	# données (/data/secrets/collecte-basic-auth, une ligne « utilisateur hash »).
+	basic_auth {
+		import /data/secrets/collecte-basic-auth
+	}
+	# Fraîcheur par flux des deux workers (même basic_auth) ; le reste va à la capture.
+	handle_path /hl/* {
+		reverse_proxy hl-c:9488
+	}
+	handle_path /liquidations/* {
+		reverse_proxy liquidation:9487
+	}
+	handle {
+		reverse_proxy capture:9490
+	}
+}
+
+http://promethee.{$SITE_DOMAIN} {
+	import https_seul
+	reverse_proxy promethee:8080
 }

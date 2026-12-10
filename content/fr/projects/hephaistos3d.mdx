@@ -1,36 +1,65 @@
 ---
 slug: hephaistos3d
 title: Hephaistos 3D
-summary: "Transformer une image 2D en objet 3D sur un GPU auto-hébergé : intégration du modèle Idol, qualification matérielle et moteur d'inférence en développement."
+summary: "Transformer une image 2D en objet 3D sur son propre GPU NVIDIA : une application auto-hébergée autour du modèle Idol, avec file de travaux, suivi réel de la progression et bibliothèque."
 type: personal
 featured: true
 technologies:
   - python
+  - fastapi
+  - pytorch
+  - pydantic
   - typescript
   - nextjs
   - docker
   - cuda
+  - github-actions
   - automated-testing
   - documented-architecture
+figures:
+  - value: '~43 s'
+    label: par génération, sur RTX 5070
+  - value: '262 144'
+    label: gaussiennes par objet
+  - value: '7,3 Gio'
+    label: pic de VRAM mesuré
+  - value: 'P0 → P3'
+    label: étapes validées sur GPU réel
 startedAt: '2026'
 links:
   repository: https://github.com/aurelienFeignon/hephaistos3d
 ---
 
-Hephaistos 3D explore la génération d'objets 3D à partir d'une seule image, avec le modèle
-**Idol de Sperid Labs** et une représentation en Gaussian Splatting. L'objectif est de maîtriser
-la chaîne sur ma propre infrastructure NVIDIA, de l'installation des poids à l'export du résultat.
+Hephaistos 3D transforme **une seule image en objet 3D**, représenté en Gaussian Splatting, avec le
+modèle **Idol de Sperid Labs**, sur une carte NVIDIA que l'on possède. L'objectif est de maîtriser
+toute la chaîne sur ma propre infrastructure, de l'installation des poids à l'export du résultat.
+
+Ce qu'un utilisateur y fait, concrètement :
+
+- **déposer une image** (JPEG, PNG, WebP), choisir un préréglage et lancer la génération ;
+- **suivre la progression réelle** — l'étape et le pas d'échantillonnage en cours, jamais un
+  pourcentage inventé — et annuler à tout moment ;
+- **retrouver ses objets** dans une bibliothèque.
 
 ## Mon travail
 
-- Concevoir l'application, le contrat d'API et la séparation entre interface web et worker GPU.
-- Qualifier le modèle sur du matériel réel avant de construire le parcours utilisateur.
-- Préparer une file de travaux persistante, l'annulation et un suivi par étapes de calcul.
-- Tracer les contraintes de mémoire, les décisions techniques et les licences des dépendances.
+- Concevoir l'application, le contrat d'API et la séparation entre interface Next.js, API FastAPI
+  et worker GPU.
+- Qualifier le modèle sur du matériel réel avant de construire le parcours utilisateur, et mesurer
+  ce qu'il consomme.
+- Bâtir une file de travaux persistante sur SQLite, l'annulation, et un worker GPU qui libère toute
+  sa VRAM lorsqu'il est inactif.
+- Faire tourner tests, lint et typage à chaque push en intégration continue, sans GPU ; les tests
+  qui demandent une carte et les poids sont lancés à la main.
+- Tracer les décisions techniques et les licences des dépendances.
 
 ## État du projet
 
-La faisabilité GPU est validée ; **le moteur d'inférence est en cours de développement et
-l'interface n'est pas encore utilisable**. La visualisation dans le navigateur et l'export PLY
-font partie du parcours prévu. Les poids ont leurs propres conditions : le VAE FLUX employé
-impose notamment une restriction d'usage commercial. Je développe l'intégration, pas le modèle Idol.
+Les étapes P0 à P3 sont validées : backend, intégration Compose CPU/GPU et interface Studio
+fonctionnent de bout en bout avec Idol sur un vrai GPU. **La visualisation 3D dans le navigateur et
+le téléchargement du PLY sont la prochaine étape.** L'interface n'a pas encore de contrôle d'accès :
+elle n'écoute que sur la machine locale.
+
+Le code est publié sous licence Apache-2.0, mais les poids ont leurs propres conditions : le VAE
+FLUX employé interdit notamment tout usage commercial des générations. Je développe l'intégration,
+pas le modèle Idol.

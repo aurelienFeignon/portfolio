@@ -1,0 +1,38 @@
+# Tunnel Cloudflare de la pile « edge » — copié en /srv/edge/cloudflared/config.yml.
+#
+# L'UUID n'est pas un secret : sans credentials.json, il ne permet rien.
+# credentials.json (identifiants du tunnel) n'est jamais versionné ; il est posé
+# à la main sur le VPS, propriétaire 65532 (utilisateur nonroot de l'image), 600.
+# cert.pem (`cloudflared tunnel login`) a des droits sur tout le compte
+# Cloudflare : il ne va jamais sur le VPS.
+#
+# Liste explicite : ce fichier décide de ce que l'origine expose ; un nom absent
+# d'ici renvoie 404 même si un CNAME pointe sur le tunnel. Ajouter un nom passe
+# donc par une PR, puis par un redémarrage de cloudflared. Les noms sont écrits
+# en dur (cloudflared ne lit pas l'environnement) ; ils sont de toute façon déjà
+# publics, par les journaux Certificate Transparency (anciens certificats de
+# Caddy, certificats de Cloudflare).
+#
+# Pas de httpHostHeader : Caddy et ALLOWED_HOSTS ont besoin du Host d'origine.
+#
+# ⚠️ Les sites Caddy doivent rester en http:// (étape 5, 2026-12-09) : un site
+# repassé en HTTPS seul redirigerait vers https:// une requête reçue du tunnel
+# en http://caddy:80, et elle reviendrait par le tunnel, en boucle.
+
+tunnel: 8186ff28-a05a-40c6-9389-070e20f8bfc8
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: aurelienfeignon.com
+    service: http://caddy:80
+  - hostname: www.aurelienfeignon.com
+    service: http://caddy:80
+  - hostname: promethee.aurelienfeignon.com
+    service: http://caddy:80
+  - hostname: watchdog.aurelienfeignon.com
+    service: http://caddy:80
+  - hostname: ntfy.aurelienfeignon.com
+    service: http://caddy:80
+  - hostname: collecte.aurelienfeignon.com
+    service: http://caddy:80
+  - service: http_status:404
