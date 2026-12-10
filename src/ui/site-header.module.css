@@ -64,70 +64,110 @@
   text-decoration: underline;
 }
 
-/*
- * P8-05 — sur un téléphone, nom et navigation sur UNE ligne : sur deux, l'en-tête prenait
- * 128 px sur 852 (Xiaomi 14T Pro, 2026-11-17), autant de moins pour la scène et le contenu.
- * Le nom complet, précédé du logo, ne tient pas à côté des trois liens sous 34rem : le logo
- * seul le remplace à l'œil (D15), et le nom reste lu par les lecteurs d'écran (hors écran,
- * pas `display: none`).
- * ⚠️ Un écran plus étroit que la ligne (≈ 330 px) retombe sur deux lignes : `flex-wrap`.
- * La navigation s'y compacte aussi, ICI et non dans `site-nav.module.css` : un seul seuil
- * tient la ligne, et la navigation n'a pas d'autre hôte que l'en-tête.
- */
-@media (max-width: 33.999rem) {
+.menuToggle {
+  composes: tapTarget from './tap-target.module.css';
+}
+
+.mobileNavigation {
+  display: none;
+}
+
+@media (width < 34rem) {
   .inner {
-    gap: var(--space-1);
+    flex-wrap: nowrap;
+    gap: var(--space-2);
     padding-block: var(--space-1);
   }
 
-  /*
-   * P8-23 : sous WebKit à 390 px, « EN » passait à la ligne (e2e de #142, 52 px plus bas). La
-   * marque descend d'un cran — le logo est en `em`, il suit —, et chaque espace se resserre.
-   */
   .brand {
+    margin-inline-end: auto;
     font-size: var(--text-base);
   }
 
-  .inner nav ul {
-    gap: 0;
+  .desktopNavigation,
+  .desktopResume {
+    display: none;
   }
 
-  .language {
-    min-width: 0;
-    padding-inline: var(--space-2);
+  .mobileNavigation {
+    display: block;
   }
 
-  /*
-   * Hors écran, au-dessus de l'en-tête collé en haut — la technique du lien d'évitement
-   * (`.skip-link`, `globals.css`). ⛔ Pas la boîte d'un pixel en `overflow: hidden` : elle
-   * ROGNE le texte par construction, et la garde « aucun contenu rogné » (`responsive.spec.ts`)
-   * l'attrapait à 320 et 375 px.
-   */
-  .name {
+  .menuToggle {
+    display: flex;
+    justify-content: center;
+    min-width: var(--tap-target-min);
+    list-style: none;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+
+  .menuToggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .menuIcon {
+    position: relative;
+    width: 1.25em;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .menuIcon::before,
+  .menuIcon::after {
     position: absolute;
-    top: 0;
-    left: 0;
-    white-space: nowrap;
-    transform: translateY(-150%);
+    inset: 0;
+    background: currentColor;
+    content: '';
   }
 
-  /*
-   * Plus spécifique que `.link` de `site-nav.module.css` : c'est l'en-tête qui la compacte.
-   * P8-23 : un quart d'espace de chaque côté, pour que « EN » tienne sur la ligne à 390 px
-   * (maquette Mobile) ; la hauteur des cibles, elle, ne bouge pas.
-   */
-  .inner nav a {
-    padding-inline: var(--space-1);
-    font-size: var(--text-sm);
+  .menuIcon::before {
+    transform: translateY(-0.35em);
+  }
+
+  .menuIcon::after {
+    transform: translateY(0.35em);
+  }
+
+  .mobileNavigation[open] .menuIcon {
+    background: transparent;
+  }
+
+  .mobileNavigation[open] .menuIcon::before {
+    transform: rotate(45deg);
+  }
+
+  .mobileNavigation[open] .menuIcon::after {
+    transform: rotate(-45deg);
+  }
+
+  .mobileNavigation:not([open]) .menuPanel {
+    display: none;
+  }
+
+  .menuPanel {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: var(--space-3);
+    max-height: 75dvh;
+    overflow: auto;
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--header-rule);
+    background: var(--color-background);
+    box-shadow: var(--glow-horizon);
+  }
+
+  .menuPanel ul {
+    flex-direction: column;
+  }
+
+  .menuPanel a {
+    display: flex;
   }
 }
 
-/*
- * Le lien vers l'autre langue (D15, P8-18) : un texte souligné, comme la maquette (P8-25).
- * Son nom complet (« English ») est lu, jamais affiché : hors écran, comme `.name`.
- * Sous 34rem, il reste (maquette Mobile, P8-23) : la navigation se resserre pour lui faire
- * place, et `responsive.spec.ts` (mobile-safari, 390 px) garde la ligne unique de P8-05.
- */
 .language {
   composes: tapTarget from './tap-target.module.css';
 
@@ -155,8 +195,7 @@
  * Le bouton « Recevoir le CV » (D15) : l'appel à l'action de l'en-tête, plein cyan. Texte
  * sombre sur cyan : 11,5:1.
  * ⚠️ L'en-tête tient sur UNE ligne (P8-05). Sous 60rem, le bouton se réduit à « CV » (le
- * début du libellé reste lu, hors écran) ; sous 34rem, il disparaît, et le pied de page, qui
- * est alors dans le flux, porte le même lien (`site-footer.module.css`).
+ * début du libellé reste lu, hors écran). Le menu mobile affiche le libellé complet.
  */
 .resume {
   composes: tapTarget from './tap-target.module.css';
@@ -180,8 +219,8 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 59.999rem) {
-  /* Hors écran, comme `.name` : lu, jamais rogné ni retiré. */
+@media (34rem <= width < 60rem) {
+  /* Le libellé complet reste accessible. */
   .resumeLead {
     position: absolute;
     top: 0;
@@ -191,23 +230,12 @@
   }
 }
 
-@media (max-width: 33.999rem) {
-  .resume {
-    display: none;
-  }
-}
-
-/*
- * L'en-tête sur ordinateur, d'après la maquette (D15, P8-25) : les liens à droite, puis un trait,
- * la langue affichée et le lien vers l'autre, puis le bouton du CV. Sous 60rem, la ligne unique
- * du mobile (P8-05, P8-23) est réglée au pixel : ni trait ni langue affichée.
- */
 .currentLanguage {
   display: none;
 }
 
 @media (min-width: 60rem) {
-  .inner nav {
+  .desktopNavigation {
     margin-inline-start: auto;
   }
 

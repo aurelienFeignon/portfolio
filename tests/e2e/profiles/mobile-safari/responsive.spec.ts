@@ -84,6 +84,27 @@ test.describe('responsive — moteur mobile réel', () => {
     }
   })
 
+  test('le menu burger ouvre les liens et se referme après navigation', async ({ page }) => {
+    await page.goto('/fr/projects')
+
+    const banner = page.getByRole('banner')
+    const menu = banner.locator('summary')
+    const nav = banner.getByRole('navigation', { name: 'Navigation principale' })
+
+    await expect(menu).toBeVisible()
+    await expect(nav).toBeHidden()
+    await menu.click()
+    await expect(nav.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'true')
+    await expect(banner.getByRole('link', { name: 'Recevoir le CV' })).toBeVisible()
+    await menu.click()
+    await expect(nav).toBeHidden()
+
+    await menu.click()
+    await nav.getByRole('link', { name: 'Compétences' }).click()
+    await expect(page).toHaveURL(/\/fr\/skills$/)
+    await expect(nav).toBeHidden()
+  })
+
   test('les cibles tactiles tiennent le seuil, mesurées par ce moteur', async ({ page }) => {
     /*
      * ⛔ **Deux défauts réels ont été trouvés ici par la mesure**, tous deux en

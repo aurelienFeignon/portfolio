@@ -69,6 +69,34 @@ export function SiteHeader({
 }) {
   const messages = getMessages(locale)
 
+  const navigation = (
+    <SiteNav
+      locale={locale}
+      links={links}
+      {...(current === 'home' ||
+      current === 'notFound' ||
+      current === 'contact' ||
+      current === 'privacy'
+        ? {}
+        : { current })}
+    />
+  )
+  const resume = (
+    <a
+      className={styles.resume}
+      href={resumeHref}
+      {...(current === 'contact' ? { 'aria-current': 'page' as const } : {})}
+    >
+      {/* L'espace HORS de l'enveloppe : dedans, le calcul du nom accessible le perd
+          (« Recevoir leCV »). Et le tout dans un `span` : le lien est un conteneur flex, où
+          un espace entre deux éléments n'est pas dessiné — l'écran affichait « leCV ». */}
+      <span>
+        <span className={styles.resumeLead}>{messages.nav.resume.lead}</span>{' '}
+        {messages.nav.resume.short}
+      </span>
+    </a>
+  )
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -77,27 +105,19 @@ export function SiteHeader({
           href={homeHref}
           {...(current === 'home' ? { 'aria-current': 'page' as const } : {})}
         >
-          {/* Le logo se nomme « af » (voir `BrandMark`). Sur un téléphone, il tient seul la
-              place et le nom reste dans le nom ACCESSIBLE du lien, masqué à l'œil (P8-05). */}
           <BrandMark />
           <span className={styles.name}>{messages.site.name}</span>
         </a>
-        {/* Propagation par étalement conditionnel plutôt que par `undefined` :
-            `exactOptionalPropertyTypes` distingue « prop absente » de « prop à
-            `undefined` », et seule la première est permise ici.
-            La condition énumère les endroits qui ne sont pas une section : c'est
-            aussi ce qui narrow `current` en `SectionName` pour `SiteNav`, si
-            bien qu'un sixième endroit oublié ici ne compile pas. */}
-        <SiteNav
-          locale={locale}
-          links={links}
-          {...(current === 'home' ||
-          current === 'notFound' ||
-          current === 'contact' ||
-          current === 'privacy'
-            ? {}
-            : { current })}
-        />
+        <div className={styles.desktopNavigation}>{navigation}</div>
+        <details className={styles.mobileNavigation}>
+          <summary className={styles.menuToggle} aria-label={messages.nav.label}>
+            <span className={styles.menuIcon} aria-hidden="true" />
+          </summary>
+          <div className={styles.menuPanel}>
+            {navigation}
+            {resume}
+          </div>
+        </details>
         {/* La langue affichée, sur ordinateur (maquette : « | FR EN », D15, P8-25) : un repère
             visuel, pas un lien — décoratif, le lien d'à côté porte seul l'information utile. */}
         <span className={styles.currentLanguage} aria-hidden="true">
@@ -114,19 +134,7 @@ export function SiteHeader({
           {language.locale.toUpperCase()}{' '}
           <span className={styles.languageName}>{LOCALE_NAMES[language.locale]}</span>
         </a>
-        <a
-          className={styles.resume}
-          href={resumeHref}
-          {...(current === 'contact' ? { 'aria-current': 'page' as const } : {})}
-        >
-          {/* L'espace HORS de l'enveloppe : dedans, le calcul du nom accessible le perd
-              (« Recevoir leCV »). Et le tout dans un `span` : le lien est un conteneur flex, où
-              un espace entre deux éléments n'est pas dessiné — l'écran affichait « leCV ». */}
-          <span>
-            <span className={styles.resumeLead}>{messages.nav.resume.lead}</span>{' '}
-            {messages.nav.resume.short}
-          </span>
-        </a>
+        <div className={styles.desktopResume}>{resume}</div>
       </div>
     </header>
   )
