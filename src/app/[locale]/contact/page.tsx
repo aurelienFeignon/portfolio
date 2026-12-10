@@ -8,8 +8,8 @@
  * lit `content/` — ni la page, ni les layouts qu'elle traverse : l'invariant « aucune requête ne
  * lit le contenu » tient pour elle aussi.
  *
- * **Sans JavaScript.** Composant serveur, formulaire natif, Server Action qui redirige (PRG) :
- * aucun octet de JS applicatif n'est ajouté, et le parcours est le même avec ou sans.
+ * **Sans JavaScript.** Le formulaire natif et sa redirection (PRG) fonctionnent
+ * indépendamment de la carte.
  *
  * ⚠️ **Hors navigation, hors sitemap, `noindex`** tant que P10-07 et la réception réelle du CV ne
  * sont pas validées (décision du 2026-11-25).
@@ -19,10 +19,10 @@ import type { Metadata } from 'next'
 import { OUTCOME_PARAM, parseResumeOutcome } from '@/features/resume/request-resume'
 import { HONEYPOT_FIELD, RENDERED_AT_FIELD } from '@/features/resume/schema'
 import { getMessages } from '@/i18n/messages'
-import { privacyPath, resumeDownloadPath } from '@/routing/paths'
+import { homePath, privacyPath, resumeDownloadPath } from '@/routing/paths'
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
-import { ReadingPanel } from '@/ui/reading-panel'
+import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
 import { readLocale, type LocaleParams } from '../locale-param'
 
@@ -49,11 +49,12 @@ export default async function ContactPage({
   readonly searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const locale = await readLocale(params)
-  const { contact, privacy } = getMessages(locale)
+  const { contact, overview, privacy } = getMessages(locale)
   const outcome = parseResumeOutcome((await searchParams)[OUTCOME_PARAM])
 
   return (
-    <ReadingPanel variant="reading">
+    <ReadingPanel variant="stage" back={{ href: homePath(locale), label: overview }}>
+      <SceneFrame placement="fixed" />
       <h1 className={page.title}>{contact.title}</h1>
       <p className={lead.lead}>{contact.intro}</p>
 
