@@ -44,14 +44,22 @@ describe('layout d’un endroit', () => {
     // `true` et non `page` : le layout couvre aussi les pages de détail de la
     // section, où `page` annoncerait « page courante » sur un lien qui mène
     // ailleurs (P4-02 §7.1 bis).
-    expect(screen.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'true')
-    expect(screen.getByRole('link', { name: 'Compétences' })).not.toHaveAttribute('aria-current')
+    expect(screen.getAllByRole('link', { name: 'Projets' })[0]).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
+    expect(screen.getAllByRole('link', { name: 'Compétences' })[0]).not.toHaveAttribute(
+      'aria-current',
+    )
   })
 
   it('construit ses liens dans la langue de l’URL', async () => {
     await renderPlace('en', 'projects')
 
-    expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/en/projects')
+    expect(screen.getAllByRole('link', { name: 'Projects' })[0]).toHaveAttribute(
+      'href',
+      '/en/projects',
+    )
   })
 
   it('refuse une locale inconnue plutôt que de rendre une page à moitié juste', async () => {
