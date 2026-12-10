@@ -146,4 +146,31 @@ test.describe('responsive documentaire', () => {
 
     expect(faults).toEqual([])
   })
+
+  test('les chiffres clés de l’accueil tiennent dans leur tuile, à toute largeur', async ({
+    page,
+  }) => {
+    test.setTimeout(SWEEP_TIMEOUT_MS)
+
+    /*
+     * ⚠️ **Ni le débordement du document ni le rognage ne le voient.** La valeur
+     * (`white-space: nowrap`) sort de sa tuile bordée sans faire glisser la page,
+     * et le test du rognage ne balaie que les téléphones. C'est vers 960-1024 px,
+     * à côté de la carte, que « 5 ans » et « ~3 000 » débordaient, et « 5 years »
+     * encore à 1 280 px : la liste des largeurs les ajoute aux paliers du dépôt.
+     * Les tuiles n'existent que sur l'accueil, d'où les deux seules pages.
+     */
+    const faults: string[] = []
+
+    for (const path of ['/fr', '/en']) {
+      await page.goto(path)
+      for (const width of [...WIDTHS.map(({ width }) => width), 960, 1280]) {
+        await page.setViewportSize({ width, height: 900 })
+        const spilled = await clippedText(page, 'dd[data-count]')
+        faults.push(...spilled.map((value) => `${path} @ ${width}px — ${value} déborde`))
+      }
+    }
+
+    expect(faults).toEqual([])
+  })
 })

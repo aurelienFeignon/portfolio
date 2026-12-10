@@ -85,9 +85,12 @@ export async function horizontalOverflow(page: Page): Promise<number> {
  * une bannière absorbe le dépassement, la page ne glisse plus, et le texte est
  * coupé. Relevé en revue.
  */
-export async function clippedText(page: Page): Promise<string[]> {
+export async function clippedText(
+  page: Page,
+  selector = 'p, li, h1, h2, h3, a, span',
+): Promise<string[]> {
   return page
-    .locator('p, li, h1, h2, h3, a, span')
+    .locator(selector)
     .evaluateAll((nodes) =>
       nodes
         .filter((node) => node.scrollWidth - node.clientWidth > 1)
