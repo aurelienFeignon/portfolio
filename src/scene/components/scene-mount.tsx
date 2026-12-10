@@ -35,7 +35,13 @@ import {
 } from 'react'
 
 import { resetFocusToDocumentStart } from '@/routing/focus-reset'
-import { displayedLocale, homePath, localeFromPathname, parsePagePath } from '@/routing/paths'
+import {
+  contactPath,
+  displayedLocale,
+  homePath,
+  localeFromPathname,
+  parsePagePath,
+} from '@/routing/paths'
 import { SECTIONS, type Section } from '@/routing/sections'
 
 import { MEDIA_QUERIES, readCapability } from '@/scene/capability/adapter'
@@ -151,13 +157,16 @@ const memeRect = (a: Rect | null, b: Rect | null): boolean =>
     a.width === b.width &&
     a.height === b.height)
 
+function estLeContact(chemin: string): boolean {
+  return chemin === contactPath(displayedLocale(chemin))
+}
+
 /**
- * Les pages de la carte : l'accueil, les sections, les fiches — toutes portent un cadre (P8-27).
- * Ailleurs — contact, confidentialité, page
- * introuvable —, une page de lecture sans carte : arrivé par elle, rien de la 3D n'est chargé
- * tant qu'on n'en sort pas.
+ * L'accueil, les sections, les fiches et le contact portent un cadre.
+ * La confidentialité et la page introuvable diffèrent le chargement de la carte.
  */
 function porteUneCarte(chemin: string): boolean {
+  if (estLeContact(chemin)) return true
   const kind = parsePagePath(chemin)?.location.kind
   return kind === 'home' || kind === 'section' || kind === 'entity'
 }
@@ -180,7 +189,8 @@ function lienInterne(event: MouseEvent): string | null {
     return null
   const url = new URL(lien.href)
   if (url.origin !== window.location.origin || url.hash !== '') return null
-  return parsePagePath(url.pathname) === null ? null : url.pathname
+  const chemin = url.pathname
+  return estLeContact(chemin) || parsePagePath(chemin) !== null ? chemin : null
 }
 
 /**
@@ -238,7 +248,7 @@ export function SceneMount({ labels }: { readonly labels: BoardLabels }) {
   /*
    * ⭐ P8-27 : la capacité est lue sur toute page (son palier annoncé, `tier-mark.ts`), mais le
    * canevas — et le chunk de three avec lui — n'est rendu qu'à partir de la première page qui
-   * porte une carte. Une visite qui ne quitte pas le contact ne télécharge rien de la 3D.
+   * porte une carte. Une visite qui reste sur la confidentialité ne télécharge rien de la 3D.
    * Ajusté pendant le rendu, comme le survol plus bas : jamais remis à faux.
    */
   const [carteVue, setCarteVue] = useState(false)
