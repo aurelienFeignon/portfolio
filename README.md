@@ -89,7 +89,7 @@ La version de Node est définie **en un seul endroit** : les `ARG NODE_VERSION` 
 
 | Élément | Version | Motif |
 |---|---|---|
-| Node | 24.19.0 (« Krypton ») | LTS active ; image pinnée **par digest**, le tag seul étant mutable |
+| Node | 24.24.0 (« Krypton ») | LTS ; image pinnée **par digest**, le tag seul étant mutable |
 | pnpm | 11.21.0 | Voir ci-dessous |
 | Next.js | 16.3.0 | App Router, TypeScript |
 | React | 19.2.8 | Pair déclaré par Next 16 ; compatibilité R3F revérifiée en P5-01 |
