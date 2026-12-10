@@ -129,8 +129,7 @@ test.describe('montage de la scène', () => {
     expect(touche).toEqual({ cadreVisible: true, sceneAuCadre: true, sceneAilleurs: false })
   })
 
-  // P8-27 : les fiches portent la carte dans leur cadre ; ce sont les pages de lecture
-  // (confidentialité, contact) qui se lisent sans elle.
+  // La page de confidentialité se lit sans carte.
   test('une page de lecture se lit sans scène : la couche reste montée, mais cachée', async ({
     page,
   }) => {

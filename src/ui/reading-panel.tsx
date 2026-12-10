@@ -9,10 +9,10 @@
  *
  * Deux dispositions :
  *
- * - `stage` — l'accueil et les trois sections (D15, P8-25, P8-27) : le contenu posé sur le fond
+ * - `stage` — l'accueil, les sections et le contact (D15, P8-25, P8-27) : le contenu posé sur le fond
  *   de la page ; sur ordinateur, à gauche, et la scène dans un cadre à droite (`SceneFrame`),
  *   découpée à ce cadre — le texte ne la recouvre donc jamais. Sur mobile, le contenu seul (D16).
- * - `reading` — fiches, contact, confidentialité, page introuvable : une colonne de lecture
+ * - `reading` — fiches, confidentialité, page introuvable : une colonne de lecture
  *   centrée. Une fiche peut porter une colonne latérale, et la carte dans son cadre (`inline`).
  *
  * ⭐ Composant serveur : aucun octet de JavaScript. La scène se cadre sur `SceneFrame`, mesuré
@@ -85,7 +85,7 @@ export function ReadingPanel({
  * transparent au pointeur. `data-scene-frame` est ce que mesure `SceneMount` pour cadrer la
  * caméra, poser les étiquettes et découper la scène DEDANS.
  *
- * - `fixed` : l'accueil et les sections, la scène à droite de l'écran ;
+ * - `fixed` : l'accueil, les sections et le contact, la scène à droite de l'écran ;
  * - `inline` : la colonne latérale d'une fiche, la carte au-dessus de « En bref » (maquette
  *   `Augure`) — la carte 3D elle-même, pas un dessin ;
  *
