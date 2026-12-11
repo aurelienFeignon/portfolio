@@ -39,6 +39,10 @@
   display: none;
 }
 
+.frameTimeline {
+  composes: frame;
+}
+
 @media (min-width: 60rem) {
   .stage {
     justify-content: center;
@@ -61,6 +65,11 @@
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-lg);
     pointer-events: none;
+  }
+
+  /* La frise est large : un cadre trop haut expose le vide derrière la carte. */
+  .frameTimeline {
+    max-height: calc((100vw - var(--scene-frame-left) - var(--scene-frame-right)) * 3 / 4);
   }
 }
 
@@ -89,27 +98,18 @@
  * gauche, la colonne latérale (la carte dans son cadre, « En bref », la fiche suivante) à droite,
  * qui reste en vue au défilement. La scène n'est visible que dans ce cadre.
  */
-@media (min-width: 64rem) {
-  .reading {
+@media (min-width: 60rem) {
+  .withSide {
     max-width: 80rem;
     padding: var(--space-8) calc(var(--space-6) * 2) calc(var(--space-6) * 2);
-  }
-
-  /* Le nom de la fiche à la taille de la maquette. */
-  .reading h1 {
-    font-size: clamp(2.25rem, 3.5vw, 3rem);
-  }
-
-  /* Sans colonne latérale (contact, confidentialité), une colonne de lecture à la mesure du texte. */
-  .reading:not(.withSide) {
-    max-width: 56rem;
-  }
-
-  .withSide {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
     align-items: start;
     column-gap: calc(var(--space-6) * 2);
+  }
+
+  .withSide h1 {
+    font-size: clamp(2.25rem, 3.5vw, 3rem);
   }
 
   .side {
@@ -137,6 +137,17 @@
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-lg);
     pointer-events: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .reading:not(.withSide) {
+    max-width: 56rem;
+    padding: var(--space-8) calc(var(--space-6) * 2) calc(var(--space-6) * 2);
+  }
+
+  .reading:not(.withSide) h1 {
+    font-size: clamp(2.25rem, 3.5vw, 3rem);
   }
 }
 
