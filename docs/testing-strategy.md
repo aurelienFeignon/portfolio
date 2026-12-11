@@ -197,9 +197,9 @@ E2E-01  Accueil → Projets → un projet → retour → Compétences → Expér
 E2E-02  Deep link /fr/projects/augure : contenu, URL, état de scène cohérents
 E2E-03  Bascule fr ↔ en depuis une page de détail → sa section (2026-12-08)
 E2E-04  CV : adresse valide → confirmation
-E2E-05  CV : adresse invalide → erreur associée au champ
+E2E-05  CV : adresse invalide → message de validation après redirection
 E2E-06  CV : panne serveur simulée → message neutre
-E2E-07  CV : rate limit → message explicite, HTTP 429
+E2E-07  CV : limite IP ou plafond global → HTTP 303, message après redirection
 E2E-08  Clavier seul : Tab jusqu'aux trois sections, Entrée navigue, focus visible
 E2E-09  Sans WebGL : tout le contenu est présent et navigable
 E2E-10  Sans JavaScript : contenu présent, formulaire CV fonctionnel
@@ -212,6 +212,11 @@ E2E-16  Scène montée : arbre d'accessibilité et texte du DOM identiques à la
 E2E-17  Transition de caméra : le panneau porte déjà la page d'arrivée, seul, entièrement lisible
 E2E-18  Scène montée : la bascule de langue mène à la page d'un lien direct, étiquettes traduites
 ```
+
+`make e2e-resume` joue les scénarios du formulaire sans JavaScript dans Chromium. La CI lance
+un serveur Next de développement dédié avec expéditeur console, identifiants Mailjet neutralisés
+et plafond temporaire sur disque. Le test du plafond vérifie le dernier créneau, le refus suivant
+et le téléchargement du PDF. Les autres E2E continuent de s’exécuter contre l’image de production.
 
 ⭐⭐ **Le statut de chacun de ces dix-huit scénarios est tenu par un garde, pas par la mémoire**
 (P4-12) : `tests/integration/every-e2e-scenario-has-a-status.test.ts` exige de chaque ligne ci-dessus

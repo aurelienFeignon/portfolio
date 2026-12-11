@@ -308,6 +308,33 @@ derrière Cloudflare Access : toute mesure externe se heurte à la redirection) 
 triangles) après les couleurs par section et le halo, qui se lit sur un vrai appareil via
 `?debug=scene` (`carte-mere.md` §12.5). Les deux restent à relever, avec le protocole de §6.3.
 
+**Relevé de laboratoire après D16 et #174 — 2026-12-11** (commit `37ac149`,
+[CI de main](https://github.com/aurelienFeignon/portfolio/actions/runs/48747864593)) :
+
+| Page | Performance mobile | Performance desktop | Accessibilité · SEO |
+|---|---:|---:|---|
+| `/fr` | 99 | 70 | 100 · 100 |
+| `/fr/experiences/askor` | 100 | 70 | 100 · 100 |
+
+Le score « Bonnes pratiques » est de 78 sur les deux pages et les deux profils. D16 retire la
+carte sous 60rem. Ce run unique sur l’image de CI ne permet pas d’attribuer les écarts de score à
+un changement précis. Le relevé sur RTX 5050 Laptop couvre les quatre vues (19 appels et
+39 498 triangles chacune, voir [carte mère §12.5](./carte-mere.md#125-mesuré-à-la-livraison-p8-15i-2026-10-30)).
+Les Core Web Vitals en production restent à relever.
+
+**Core Web Vitals locaux sur le site déployé — 2026-12-11.** Relevé fourni par l’utilisateur
+depuis le panneau Performances de Chrome DevTools. Un chargement et une interaction clavier par page
+sur ordinateur. Les captures ne montrent pas les réglages de cache et de limitation réseau.
+
+| Page | LCP | Élément LCP | CLS | INP |
+|---|---:|---|---:|---:|
+| `/fr` · ordinateur | 0,89 s | Paragraphe d’introduction | 0 | 40 ms (clavier) |
+| `/fr/experiences/augure` · ordinateur | 1,02 s | Titre de la fiche | 0 | 32 ms (clavier) |
+| `/fr` · mobile émulé | 0,70 s | Paragraphe d’introduction | 0 | 0 ms (valeur affichée) |
+| `/fr/experiences/augure` · mobile émulé | 0,65 s | Résumé de la fiche | 0 | 0 ms (pointeur, valeur affichée) |
+
+Les quatre relevés locaux sont disponibles. Les données de terrain agrégées restent à établir.
+
 ## 5. Budget des assets 3D
 
 | Élément | Cible | Seuil bloquant |

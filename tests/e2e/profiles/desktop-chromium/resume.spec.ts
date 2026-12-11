@@ -10,8 +10,9 @@
  * la configuration prétend.
  */
 import { LOCALES } from '@/i18n/locales'
-import { resumeDownloadPath } from '@/routing/paths'
+import { contactPath, resumeDownloadPath } from '@/routing/paths'
 
+import { ORIGIN, sitemapPaths } from '../../support/sitemap'
 import { expect, test } from '../../support/test'
 
 // Les adresses que la page de contact lie (P10-08) : une seule construction.
@@ -52,4 +53,27 @@ test.describe('CV', () => {
       'Recevoir le CV',
     )
   })
+})
+
+test('Contact figure au sitemap dans les deux langues, seules les URL de résultat sont hors index', async ({
+  page,
+  request,
+}) => {
+  const sitemap = await sitemapPaths(request)
+  for (const locale of LOCALES) {
+    const path = contactPath(locale)
+    const canonical = `${ORIGIN}${path}`
+    expect(sitemap).toContain(path)
+    await page.goto(path)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical)
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0)
+    for (const alternative of LOCALES) {
+      await expect(
+        page.locator(`link[rel="alternate"][hreflang="${alternative}"]`),
+      ).toHaveAttribute('href', `${ORIGIN}${contactPath(alternative)}`)
+    }
+    await page.goto(`${path}?envoi=sent`)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical)
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+  }
 })

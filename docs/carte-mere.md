@@ -563,6 +563,36 @@ Hephaistos 3D, Dedale et exploration NCM. Le plan régénéré comporte six proc
 71 pistes, sans liaison perdue. Les mesures GPU ci-dessus décrivent la version à trois
 projets ; les performances de la nouvelle composition restent à relever après déploiement.
 
+#### Prochain relevé après D16 et #174
+
+Sous 60rem, la carte ne se monte plus. Le Xiaomi 14T Pro reste utile pour contrôler la lecture et
+les performances mobiles, tandis que le relevé WebGL doit se faire sur un ordinateur dans une
+fenêtre d’au moins 960 px à la taille de police par défaut. Sur le site déployé, relever les quatre
+vues avec `?debug=scene` après stabilisation de la carte. Noter le navigateur, le GPU, le palier,
+les appels de dessin, les triangles, la première image et le retour sur la fluidité.
+
+Les 74 tests de géométrie et de cadrage passent sur `37ac149` le 2026-12-11. Le rendu des captures
+a été validé le même jour. Les diagnostics sur GPU réel restent ouverts pour P8-05, P8-11 et P8-24.
+
+**Relevés après #174 — 2026-12-11.** Captures fournies par l’utilisateur. GPU : NVIDIA
+GeForce RTX 5050 Laptop, ANGLE Direct3D 11, compilation parallèle disponible. Navigateur,
+version et révision servie non confirmés par les captures.
+
+| Vue | Appels / triangles (toutes passes) | Géométries / textures / programmes | Images rendues | Dernière image | Tas JS | Première image | Tâches longues | TBT |
+|---|---|---|---:|---:|---:|---:|---|---:|
+| Accueil | 19 / 39 498 | 19 / 2 / 11 | 300 | 0,2 ms | 87 Mo | 507 ms | 1, max. 103 ms | 53 ms |
+| Expériences (capture 1) | 19 / 39 498 | 19 / 2 / 11 | 5 872 | 1,5 ms | 73 Mo | 507 ms | 1, max. 103 ms | 53 ms |
+| Expériences (capture 2) | 19 / 39 498 | 19 / 2 / 11 | 1 840 | 0,2 ms | 73 Mo | 195 ms | 0 | 0 ms |
+| Projets | 19 / 39 498 | 19 / 2 / 11 | 689 | 0,1 ms | 141 Mo | 180 ms | 0 | 0 ms |
+| Compétences | 19 / 39 498 | 19 / 2 / 11 | 7 069 | 0,2 ms | 104 Mo | 180 ms | 0 | 0 ms |
+
+Les quatre vues tiennent les cibles de 60 appels et 150 000 triangles. La première capture
+Expériences reprend les temps de l’Accueil. Le contexte de navigation n’étant pas établi, ces
+valeurs ne constituent pas une série de démarrages à froid comparables. La capture Compétences
+affiche les mêmes temps que Projets. Le relevé des quatre vues est complet sur cette RTX 5050 ;
+Safari et les GPU intégrés restent à couvrir pour P8-11. Les Core Web Vitals en production
+restent à mesurer pour P8-24.
+
 ### 12.6 Reliquats ouverts (après #86)
 
 À poser à l'utilisateur, non à trancher :

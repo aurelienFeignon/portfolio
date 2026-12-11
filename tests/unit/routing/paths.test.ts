@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales'
 import {
+  contactPath,
   displayedLocale,
   entityPath,
   homePath,
@@ -283,5 +284,14 @@ describe('page de confidentialité (P10-18)', () => {
 
   it.each(LOCALES)('est servie par le proxy : %s', (locale) => {
     expect(SERVED_PATHS).toContain(privacyPath(locale))
+  })
+})
+
+describe('page Contact', () => {
+  it.each(LOCALES)('aller-retour chemin ↔ emplacement : %s', (locale) => {
+    const path = contactPath(locale)
+    expect(parsePagePath(path)).toEqual({ locale, location: { kind: 'contact' } })
+    expect(pathFor(locale, { kind: 'contact' })).toBe(path)
+    expect(parsePagePath(`${path}/x`)).toBeNull()
   })
 })

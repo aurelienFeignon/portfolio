@@ -35,13 +35,7 @@ import {
 } from 'react'
 
 import { resetFocusToDocumentStart } from '@/routing/focus-reset'
-import {
-  contactPath,
-  displayedLocale,
-  homePath,
-  localeFromPathname,
-  parsePagePath,
-} from '@/routing/paths'
+import { displayedLocale, homePath, localeFromPathname, parsePagePath } from '@/routing/paths'
 import { SECTIONS, type Section } from '@/routing/sections'
 
 import { MEDIA_QUERIES, readCapability } from '@/scene/capability/adapter'
@@ -157,18 +151,13 @@ const memeRect = (a: Rect | null, b: Rect | null): boolean =>
     a.width === b.width &&
     a.height === b.height)
 
-function estLeContact(chemin: string): boolean {
-  return chemin === contactPath(displayedLocale(chemin))
-}
-
 /**
  * L'accueil, les sections, les fiches et le contact portent un cadre.
  * La confidentialité et la page introuvable diffèrent le chargement de la carte.
  */
 function porteUneCarte(chemin: string): boolean {
-  if (estLeContact(chemin)) return true
   const kind = parsePagePath(chemin)?.location.kind
-  return kind === 'home' || kind === 'section' || kind === 'entity'
+  return kind === 'home' || kind === 'section' || kind === 'entity' || kind === 'contact'
 }
 
 /**
@@ -190,7 +179,7 @@ function lienInterne(event: MouseEvent): string | null {
   const url = new URL(lien.href)
   if (url.origin !== window.location.origin || url.hash !== '') return null
   const chemin = url.pathname
-  return estLeContact(chemin) || parsePagePath(chemin) !== null ? chemin : null
+  return parsePagePath(chemin) !== null ? chemin : null
 }
 
 /**
