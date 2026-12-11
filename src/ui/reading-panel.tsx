@@ -86,13 +86,18 @@ export function ReadingPanel({
  * caméra, poser les étiquettes et découper la scène DEDANS.
  *
  * - `fixed` : l'accueil, les sections et le contact, la scène à droite de l'écran ;
+ * - `timeline` : le cadre fixe, moins haut pour la frise de la section Expériences ;
  * - `inline` : la colonne latérale d'une fiche, la carte au-dessus de « En bref » (maquette
  *   `Augure`) — la carte 3D elle-même, pas un dessin ;
  *
- * Les deux sont masqués sous la largeur d'ordinateur : un téléphone n'a pas de carte (D16, qui
+ * Les cadres sont masqués sous la largeur d'ordinateur : un téléphone n'a pas de carte (D16, qui
  * retire le cadre `flow` de l'accueil mobile que la maquette `Mobile` plaçait après les chiffres).
  */
-const FRAME_CLASS = { fixed: styles.frame, inline: styles.frameInline }
+const FRAME_CLASS = {
+  fixed: styles.frame,
+  timeline: styles.frameTimeline,
+  inline: styles.frameInline,
+}
 
 export function SceneFrame({ placement }: { readonly placement: keyof typeof FRAME_CLASS }) {
   return <div data-scene-frame="" aria-hidden="true" className={FRAME_CLASS[placement]} />
