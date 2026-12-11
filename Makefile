@@ -45,7 +45,7 @@ $(MOUNTPOINTS):
 install up up-d sh typecheck lint format test test-watch coverage bundle: | $(MOUNTPOINTS)
 
 .PHONY: help doctor image install up up-d down sh logs ps reset typecheck lint format e2e \
-        build prod-up prod-down e2e-prod bundle ci check-dns check-uptime check-content board check-image-size \
+        build prod-up prod-down e2e-prod e2e-resume bundle ci check-dns check-uptime check-content board check-image-size \
         lighthouse perf-baseline \
         test test-watch coverage check-public-seo
 
@@ -111,6 +111,10 @@ prod-down: ## Arrête l'image de production
 
 e2e-prod: ## Tests end-to-end contre le BUILD DE PRODUCTION (testing-strategy §8)
 	$(COMPOSE_PROD) run --rm e2e
+	$(MAKE) e2e-resume
+
+e2e-resume: ## Tests end-to-end du formulaire CV avec expéditeur local
+	$(COMPOSE_PROD) run --rm --no-deps e2e node_modules/.bin/playwright test --config=playwright.resume.config.ts
 
 lighthouse: ## Audit Lighthouse contre le BUILD DE PRODUCTION (performance-budget §3)
 	$(COMPOSE_PROD) run --rm e2e node scripts/check-lighthouse.mts

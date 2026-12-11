@@ -17,9 +17,9 @@ describe('contactPath', () => {
 })
 
 describe('ON_DEMAND_PAGES', () => {
-  it('ne nomme que la page de contact, dans chaque locale, hors index jusqu’à P10-07', () => {
+  it('ne nomme que la page de contact, dans chaque locale, et la liste au sitemap', () => {
     expect(ON_DEMAND_PAGES).toEqual([
-      { route: '/[locale]/contact', paths: ['/fr/contact', '/en/contact'], listed: false },
+      { route: '/[locale]/contact', paths: ['/fr/contact', '/en/contact'], listed: true },
     ])
   })
 })

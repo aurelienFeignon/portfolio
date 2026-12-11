@@ -100,7 +100,7 @@ export function notFoundPath(locale: Locale): string {
  * Trois endroits doivent s'accorder au caractère près : l'arborescence
  * `app/[locale]/contact/`, le manifeste qui autorise le proxy à la servir, et le gate de rendu
  * statique qui exige qu'elle **ne** soit **pas** prérendue (`on-demand.ts`). Le segment est le
- * même dans les deux langues, et la page n'est liée par rien tant que P10-07 n'est pas validée.
+ * même dans les deux langues.
  */
 export function contactPath(locale: Locale): string {
   return `${homePath(locale)}/contact`
@@ -179,6 +179,7 @@ export type PageLocation =
   | { readonly kind: 'home' }
   | { readonly kind: 'section'; readonly section: Section }
   | { readonly kind: 'entity'; readonly section: Section; readonly slug: string }
+  | { readonly kind: 'contact' }
   | { readonly kind: 'privacy' }
 
 export function pathFor(locale: Locale, location: PageLocation): string {
@@ -189,6 +190,8 @@ export function pathFor(locale: Locale, location: PageLocation): string {
       return sectionPath(locale, location.section)
     case 'entity':
       return entityPath(locale, location.section, location.slug)
+    case 'contact':
+      return contactPath(locale)
     case 'privacy':
       return privacyPath(locale)
   }
@@ -230,6 +233,7 @@ export function parsePagePath(pathname: string): ParsedPage | null {
   if (reste.length > 0) return null
 
   if (segment === '') return { locale, location: { kind: 'home' } }
+  if (chemin === contactPath(locale)) return { locale, location: { kind: 'contact' } }
   if (segment === privacySegment(locale)) {
     return slug === '' ? { locale, location: { kind: 'privacy' } } : null
   }

@@ -5,8 +5,7 @@ import { expect, test } from '../../support/test'
  * Tout lien qui quitte le portfolio s'ouvre dans un nouvel onglet (demande de l'utilisateur,
  * 2026-12-08, `src/ui/external-link.ts`) : le site reste ouvert derrière.
  *
- * ⭐ Le garde lit les liens rendus, sur chaque page du sitemap en français et sur le contact
- * (hors sitemap) : un lien externe ajouté demain — dans une page, un composant ou un contenu —
+ * ⭐ Le garde lit les liens rendus, sur chaque page du sitemap en français : un lien externe ajouté demain — dans une page, un composant ou un contenu —
  * est vu sans que ce fichier le connaisse. Aucune adresse n'y est écrite.
  * ⛔ `mailto:` est exclu : il ouvre la messagerie, pas une page.
  */
@@ -15,10 +14,7 @@ test('les liens externes s’ouvrent dans un nouvel onglet, sans prise sur le si
   request,
 }) => {
   test.slow()
-  const chemins = [
-    ...(await sitemapPaths(request)).filter((chemin) => chemin.startsWith('/fr')),
-    '/fr/contact',
-  ]
+  const chemins = (await sitemapPaths(request)).filter((chemin) => chemin.startsWith('/fr'))
   let externes = 0
 
   for (const chemin of chemins) {
