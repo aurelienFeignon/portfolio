@@ -109,7 +109,10 @@ export default async function ContactPage({ params, searchParams }: ContactParam
 
         {/* P10-18 (R-21) : l'adresse quitte le site, le visiteur le sait avant d'envoyer. */}
         <p className={styles.notice}>
-          {contact.notice} <a href={privacyPath(locale)}>{privacy.linkLabel}</a>
+          {contact.notice}{' '}
+          <a className={styles.textLink} href={privacyPath(locale)}>
+            {privacy.linkLabel}
+          </a>
         </p>
       </form>
 
