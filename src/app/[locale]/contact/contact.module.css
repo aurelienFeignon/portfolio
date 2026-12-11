@@ -53,6 +53,12 @@
   color: var(--color-text-muted);
 }
 
+.textLink {
+  composes: tapTarget from '../../../ui/tap-target.module.css';
+
+  vertical-align: middle;
+}
+
 .outcome {
   padding: var(--space-3);
   border-left: 3px solid var(--color-accent);

@@ -64,6 +64,28 @@ fait échouer la commande, donc le build), et la scène ne fait que le dessiner.
 ⚠️ **Ce qui suit sur NEXUS est historique** (en production du 2026-10-23 au 2026-10-31, #58, `854d1fe`) — D11 : le bureau 3D est
 remplacé par un noyau numérique et trois univers, avec navigation hybride et `ReadingPanel` en verre
 lumineux. Pour l'historique, `docs/nexus-prototype.md` §6 (enquête de performance). Les Phases 7 à 9 sont réorientées dans la roadmap.
+### Reprise du 2026-12-11
+
+- **P8-25 validée par l’utilisateur** sur les captures ordinateur (1 440 px) et mobile (393 px),
+  y compris Formation / Education et les libellés FR/EN de « En bref ». La 404 a dépassé le délai
+  du serveur de développement et ne figure pas dans les captures.
+- **#174 déployée** (`37ac149`) : carte visible sur les fiches dès 60rem et frise de la section
+  Expériences recadrée sans bande vide en haut.
+- Branche tampon locale `integration/validation-portfolio` : validation visuelle consignée.
+  Quatre vues mesurées sur RTX 5050 Laptop et quatre relevés locaux de Core Web Vitals sur le
+  site déployé (accueil et fiche expérience Augure, ordinateur et mobile émulé). Restent la
+  couverture Safari et GPU intégré et les données de terrain agrégées, puis la finalisation de
+  l’envoi du CV.
+- **P10-10 et P10-17 traités sur la branche tampon** : cinq scénarios Chromium sans JavaScript via
+  `make e2e-resume`, avec expéditeur console. Le plafond de 20 sur 24 h bloque la demande suivante
+  et le PDF reste accessible. L’utilisateur confirme la réception du PDF anglais en production
+  et le bon fonctionnement des liens GitHub et LinkedIn dans la signature. Cloudflare Access
+  a été levé par l’utilisateur : `/fr/contact` et `/en/contact` renvoient HTTP 200 sans
+  authentification ni redirection.
+- **Indexation de Contact préparée sur la branche tampon** : sitemap FR/EN, URL canoniques et
+  alternatives de langue. Les pages d’issue `?envoi=…` restent hors index. Les liens « Recevoir
+  le CV » donnent déjà accès à Contact. Restent la CI de la branche et le déploiement.
+
 ### Reprise du 2026-12-10
 
 **Intégré à `main`**
@@ -75,13 +97,13 @@ lumineux. Pour l'historique, `docs/nexus-prototype.md` §6 (enquête de performa
   en HTTP sur le réseau Docker et `cloudflared` transporte le trafic. Voir `deploy/README.md` §6.4.
 - #169 met à jour Node.js vers 24.24.0.
 
-**Branche `feat/bloc-formation`**
+**Bloc Formation (#171, fusionné)**
 
 - La page Expériences affiche sous les postes les deux diplômes de l'École ENI (2022 et 2021),
   dans un bloc « Formation » en français et « Education » en anglais.
 - La liste des diplômes est nommée par son titre. Le test E2E des expériences compte les postes
   séparément. Un test de composant couvre les titres, la liste et le balisage des années.
-- La validation visuelle reste à faire sur la [page Expériences](http://localhost:3000/fr/experiences).
+- Rendu validé par l’utilisateur le 2026-12-11.
 
 ### ⭐⭐⭐ Reprise du 2026-12-08 : refonte étendue à tout le site, D16, nouvelle machine
 
@@ -111,18 +133,11 @@ de la 404 (échoue aussi sur `main`). La CI, elle, est verte.
   une fiche, changer de langue mène à la SECTION traduite).
 
 ▶️ **À faire / à proposer** :
-1. **Validation visuelle par l'utilisateur** des pages refaites (ordinateur et téléphone), et des
-   libellés FR/EN de « En bref » de la fiche projet (Cadre, Période, Origine, Code, Projet suivant…) —
-   il a dit « on changera si ça me choque ».
-2. Entre 60rem et 64rem, le cadre d'une fiche est masqué : pas de carte sur les fiches dans cette plage
-   (préexistant, simple à corriger).
-3. Cadrage caméra de la section Expériences : bande vide en haut du cadre.
-4. Renovate : **#151 (Next 16.5)** attend un rebase de Renovate — accord de l'utilisateur pour la fusionner
+1. Renovate : **#151 (Next 16.5)** attend un rebase de Renovate — accord de l'utilisateur pour la fusionner
    dès sa CI verte ; #149 (Playwright 1.65.2) attend l'image Docker correspondante.
-5. Proposés, non engagés : test `chmod` compatible rootless ; audit des dépendances de dev (11
+2. Proposés, non engagés : test `chmod` compatible rootless ; audit des dépendances de dev (11
    alertes) ; `lockFileMaintenance` Renovate.
-6. Toujours ouverts : P8-05, P8-11, P8-24 (CWV et GPU réels, à faire par l'utilisateur), P8-25 (validation
-   des maquettes) ; Phase 10 (P10-10, P10-17, entrée dans la navigation, levée de Cloudflare Access).
+3. Toujours ouverts : P8-05, P8-11, P8-24 et la Phase 10 (voir la reprise du 2026-12-11).
 
 ⭐ Règle permanente : avant chaque push, `/code-review`, `/security-review` et `/simplify`. La fusion
 se fait toujours à la demande de l'utilisateur.
@@ -142,7 +157,7 @@ labo inchangée par la refonte), le chunk 3D relevé par la CI. ⚠️ Restent *
 l'utilisateur** : Core Web Vitals du site réel (production derrière Cloudflare Access), GPU sur un
 vrai appareil (`?debug=scene`). ⚠️ Une comparaison avec les maquettes (captures CI du 2026-12-06,
 branche `chore/comparaison-maquettes`) a montré des écarts nets : roadmap **P8-25** (accueil sur
-ordinateur fait en #145, rendu à valider ; restent la fiche Augure et l'accueil mobile).
+ordinateur fait en #145, rendu ensuite validé le 2026-12-11, avec la fiche Augure et l’accueil mobile).
 **Hypothèses de la refonte à valider** (roadmap, lignes P8-18 à P8-23) : nuances ambre des familles
 de compétences sur rendu réel ; textes anglais de la colonne latérale ; mini-carte SVG non reprise ;
 le lien de langue de l'en-tête mène au même endroit, pas à la même page ; démarrage par allumage
@@ -179,13 +194,11 @@ structurées), qui portait encore l'ancienne. Les deux sources (code et `.env`) 
 profils : changer l'une impose de changer l'autre.
 
 ▶️ **Reste à vérifier** :
-1. Un second envoi pour voir les liens corrigés, et le premier envoi depuis **`/en/contact`** (PDF
-   anglais). ⚠️ Limite de 2 envois par adresse sur 24 h : l'adresse du test du 01/12 a déjà servi une
-   fois.
-2. Après fusion de cette PR : `sameAs` servi avec la nouvelle adresse LinkedIn.
+- **Réception depuis `/en/contact` et liens de signature** : confirmés par l’utilisateur le 2026-12-11.
+- Vérification distincte : `sameAs` servi avec la nouvelle adresse LinkedIn.
 
-`/[locale]/contact` est derrière Cloudflare Access (302 vers `augure.cloudflareaccess.com`) tant
-qu'elle n'est pas publiée.
+À cette date, `/[locale]/contact` était derrière Cloudflare Access. La protection a depuis été
+levée, voir la reprise du 2026-12-11.
 
 Reste de la Phase 10 : voir `roadmap.md`, ligne de la Phase 10 et tableau de ses tâches (la seule
 liste tenue à jour).
@@ -516,7 +529,7 @@ plafond), P10-16, P10-09, P10-08, P10-15, P10-18, P10-17, P10-10, et la récepti
 **Décision ultérieure — Phase 9 :** faire choisir à l'utilisateur la forme des destinations CV,
 GitHub, LinkedIn et « à propos » dans la carte mère ; les objets du bureau et NEXUS sont retirés.
 
-**Cloudflare Access :** la fermeture a été demandée par l'exploitant après la fenêtre de mesure
+**Cloudflare Access (historique) :** la fermeture a été demandée par l'exploitant après la fenêtre de mesure
 P4-16 (`deploy/README.md` §9). Ne pas reposer « voulu ou non ? » sur la seule base du constat
 historique de 302 ; vérifier l'état actuel uniquement si la tâche l'exige. Toute ouverture publique
 reste une décision de l'utilisateur.

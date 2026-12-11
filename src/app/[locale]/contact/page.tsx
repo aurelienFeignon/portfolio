@@ -11,43 +11,51 @@
  * **Sans JavaScript.** Le formulaire natif et sa redirection (PRG) fonctionnent
  * indépendamment de la carte.
  *
- * ⚠️ **Hors navigation, hors sitemap, `noindex`** tant que P10-07 et la réception réelle du CV ne
- * sont pas validées (décision du 2026-11-25).
+ * La page est indexable. Une URL portant l’issue d’une soumission reste hors index.
  */
 import type { Metadata } from 'next'
 
 import { OUTCOME_PARAM, parseResumeOutcome } from '@/features/resume/request-resume'
 import { HONEYPOT_FIELD, RENDERED_AT_FIELD } from '@/features/resume/schema'
+import { LOCALES } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
 import { homePath, privacyPath, resumeDownloadPath } from '@/routing/paths'
+import { pageMetadata } from '@/seo/metadata'
+import { JsonLd } from '@/ui/json-ld'
 import lead from '@/ui/lead.module.css'
 import page from '@/ui/page.module.css'
 import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
 import { readLocale, type LocaleParams } from '../locale-param'
+import { contactStructuredData } from '../structured-data'
 
 import { submitResumeRequest } from './actions'
 import styles from './contact.module.css'
 
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  const { contact } = getMessages(await readLocale(params))
-
-  return {
-    title: contact.title,
-    description: contact.description,
-    // Aucun `canonical`, aucun `hreflang` : la page n'est pas encore une destination.
-    robots: { index: false, follow: false },
-  }
+type ContactParams = LocaleParams & {
+  readonly searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-export default async function ContactPage({
-  params,
-  searchParams,
-}: LocaleParams & {
-  readonly searchParams: Promise<Record<string, string | string[] | undefined>>
-}) {
+export async function generateMetadata({ params, searchParams }: ContactParams): Promise<Metadata> {
+  const locale = await readLocale(params)
+  const { contact, site } = getMessages(locale)
+  const metadata = pageMetadata({
+    locale,
+    location: { kind: 'contact' },
+    title: contact.title,
+    description: contact.description,
+    availableLocales: LOCALES,
+    site,
+  })
+
+  return (await searchParams)[OUTCOME_PARAM] === undefined
+    ? metadata
+    : { ...metadata, robots: { index: false, follow: true } }
+}
+
+export default async function ContactPage({ params, searchParams }: ContactParams) {
   const locale = await readLocale(params)
   const { contact, overview, privacy } = getMessages(locale)
   const outcome = parseResumeOutcome((await searchParams)[OUTCOME_PARAM])
@@ -55,6 +63,7 @@ export default async function ContactPage({
   return (
     <ReadingPanel variant="stage" back={{ href: homePath(locale), label: overview }}>
       <SceneFrame placement="fixed" />
+      <JsonLd data={contactStructuredData(locale)} />
       <h1 className={page.title}>{contact.title}</h1>
       <p className={lead.lead}>{contact.intro}</p>
 
@@ -100,14 +109,17 @@ export default async function ContactPage({
 
         {/* P10-18 (R-21) : l'adresse quitte le site, le visiteur le sait avant d'envoyer. */}
         <p className={styles.notice}>
-          {contact.notice} <a href={privacyPath(locale)}>{privacy.linkLabel}</a>
+          {contact.notice}{' '}
+          <a className={styles.textLink} href={privacyPath(locale)}>
+            {privacy.linkLabel}
+          </a>
         </p>
       </form>
 
       {/* P10-08 : le même PDF que l'e-mail, pour qui ne veut pas donner son adresse. */}
       <p className={styles.download}>
         {contact.download.prompt}{' '}
-        <a href={resumeDownloadPath(locale)} type="application/pdf">
+        <a className={styles.textLink} href={resumeDownloadPath(locale)} type="application/pdf">
           {contact.download.label}
         </a>
       </p>

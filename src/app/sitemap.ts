@@ -53,5 +53,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...entityPages.flat(),
     // La page de confidentialité (P10-18) existe dans toutes les langues.
     { location: { kind: 'privacy' }, availableLocales: LOCALES },
+    { location: { kind: 'contact' }, availableLocales: LOCALES },
   ])
 }

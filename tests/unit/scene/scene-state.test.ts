@@ -13,7 +13,14 @@
 import { describe, expect, it } from 'vitest'
 
 import { LOCALES } from '@/i18n/locales'
-import { entityPath, homePath, parsePagePath, privacyPath, sectionPath } from '@/routing/paths'
+import {
+  contactPath,
+  entityPath,
+  homePath,
+  parsePagePath,
+  privacyPath,
+  sectionPath,
+} from '@/routing/paths'
 import { SECTIONS } from '@/routing/sections'
 import {
   OVERVIEW,
@@ -168,5 +175,6 @@ describe('la route d’un écran — l’autre sens du flux (P6-03)', () => {
 describe('page de confidentialité (P10-18)', () => {
   it.each(LOCALES)('%s → la vue d’ensemble : elle ne cadre aucun écran', (locale) => {
     expect(resolveSceneState(privacyPath(locale))).toEqual(OVERVIEW)
+    expect(resolveSceneState(contactPath(locale))).toEqual(OVERVIEW)
   })
 })
