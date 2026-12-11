@@ -116,7 +116,7 @@ export default async function ContactPage({ params, searchParams }: ContactParam
       {/* P10-08 : le même PDF que l'e-mail, pour qui ne veut pas donner son adresse. */}
       <p className={styles.download}>
         {contact.download.prompt}{' '}
-        <a href={resumeDownloadPath(locale)} type="application/pdf">
+        <a className={styles.textLink} href={resumeDownloadPath(locale)} type="application/pdf">
           {contact.download.label}
         </a>
       </p>
