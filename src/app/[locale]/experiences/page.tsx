@@ -43,7 +43,7 @@ export default async function ExperiencesPage({ params }: LocaleParams) {
       accent={SECTION}
       back={{ href: homePath(locale), label: messages.overview }}
     >
-      <SceneFrame placement="fixed" />
+      <SceneFrame placement="timeline" />
       <JsonLd data={breadcrumbStructuredData(locale, SECTION)} />
       <p className={styles.eyebrow}>{messages.sections[SECTION].tagline}</p>
       <h1 className={styles.title} data-transition-title={SECTION}>
