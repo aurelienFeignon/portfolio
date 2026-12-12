@@ -18,3 +18,4 @@ deploy/
 .DS_Store
 .idea/
 .vscode/
+.perf/
