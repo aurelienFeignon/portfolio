@@ -33,6 +33,8 @@
  * le lance par Playwright avec un port de débogage, et Lighthouse s'y branche.
  * Une dépendance de moins, et le navigateur audité est exactement celui du banc.
  */
+import { mkdir, writeFile } from 'node:fs/promises'
+
 import { chromium } from '@playwright/test'
 import lighthouse from 'lighthouse'
 
@@ -102,6 +104,10 @@ const THRESHOLDS = [
  */
 const LAB_ONLY_FAILURES = new Set(['is-on-https', 'redirects-http'])
 
+// La CI archive déjà playwright-report/ même en cas d’échec de Lighthouse.
+const reportDir = process.env['CI'] ? 'playwright-report/lighthouse' : '.perf/lighthouse'
+await mkdir(reportDir, { recursive: true })
+
 const browser = await chromium.launch({ args: [`--remote-debugging-port=${DEBUG_PORT}`] })
 
 type Reading = {
@@ -128,7 +134,11 @@ try {
 
       if (result === undefined) throw new Error(`Lighthouse n'a rien rendu pour ${path}`)
 
-      for (const { category } of THRESHOLDS) {
+      // Écrire chaque rapport immédiatement pour conserver les mesures si la suite échoue.
+      const slug = path.replace(/[^a-zA-Z0-9_-]+/g, '-').slice(1)
+      await writeFile(`${reportDir}/${slug}-${factor.name}.json`, JSON.stringify(result.lhr))
+
+      for (const { category, verdict } of THRESHOLDS) {
         /*
          * ⛔ **Un audit que Lighthouse n'a pas pu exécuter n'est pas un audit
          * réussi.** La première rédaction filtrait sur `score !== null`, ce qui
@@ -153,6 +163,21 @@ try {
           // contraire. Le libellé dérivait déjà de la cible ; le VERDICT le
           // devait aussi.
           .filter((id) => !(LAB_ONLY_FAILURES.has(id) && !SUR_HTTPS))
+
+        if (verdict === 'audits') {
+          for (const id of failing) {
+            const audit = result.lhr.audits[id]
+            console.error(`    ${path} (${factor.name}) · ${id}`)
+            // Lighthouse liste aussi les scripts valides dans cet audit.
+            if (id === 'valid-source-maps' && audit?.details?.type === 'table') {
+              for (const item of audit.details.items) {
+                if (item.subItems?.items?.length) console.error(JSON.stringify(item))
+              }
+            } else {
+              console.error(JSON.stringify(audit, null, 2))
+            }
+          }
+        }
 
         const score = result.lhr.categories[category]?.score
         // ⚠️ Un score absent n'est pas un score de zéro : c'est une catégorie que
