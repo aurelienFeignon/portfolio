@@ -3,9 +3,13 @@
   "extends": ["local>aurelienFeignon/renovate-config"],
   "packageRules": [
     {
-      "description": "L'image Playwright des services e2e (docker-compose.yml, docker-compose.prod.yml) embarque les navigateurs de @playwright/test : client et image doivent rester à la même version. Le job `versions` de la CI le vérifie.",
+      "description": "Attendre le client npm et les deux images Compose pour chaque version de Playwright.",
       "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
-      "groupName": "playwright"
+      "groupName": "playwright",
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "separateMinorPatch": true,
+      "groupSlug": "playwright-{{newMajor}}-{{newMinor}}-{{newPatch}}",
+      "minimumGroupSize": 3
     }
   ]
 }
