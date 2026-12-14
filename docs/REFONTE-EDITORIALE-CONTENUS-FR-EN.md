@@ -43,21 +43,21 @@ EN — ASKOR is a SaaS platform for life cycle assessment (LCA) and ecodesign. U
 
 FR — Un procédé peut dépendre des sorties d’autres procédés. Quand une valeur change, les résultats doivent se propager dans le graphe en tenant compte des rendements, des pertes et des coproduits.
 
-J’ai participé au développement du module de bout en bout, de l’éditeur graphique interactif à l’intégration au moteur de calcul d’ASKOR. Deux enjeux de cohérence traversent ce travail. Il faut repérer les dépendances circulaires et convertir les unités pour relier des quantités comparables.
+J’ai été le développeur principal du module Process. Mon travail couvrait l’ensemble du parcours, de l’éditeur graphique interactif à l’intégration au moteur de calcul d’ASKOR. Pour garantir la cohérence du graphe, il fallait détecter les dépendances circulaires et convertir les unités pour comparer les quantités.
 
 EN — One process can use the outputs of another. When an input changes, the calculation needs to carry the results through the graph while accounting for yields, losses and co-products.
 
-I helped build the module end to end, from the interactive graph editor to its integration with ASKOR’s calculation engine. Keeping the model consistent involves detecting circular dependencies and converting quantities to compatible units.
+I was the lead developer for the Process module. My work spanned the interactive graph editor and its integration with ASKOR’s calculation engine. Keeping the model consistent involves detecting circular dependencies and converting quantities to compatible units.
 
 **Questionnaire · Faire évoluer les règles / Managing changing rules**
 
 FR — La réponse à une question peut déterminer quelles questions apparaissent ensuite et quelles validations s’appliquent. Les règles de notation varient aussi selon le questionnaire.
 
-J’ai participé au développement de ce module, du paramétrage des formulaires dynamiques à l’intégration des réponses dans les calculs d’ACV. Le moteur interprète les conditions d’affichage et de validation ainsi que les règles de scoring. Le versionnement permet de distinguer les définitions successives d’un questionnaire.
+J’ai été le développeur principal du module Questionnaire. J’ai travaillé sur toute la chaîne, du paramétrage des formulaires dynamiques à l’intégration des réponses dans les calculs d’ACV. Le moteur interprète les conditions d’affichage et de validation ainsi que les règles de scoring. Le versionnement permet de distinguer les définitions successives d’un questionnaire.
 
 EN — An answer can determine which questions appear next and which validation rules apply. Scoring rules can also vary from one questionnaire to another.
 
-I helped build the module from dynamic form configuration through to using responses in LCA calculations. The form engine evaluates visibility conditions, validation rules and configurable scoring criteria. Versioning keeps successive questionnaire definitions distinct.
+I was the lead developer for the Questionnaire module. I worked on the full workflow, from configuring dynamic forms to integrating responses into LCA calculations. The form engine evaluates visibility conditions, validation rules and configurable scoring criteria. Versioning keeps successive questionnaire definitions distinct.
 
 **Maintenance et performance / Maintenance and performance**
 

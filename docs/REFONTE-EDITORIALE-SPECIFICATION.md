@@ -24,7 +24,7 @@ Appliquer les [ADR](adr/README.md) 0001, 0005 et 0009 pour les sources et la com
 
 ## Questions métier
 
-- Pour chaque module, quelles parties avez-vous personnellement conçues, développées ou maintenues avec l’équipe ? Le rôle principal mentionné actuellement est-il publiable et sur quel périmètre ?
+- Pour chaque module, quelles parties avez-vous personnellement conçues, développées ou maintenues avec l’équipe ? Le rôle de développeur principal est confirmé pour Process et Questionnaire.
 - Quel exemple anonymisé de procédé et quelle règle conditionnelle peut-on raconter ? Quel comportement attendu a été vérifié et par quel type de test ? Quelles informations ou illustrations doivent rester privées ?
 - Parmi les sujets déjà cités dans les fiches (historique des résultats, droits, maintenance), lesquels documenter ensuite ? Pour chacun, préciser besoin utilisateur, période, contribution exacte, contrainte, résultat observable et autorisation de publication.
 - Peut-on conserver l’ordre de grandeur du gain d’import et les chiffres produit du CV ? Quelles sources datées peut-on citer ?
