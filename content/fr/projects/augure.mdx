@@ -1,7 +1,7 @@
 ---
 slug: augure
 title: Augure
-summary: "Une plateforme prédictive temps réel : ingestion de marchés, modèles entraînés et servis sur GPU, backtests et un assistant IA qui agit dans les droits de l'utilisateur."
+summary: "J’évalue des hypothèses sur des séries financières. Des workers RabbitMQ orchestrent les traitements et un assistant utilise les outils autorisés pour chaque utilisateur."
 type: personal
 featured: true
 primary: true
@@ -40,13 +40,6 @@ technologies:
   - documented-architecture
   - distributed-reliability
   - automated-testing
-figures:
-  - value: '48'
-    label: services conteneurisés
-  - value: '151'
-    label: modèles de données
-  - value: '214'
-    label: migrations versionnées
 startedAt: 2025-01-02
 ---
 
@@ -65,3 +58,5 @@ Ce qu'un utilisateur y fait, concrètement :
 
 Le projet sert aussi de **laboratoire de recherche** : les hypothèses y sont écrites avant d'être
 testées, et un résultat ne compte que si le protocole qui l'a produit est consigné.
+
+Je compare les prédictions aux observations avant de décider si une hypothèse mérite un essai en simulation. Un backtest réussi ne démontre pas la rentabilité future d’une stratégie. Le dépôt est privé.

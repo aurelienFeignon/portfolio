@@ -19,14 +19,16 @@
  */
 import { contentRepository } from '@/content/repository'
 import { getMessages } from '@/i18n/messages'
-import { homePath } from '@/routing/paths'
+import { entityPath, homePath } from '@/routing/paths'
 import type { Section } from '@/routing/sections'
+import links from '@/ui/accent-link.module.css'
 import { JsonLd } from '@/ui/json-ld'
 import page from '@/ui/page.module.css'
 import { SkillList } from '@/ui/skill-list'
 import { ReadingPanel, SceneFrame } from '@/ui/reading-panel'
 
 import { readLocale, type LocaleParams } from '../locale-param'
+import styles from './skills.module.css'
 import { sectionMetadata } from '../page-metadata'
 import { breadcrumbStructuredData } from '../structured-data'
 
@@ -44,7 +46,25 @@ export const generateMetadata = sectionMetadata(SECTION)
 export default async function SkillsPage({ params }: LocaleParams) {
   const locale = await readLocale(params)
   const messages = getMessages(locale)
-  const groups = await contentRepository.getSkillsByCategory(locale)
+  const [groups, projects, experiences] = await Promise.all([
+    contentRepository.getSkillsByCategory(locale),
+    contentRepository.getAllProjects(locale),
+    contentRepository.getAllExperiences(locale),
+  ])
+  const project = (slug: string) => {
+    const item = projects.find((p) => p.slug === slug)
+    return item && { href: entityPath(locale, 'projects', slug), label: item.title }
+  }
+  const experience = (slug: string) => {
+    const item = experiences.find((e) => e.slug === slug)
+    return item && { href: entityPath(locale, 'experiences', slug), label: item.company }
+  }
+  const examples = {
+    software: [experience('askor'), project('portfolio')],
+    backend: [experience('askor'), experience('augure')],
+    ai: [project('augure'), project('dedale'), project('hephaistos3d')],
+    operations: [project('infrastructure'), project('debian-host-audit')],
+  }
 
   return (
     <ReadingPanel
@@ -58,6 +78,29 @@ export default async function SkillsPage({ params }: LocaleParams) {
       <h1 className={page.title} data-transition-title={SECTION}>
         {messages.sections[SECTION].name}
       </h1>
+      <dl className={styles.domains}>
+        {Object.entries(examples).map(([key, items]) => {
+          const domain = messages.skills.domains[key as keyof typeof examples]
+          return (
+            <div key={key}>
+              <dt>{domain.title}</dt>
+              <dd>
+                {domain.description}
+                <div className={styles.examples}>
+                  {items.map(
+                    (item) =>
+                      item && (
+                        <a className={links.textLink} key={item.href} href={item.href}>
+                          {item.label}
+                        </a>
+                      ),
+                  )}
+                </div>
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
       <SkillList
         locale={locale}
         groups={groups.map(({ category, skills }) => ({

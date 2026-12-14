@@ -171,6 +171,28 @@ export const fr = {
 
   /** Titres des groupes de la page Compétences (P4-06). */
   skills: {
+    domains: {
+      software: {
+        title: 'Ingénierie logicielle',
+        description:
+          'Modélisation métier, API, interfaces React et tests de bout en bout avec Next.js et Three.js.',
+      },
+      backend: {
+        title: 'Backend et architecture',
+        description:
+          'Graphes et calculs en PHP et Symfony. Services TypeScript et Node.js, PostgreSQL, RabbitMQ et Redis.',
+      },
+      ai: {
+        title: 'IA appliquée',
+        description:
+          'Agents et appels d’outils, recherche hybride et RAG, entraînement, évaluation et inférence en Python.',
+      },
+      operations: {
+        title: 'Infrastructure et fiabilité',
+        description:
+          'Déploiement Linux et Docker, automatisation CI/CD, supervision et contrôles de sécurité.',
+      },
+    },
     categories: {
       language: 'Langages',
       /**

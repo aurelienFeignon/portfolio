@@ -114,6 +114,28 @@ export const en: Messages = {
   },
 
   skills: {
+    domains: {
+      software: {
+        title: 'Software engineering',
+        description:
+          'Domain modelling, APIs, React interfaces and end-to-end testing with Next.js and Three.js.',
+      },
+      backend: {
+        title: 'Backend & architecture',
+        description:
+          'Graphs and calculation engines in PHP and Symfony. TypeScript and Node.js services with PostgreSQL, RabbitMQ and Redis.',
+      },
+      ai: {
+        title: 'Applied AI',
+        description:
+          'Agents and tool calling, hybrid search and RAG, model training, evaluation and inference in Python.',
+      },
+      operations: {
+        title: 'Infrastructure & reliability',
+        description:
+          'Linux and Docker deployments, CI/CD automation, monitoring and security checks.',
+      },
+    },
     categories: {
       language: 'Languages',
       framework: 'Frameworks & libraries',
