@@ -1,138 +1,71 @@
-# Portfolio
+# Aurélien Feignon · Portfolio
 
-Portfolio de développeur Full-Stack : un site documentaire bilingue (rendu serveur, indexable,
-accessible) enrichi, dans un second temps, d'une scène 3D qui n'en est jamais la source de vérité.
+**English** · [Français](README.fr.md)
 
-> **État** — Phase 1 (fondation technique) en cours. L'application Next.js n'est pas encore
-> initialisée (P1-03). Voir [`docs/roadmap.md`](docs/roadmap.md) pour les statuts détaillés.
+[Visit the portfolio](https://aurelienfeignon.com/en) · [Explore the projects](https://aurelienfeignon.com/en/projects)
 
----
+My full-stack developer portfolio connects work experience, projects and skills. You can follow those connections through an interactive 3D motherboard or browse the same content in English and French using standard links.
 
-## Prérequis
+Next.js generates the pages from Markdown and MDX at build time. Each entry has its own URL and remains readable without WebGL. The 3D scene uses React Three Fiber and Three.js.
 
-**Un seul principe : rien n'est installé sur l'hôte, tout s'exécute en conteneur**
-([ADR-0007](docs/adr/0007-dockerized-development-environment.md)). Node.js n'est **pas** requis, et
-ne doit pas l'être.
+## Run locally
 
-| Outil | Rôle |
-|---|---|
-| Docker + Compose v2 | Exécute la totalité de l'environnement |
-| Git | Versionnement |
-| GNU Make | Interface de commandes stable (voir plus bas) |
-
-L'utilisateur doit appartenir au groupe `docker` :
+Install Git, GNU Make and Docker with Compose v2. Node.js and pnpm run inside containers. On WSL2, clone under `/home` to keep file watching and hot reload working.
 
 ```bash
-sudo usermod -aG docker "$USER"   # puis ouvrir une nouvelle session
-make doctor                       # vérifie que tout est en place
+git clone https://github.com/aurelienFeignon/portfolio.git
+cd portfolio
+make doctor
+make image
+make install
+make up
 ```
 
-**Docker rootless** (pas de groupe `docker`, un démon par utilisateur) : l'UID 0 du conteneur y est
-l'utilisateur de l'hôte. Décommenter `HOST_UID=0` et `HOST_GID=0` dans `.env` (voir
-[`.env.example`](.env.example)) ; `make doctor` doit alors afficher `uid:gid : 0:0`.
+Open [localhost:3000](http://localhost:3000). The root URL redirects according to your browser’s language preferences. To choose a language directly, open [/en](http://localhost:3000/en) or [/fr](http://localhost:3000/fr).
 
-Le dépôt doit résider dans le **système de fichiers natif WSL2** (`/home/...`), jamais sous
-`/mnt/c/...` : la surveillance de fichiers (donc le hot reload) y est inopérante.
+**Rootless Docker.** Before building, copy [`.env.example`](.env.example) to `.env` if you have no local configuration. Uncomment `HOST_UID=0` and `HOST_GID=0`, then check that `make doctor` reports `0:0`.
 
-## Démarrage
+**Site URL.** Compose defaults to `http://localhost:3000` for development and `http://localhost:3001` for the local production build. If you override `SITE_URL`, use the same origin at build time and runtime. Rebuild after changing it because Next.js embeds canonical URLs, language alternates and sitemap entries during the build.
 
-```bash
-git clone <dépôt> && cd portfolio
-make image      # construit l'image de développement
-make install    # installe les dépendances dans le volume nommé
-make up         # http://localhost:3000 → redirige vers /fr ou /en selon votre navigateur
-```
+## Edit the portfolio
 
-**`SITE_URL`** est l'origine publique du site, et elle est nécessaire **à la construction** autant
-qu'à l'exécution : toutes les pages étant statiques, leurs `canonical`, leurs `hreflang` et le
-sitemap sont gravés pendant le build. Les fichiers Compose fournissent une valeur locale par défaut
-(`http://localhost:3000`, `:3001` en production locale) ; copier [`.env.example`](.env.example) en
-`.env` permet de la changer.
+1. Edit the matching files in [`content/en/`](content/en/) and [`content/fr/`](content/fr/). Each language has three directories, `experiences/`, `projects/` and `skills/`. The filename determines the URL slug.
+2. Run `make check-content` to validate the entries and `make board` to regenerate the motherboard layout.
+3. Check both languages in the browser. The production build also validates the content and regenerates the layout.
 
-## Commandes
+## Development and testing
 
-`make help` liste les cibles disponibles. **Ce sont les seules commandes documentées** : aucune
-variante `pnpm ...` ou `docker ...` n'est maintenue en parallèle, précisément pour qu'elles ne
-divergent pas.
+Run `make help` for the full list of commands. The [Makefile](Makefile) defines the local workflow.
 
-| Commande | Effet |
-|---|---|
-| `make doctor` | Vérifie les prérequis de l'hôte |
-| `make image` | Construit l'image de développement |
-| `make install` | Installe les dépendances (volume `node_modules`) |
-| `make up` / `make up-d` | Démarre le serveur de développement |
-| `make down` | Arrête les conteneurs, conserve les volumes |
-| `make sh` | Shell dans le conteneur |
-| `make logs` / `make ps` | Journaux, état |
-| **`make ci`** | **Enchaîne tous les gates, comme la CI** |
-| `make lint` | ESLint + Prettier + règles de cloisonnement |
-| `make typecheck` | `tsc --noEmit`, zéro erreur exigée |
-| `make test` / `make test-watch` | Vitest (unitaires, composants) |
-| `make coverage` | Tests + seuils de couverture |
-| `make bundle` | Mesure le JS de première visite, applique les budgets |
-| `make check-content` | Valide tout le contenu Markdown/MDX (CF-10) — déjà inclus dans `build` |
-| *(dans `build`)* `check-static` | Vérifie qu'**aucune route ne se rend à la demande** — `content/` n'étant pas dans l'image de production, une route dynamique échouerait chez le visiteur |
-| `make build` | Construit l'image de **production** |
-| `make prod-up` / `make prod-down` | Lance l'image de production sur `:3001` |
-| `make e2e` | Playwright contre le serveur de développement |
-| `make e2e-prod` | Playwright contre l'**image de production** |
-| `make reset` | **Destructif** : supprime conteneurs et volumes |
+| Command | Purpose |
+| --- | --- |
+| `make up-d` / `make down` | Start development in the background or stop it, keeping volumes. |
+| `make ps` / `make logs` / `make sh` | Inspect containers, follow logs or open a shell. |
+| `make lint` / `make typecheck` | Check formatting, import boundaries and TypeScript types. |
+| `make test` / `make test-watch` | Run Vitest once or in watch mode. |
+| `make coverage` | Run tests and enforce coverage thresholds. |
+| `make bundle` | Check initial JavaScript size and 3D scene isolation. |
+| `make e2e` | Run Playwright against the development server. |
+| `make build` / `make check-image-size` | Build the production image and check its size. |
+| `make prod-up` / `make prod-down` | Start or stop the production image on port 3001. |
+| `make e2e-prod` / `make lighthouse` | Run end-to-end tests and Lighthouse audits against the production build. |
+| **`make ci`** | Run the full local checks, from image setup through Lighthouse. |
 
-`make ci` enchaîne : `image → install → lint → typecheck → coverage → bundle → build → e2e-prod`.
-`make test` n'y figure pas séparément — `coverage` exécute la même suite et y ajoute les seuils ;
-l'appeler deux fois coûterait sans rien prouver de plus.
+**Warning** — `make reset` removes containers and volumes, including installed dependencies and the Next.js cache.
 
-## Versions
+## Code and documentation
 
-La version de Node est définie **en un seul endroit** : les `ARG NODE_VERSION` /
-`NODE_IMAGE_DIGEST` du [`Dockerfile`](Dockerfile). `package.json#engines` et la CI en dérivent.
+The [Dockerfile](Dockerfile) pins the Node.js image. [`package.json`](package.json) specifies pnpm, Next.js, React and TypeScript versions. The [CI workflow](.github/workflows/ci.yml) checks that both Docker Compose images for Playwright match the test client.
 
-| Élément | Version | Motif |
-|---|---|---|
-| Node | 24.24.0 (« Krypton ») | LTS ; image pinnée **par digest**, le tag seul étant mutable |
-| pnpm | 11.21.0 | Voir ci-dessous |
-| Next.js | 16.3.0 | App Router, TypeScript |
-| React | 19.2.8 | Pair déclaré par Next 16 ; compatibilité R3F revérifiée en P5-01 |
-| TypeScript | 6.0.3 | Et non 7.0.2 : hors du domaine supporté par `typescript-eslint`, donc perte du lint typé — voir [`docs/phase-1-log.md`](docs/phase-1-log.md) §4 |
+| Path | What to look for |
+| --- | --- |
+| [`src/app/`](src/app/) · [`src/proxy.ts`](src/proxy.ts) | App Router pages, layouts and language negotiation. |
+| [`src/scene/`](src/scene/) · [`src/ui/`](src/ui/) | 3D rendering and interface components. |
+| [`tests/`](tests/) · [`scripts/`](scripts/) | Test suites, build tools and performance checks. |
+| [`deploy/`](deploy/) | VPS deployment and Caddy configuration. |
 
-**Gestionnaire de paquets : pnpm.** Installation par liens durs depuis un store partagé (une image
-de conteneur reconstruite fréquemment y gagne en temps et en disque), `node_modules` non plat donc
-dépendances fantômes impossibles — ce qui fait échouer au plus tôt un import non déclaré, plutôt
-qu'en production. Activé par corepack à partir de `package.json#packageManager`, donc une seule
-source de vérité pour sa version.
+Further reading in French
 
-## Organisation
-
-```text
-docs/                     décisions, roadmap, stratégies      ← à lire en premier
-docs/adr/                 décisions d'architecture (ADR)
-content/                  source de vérité du contenu (Markdown) — Phase 2
-src/                      un README par dossier : responsabilité + dépendances autorisées
-  app/[locale]/           App Router — layout **racine**, d'où `<html lang>` (mise en forme : Phase 4)
-  proxy.ts                `/` négocie la langue et redirige (307 + `Vary`)
-  content/ i18n/ routing/ scene/ ui/ features/ seo/
-tests/                    unit · components · e2e (par profil)
-scripts/                  outillage de build (contenu, budget de bundle, rendu statique)
-deploy/                   Caddyfile de la pile « edge » du VPS
-Dockerfile                étages base / deps / dev / build / runner
-docker-compose.yml        développement (web + e2e)
-docker-compose.prod.yml   image de production, exécutée localement
-Makefile                  interface de commandes
-pnpm-workspace.yaml       réglages pnpm — pas un monorepo, voir le fichier
-```
-
-Le **cloisonnement entre couches** (`architecture.md` §1.2) est appliqué par ESLint, pas seulement
-documenté : un import interdit fait échouer `make lint`. Chaque `README.md` de dossier rappelle ce
-qu'il a le droit d'importer.
-
-## Où lire les décisions
-
-| Document | Contenu |
-|---|---|
-| [`docs/roadmap.md`](docs/roadmap.md) | **Source de vérité des tâches et des statuts** |
-| [`docs/vision.md`](docs/vision.md) | Vision, contraintes, risques, hypothèses |
-| [`docs/architecture.md`](docs/architecture.md) | Couches, flux, Docker, déploiement |
-| [`docs/adr/README.md`](docs/adr/README.md) | Index des décisions et journal des révisions |
-| [`docs/testing-strategy.md`](docs/testing-strategy.md) | Ce qui est testé, comment, seuils |
-| [`docs/performance-budget.md`](docs/performance-budget.md) | Budgets chiffrés |
-| [`docs/phase-1-log.md`](docs/phase-1-log.md) | Journal de la phase en cours |
+- [Vision](docs/vision.md) · [Roadmap](docs/roadmap.md) · [Content guide](content/README.md)
+- [Architecture](docs/architecture.md) · [Decision records](docs/adr/README.md) · [Motherboard design](docs/carte-mere.md)
+- [Testing strategy](docs/testing-strategy.md) · [Performance budgets](docs/performance-budget.md)
