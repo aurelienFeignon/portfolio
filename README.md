@@ -6,7 +6,7 @@
 
 **Software Engineer — Full Stack & Applied AI**
 
-I build software for complex business processes. The [ASKOR case studies](https://aurelienfeignon.com/en/experiences/askor) cover my work on industrial process modelling and configurable questionnaires at EVEA. My personal projects explore distributed systems and applied AI. You can follow those connections through an interactive 3D motherboard or browse the same content in English and French using standard links.
+I build software for complex business processes. The [ASKOR case studies](https://aurelienfeignon.com/en/experiences/askor) cover my work as lead developer for the Process and Questionnaire modules at EVEA. My personal projects explore distributed systems and applied AI. You can follow those connections through an interactive 3D motherboard or browse the same content in English and French using standard links.
 
 Next.js builds experience and project pages from Markdown and MDX. Each has a dedicated URL and works without WebGL. The skills page links four areas of practice to examples and keeps the five technical categories used by the 3D map. The homepage offers a direct PDF download. The contact page renders on demand and can send the résumé by email. The 3D scene uses React Three Fiber and Three.js.
 
