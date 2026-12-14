@@ -46,11 +46,11 @@ achievements:
   - theme: "Process · Modéliser les procédés industriels"
     items:
       - "Un procédé peut dépendre des sorties d’autres procédés. Quand une valeur change, les résultats doivent se propager dans le graphe en tenant compte des rendements, des pertes et des coproduits."
-      - "J’ai participé au développement du module de bout en bout, de l’éditeur graphique interactif à l’intégration au moteur de calcul d’ASKOR. Deux enjeux de cohérence traversent ce travail. Il faut repérer les dépendances circulaires et convertir les unités pour relier des quantités comparables."
+      - "J’ai été le développeur principal du module Process. Mon travail couvrait l’ensemble du parcours, de l’éditeur graphique interactif à l’intégration au moteur de calcul d’ASKOR. Pour garantir la cohérence du graphe, il fallait détecter les dépendances circulaires et convertir les unités pour comparer les quantités."
   - theme: "Questionnaire · Faire évoluer les règles"
     items:
       - "La réponse à une question peut déterminer quelles questions apparaissent ensuite et quelles validations s’appliquent. Les règles de notation varient aussi selon le questionnaire."
-      - "J’ai participé au développement de ce module, du paramétrage des formulaires dynamiques à l’intégration des réponses dans les calculs d’ACV. Le moteur interprète les conditions d’affichage et de validation ainsi que les règles de scoring. Le versionnement permet de distinguer les définitions successives d’un questionnaire."
+      - "J’ai été le développeur principal du module Questionnaire. J’ai travaillé sur toute la chaîne, du paramétrage des formulaires dynamiques à l’intégration des réponses dans les calculs d’ACV. Le moteur interprète les conditions d’affichage et de validation ainsi que les règles de scoring. Le versionnement permet de distinguer les définitions successives d’un questionnaire."
   - theme: "Qualité et maintenance"
     items:
       - "Je participe aux montées de version de React et PHP et aux tests unitaires et fonctionnels."

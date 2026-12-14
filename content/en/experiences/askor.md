@@ -46,11 +46,11 @@ achievements:
   - theme: "Process · Modelling industrial processes"
     items:
       - "One process can use the outputs of another. When an input changes, the calculation needs to carry the results through the graph while accounting for yields, losses and co-products."
-      - "I helped build the module end to end, from the interactive graph editor to its integration with ASKOR’s calculation engine. Keeping the model consistent involves detecting circular dependencies and converting quantities to compatible units."
+      - "I was the lead developer for the Process module. My work spanned the interactive graph editor and its integration with ASKOR’s calculation engine. Keeping the model consistent involves detecting circular dependencies and converting quantities to compatible units."
   - theme: "Questionnaire · Managing changing rules"
     items:
       - "An answer can determine which questions appear next and which validation rules apply. Scoring rules can also vary from one questionnaire to another."
-      - "I helped build the module from dynamic form configuration through to using responses in LCA calculations. The form engine evaluates visibility conditions, validation rules and configurable scoring criteria. Versioning keeps successive questionnaire definitions distinct."
+      - "I was the lead developer for the Questionnaire module. I worked on the full workflow, from configuring dynamic forms to integrating responses into LCA calculations. The form engine evaluates visibility conditions, validation rules and configurable scoring criteria. Versioning keeps successive questionnaire definitions distinct."
   - theme: "Quality and maintenance"
     items:
       - "I work on React and PHP upgrades and write unit and functional tests."
