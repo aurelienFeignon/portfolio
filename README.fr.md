@@ -6,7 +6,7 @@
 
 **Software Engineer — Full Stack & Applied AI**
 
-Je développe des logiciels pour des métiers complexes. Les [études de cas ASKOR](https://aurelienfeignon.com/fr/experiences/askor) présentent ma participation chez EVEA à la modélisation de procédés industriels et aux questionnaires paramétrables. Mes projets personnels explorent les systèmes distribués et l’IA appliquée. On peut explorer ces liens sur une carte mère interactive en 3D ou parcourir les mêmes contenus en français et en anglais avec des liens classiques.
+Je développe des logiciels pour des métiers complexes. Les [études de cas ASKOR](https://aurelienfeignon.com/fr/experiences/askor) présentent mon rôle de développeur principal des modules Process et Questionnaire chez EVEA. Mes projets personnels explorent les systèmes distribués et l’IA appliquée. On peut explorer ces liens sur une carte mère interactive en 3D ou parcourir les mêmes contenus en français et en anglais avec des liens classiques.
 
 Next.js génère les fiches d’expérience et de projet à partir de fichiers Markdown et MDX. Chacune possède sa propre URL et reste lisible sans WebGL. La page Compétences illustre quatre domaines et conserve les cinq familles techniques de la carte. Le PDF du CV est disponible dès l’accueil. La page Contact est rendue à la demande et permet de recevoir le CV par e-mail. La scène 3D utilise React Three Fiber et Three.js.
 
