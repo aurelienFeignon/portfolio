@@ -37,28 +37,10 @@ technologies:
   - distributed-reliability
   - automated-testing
 highlights:
-  - "Product-integrated agentic conversational assistant: a tool-calling orchestrator exposing 27 business tools to the model, with streaming responses."
-  - "LLM multi-provider abstraction: unified client interface with Anthropic, OpenAI, Gemini, and self-hosted Ollama and bonsai adapters, API keys encrypted at rest."
-  - "Event-driven microservices architecture: about thirty specialised workers orchestrated by RabbitMQ, with dead-letter queues, supervision and idempotent retries."
-  - "End-to-end machine-learning pipeline: ingestion, features, TensorFlow/Keras and XGBoost training, GPU inference via NVIDIA Triton."
-  - A 35-chapter architecture RFC with 169 tracked decisions, turning the platform into an auditable research lab.
-  - "Cross-language typed contracts: Prisma to JSON Schema to Pydantic generation, with structural CI guards enforcing TypeScript/Python parity."
-  - "Large-scale time series on PostgreSQL and TimescaleDB: 151 models, hypertables, real-time multi-provider ingestion."
-  - "Security and multi-tenancy: least-privilege PostgreSQL role separation, JWT and Argon2, inter-service HMAC, per-organisation and per-role resource visibility."
-  - "Reliability and operations: backtesting engine and rolling indicators, proven backup and restore chain, Grafana observability."
-  - Continuous integration on a self-hosted runner, unified Vitest and pytest test gate, 214 versioned migrations.
-tagline: Project lead · real-time predictive platform
+  - "I design, build and operate this personal time series research platform using TypeScript, Node.js and Python."
+tagline: "I design, build and operate this personal time series research platform using TypeScript, Node.js and Python."
 setting: Personal project
 codeAccess: Private repository
-figures:
-  - value: '~30'
-    label: RabbitMQ workers
-  - value: '27'
-    label: assistant tools
-  - value: '169'
-    label: architecture decisions
-  - value: '~3,000'
-    label: automated tests
 journey:
   title: The life of a hypothesis
   summary: "Agents propose new features, horizons or architectures. Each idea goes through a devil's advocate, a GPU budget and an evaluation, then a human decides whether it moves to paper trading."

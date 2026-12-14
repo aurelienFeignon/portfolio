@@ -45,8 +45,12 @@ describe('accès aux sections', () => {
     // la raison d'être de ce composant.
     render(<SectionGuide locale="fr" links={LINKS} />)
 
-    expect(screen.getByText('EVEA Conseil, Augure : postes et réalisations.')).toBeInTheDocument()
-    expect(screen.getByText('Augure, Dedale, outils open source.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Du modèle de données à l’interface d’un SaaS industriel.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Services distribués et agents en TypeScript et Node.js.'),
+    ).toBeInTheDocument()
   })
 
   it('traduit ses libellés, mais pas les cibles qu’on lui donne', () => {

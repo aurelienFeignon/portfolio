@@ -6,4 +6,4 @@ level: 4
 featured: false
 ---
 
-Real-time streaming in Askor, from server to clients.
+Real-time streaming in ASKOR, from server to clients.

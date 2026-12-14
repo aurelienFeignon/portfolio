@@ -6,4 +6,4 @@ level: 5
 featured: true
 ---
 
-Interfaces of both Augure and Askor, including interactive workflow modelling and real-time client-side visualisation.
+Interfaces of both Augure and ASKOR, including interactive workflow modelling and real-time client-side visualisation.

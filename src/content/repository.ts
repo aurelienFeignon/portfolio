@@ -128,7 +128,11 @@ export function createContentRepository(loader: ContentLoader): ContentRepositor
 
   async function experiences(locale: Locale): Promise<readonly Experience[]> {
     const entries = await loader.load(locale, 'experiences')
-    return sorted(entries.map(withOngoing), byMostRecent)
+    // Même ordre pour la liste et le lien « Expérience suivante ».
+    return sorted(
+      entries.map(withOngoing),
+      (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || byMostRecent(a, b),
+    )
   }
 
   async function skills(locale: Locale): Promise<readonly Skill[]> {

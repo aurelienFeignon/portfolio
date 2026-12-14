@@ -47,7 +47,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
         items={projects.map((project) => ({
           href: entityPath(locale, 'projects', project.slug),
           label: project.title,
-          note: project.summary,
+          note: `${messages.project.facts.types[project.type]} · ${project.summary}`,
         }))}
       />
     </ReadingPanel>

@@ -61,8 +61,12 @@ describe('accueil', () => {
     const french = await homeStructuredData(repositoryWithSkills([]), 'fr')
     const english = await homeStructuredData(repositoryWithSkills([]), 'en')
 
-    expect(nodeOfType(french['@graph'], 'Person')['jobTitle']).toBe('Développeur Full Stack')
-    expect(nodeOfType(english['@graph'], 'Person')['jobTitle']).toBe('Full Stack Developer')
+    expect(nodeOfType(french['@graph'], 'Person')['jobTitle']).toBe(
+      'Software Engineer — Full Stack & Applied AI',
+    )
+    expect(nodeOfType(english['@graph'], 'Person')['jobTitle']).toBe(
+      'Software Engineer — Full Stack & Applied AI',
+    )
   })
 
   it('décrit la personne par l’accroche, jamais par la description du site (D7)', async () => {

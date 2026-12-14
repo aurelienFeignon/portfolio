@@ -11,6 +11,8 @@ import { createContentLoader } from '@/content/loader'
 import { createContentRepository } from '@/content/repository'
 import { createContentSource } from '@/content/source'
 
+import { makeExperienceFrontmatter } from '../../fixtures/builders/frontmatter'
+
 const FIXTURES = join(process.cwd(), 'tests', 'fixtures', 'content', 'valid')
 
 const repository = () => createContentRepository(createContentLoader(createContentSource(FIXTURES)))
@@ -27,6 +29,27 @@ describe('lecture par type', () => {
     const experiences = await repository().getAllExperiences('fr')
 
     expect(experiences.map((experience) => experience.company)).toEqual(['Evea'])
+  })
+
+  it('place les expériences à la une en tête et conserve la chronologie des autres', async () => {
+    const loader = createContentLoader({
+      async read(locale, type) {
+        return ['recent', 'older', 'featured'].map((slug, index) => ({
+          locale,
+          type,
+          slug,
+          file: slug + '.md',
+          body: '',
+          frontmatter: makeExperienceFrontmatter({
+            slug,
+            startedAt: String(2025 - index),
+            featured: slug === 'featured',
+          }),
+        }))
+      },
+    })
+    const entries = await createContentRepository(loader).getAllExperiences('fr')
+    expect(entries.map((item) => item.slug)).toEqual(['featured', 'recent', 'older'])
   })
 
   it('rend les compétences d’une locale', async () => {

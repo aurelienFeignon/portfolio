@@ -21,15 +21,11 @@ export const en: Messages = {
   site: {
     /** Nom propre : identique au français, et c'est voulu (P4-02). */
     name: 'Aurélien Feignon',
-    description: 'Full-Stack developer portfolio: professional experience, projects and skills.',
-    /** Le profil du CV anglais, mot pour mot — décision D7, voir `fr.ts`. */
+    description:
+      'Aurélien Feignon, full-stack software engineer working on business applications, distributed systems and applied AI.',
     intro:
-      'Full Stack Developer focused on applied AI, 5 years of experience. I ship LLMs to production with the guardrails they need: tool-calling, multi-provider, evaluation, budgets and human approval. At EVEA Conseil since 2021 (Symfony, React, fully remote) and lead of Augure, a multi-agent predictive platform.',
-    /**
-     * Voir `fr.ts` : ce n'est pas une affirmation neuve — elle est déjà publiée
-     * dans `description` ci-dessus. ⛔ Jamais « Senior » (D15, 2026-12-04).
-     */
-    jobTitle: 'Full Stack Developer',
+      'I build reliable software for complex business problems. For the past five years, I’ve built features for a SaaS platform used in science and industry, from data modelling and API design to user interfaces and production releases. My personal projects explore distributed systems and applied AI.',
+    jobTitle: 'Software Engineer — Full Stack & Applied AI',
     /**
      * La barre verticale est le séparateur usuel d'un titre de page en anglais,
      * là où le français emploie le tiret cadratin entouré d'espaces. Ce n'est
@@ -41,10 +37,10 @@ export const en: Messages = {
   },
 
   home: {
-    eyebrow: 'Full Stack Developer · LLM agents',
+    download: 'Download résumé (PDF)',
     figures: {
       years: { label: 'in production', template: '{n} years' },
-      askorUsers: { label: 'Askor users', template: '{n}+' },
+      askorUsers: { label: 'ASKOR users', template: '{n}+' },
       agentTools: { label: 'agentic tools' },
       tests: { label: 'automated tests' },
     },
@@ -53,17 +49,17 @@ export const en: Messages = {
   sections: {
     experiences: {
       name: 'Experience',
-      description: 'EVEA Conseil, Augure: roles and achievements.',
+      description: 'From data models to the interface of an industrial SaaS platform.',
       tagline: 'Roles and assignments',
     },
     projects: {
       name: 'Projects',
-      description: 'Augure, Dedale, open-source tools.',
+      description: 'Distributed services and agents in TypeScript and Node.js.',
       tagline: 'Apps and open source',
     },
     skills: {
       name: 'Skills',
-      description: 'Stack, AI, infrastructure, practices.',
+      description: 'Applied AI, hybrid search and source citations.',
       tagline: 'Stack and architecture',
     },
   },
@@ -119,6 +115,28 @@ export const en: Messages = {
   },
 
   skills: {
+    domains: {
+      software: {
+        title: 'Software engineering',
+        description:
+          'Domain modelling, APIs, React interfaces and end-to-end testing with Next.js and Three.js.',
+      },
+      backend: {
+        title: 'Backend & architecture',
+        description:
+          'Graphs and calculation engines in PHP and Symfony. TypeScript and Node.js services with PostgreSQL, RabbitMQ and Redis.',
+      },
+      ai: {
+        title: 'Applied AI',
+        description:
+          'Agents and tool calling, hybrid search and RAG, model training, evaluation and inference in Python.',
+      },
+      operations: {
+        title: 'Infrastructure & reliability',
+        description:
+          'Linux and Docker deployments, CI/CD automation, monitoring and security checks.',
+      },
+    },
     categories: {
       language: 'Languages',
       framework: 'Frameworks & libraries',

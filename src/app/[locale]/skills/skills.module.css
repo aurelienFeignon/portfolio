@@ -1,0 +1,19 @@
+.domains {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-6);
+}
+.domains dt {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.domains dd {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  font-size: var(--text-sm);
+}
