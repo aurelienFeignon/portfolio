@@ -6,4 +6,4 @@ level: 3
 featured: false
 ---
 
-Exposition et évolution des ressources de l'API d'Askor.
+Exposition et évolution des ressources de l'API d'ASKOR.

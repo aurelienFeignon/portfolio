@@ -47,6 +47,15 @@ Les Phases 0 à 4 sont TERMINÉES et validées. Ne les refais pas, ne les redisc
 
 ## État
 
+### Reprise du 14 décembre 2026
+
+La refonte éditoriale FR/EN est décrite dans docs/REFONTE-EDITORIALE-VALIDATION.md.
+L’accueil et Person partagent le métier. Le PDF est disponible dès l’accueil et l’envoi par
+e-mail reste sur Contact. Les études de cas se trouvent dans achievements de l’expérience
+ASKOR. Maintenir highlights[0] en parallèle pour la description SEO. Le champ featured
+donne la priorité à cette expérience dans la liste et le parcours suivant.
+Les domaines de lecture des compétences sont indépendants des cinq familles de la carte.
+
 Phases 0 à 4 : **DONE** — le jalon T1 est atteint, le portfolio documentaire est en ligne,
 supervisé, avec une checklist de mise en ligne et un rollback rejoué.
 **Phase 5 (Fondation Three.js) : CLOSE**, 10 tâches sur 10 — P5-10 close le 2026-10-23 avec #58.

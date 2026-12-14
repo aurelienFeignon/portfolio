@@ -37,28 +37,10 @@ technologies:
   - distributed-reliability
   - automated-testing
 highlights:
-  - "Assistant conversationnel agentique intégré au produit : orchestrateur de tool-calling exposant 27 outils métier au modèle, avec réponses en streaming."
-  - "Abstraction multi-fournisseurs de modèles de langage : interface client unifiée avec adaptateurs Anthropic, OpenAI, Gemini, Ollama et bonsai auto-hébergé, clés d'API chiffrées au repos."
-  - "Architecture microservices événementielle : environ trente workers spécialisés orchestrés par RabbitMQ, avec files de rebut, supervision et reprises idempotentes."
-  - "Pipeline de machine learning de bout en bout : ingestion, features, entraînement TensorFlow/Keras et XGBoost, inférence GPU via NVIDIA Triton."
-  - RFC d'architecture de 35 chapitres et 169 décisions tracées, transformant la plateforme en laboratoire de recherche auditable.
-  - "Contrats typés cross-langage : génération Prisma vers JSON Schema puis Pydantic, avec gardes structurelles en CI garantissant la parité TypeScript/Python."
-  - "Séries temporelles à grande échelle sur PostgreSQL et TimescaleDB : 151 modèles, hypertables, ingestion multi-fournisseurs en temps réel."
-  - "Sécurité et multi-tenant : séparation des rôles PostgreSQL au moindre privilège, JWT et Argon2, HMAC inter-services, visibilité des ressources par organisation et par rôle."
-  - "Fiabilité et exploitation : moteur de backtest et indicateurs glissants, chaîne de sauvegarde et de restauration éprouvée, observabilité Grafana."
-  - Intégration continue sur runner auto-hébergé, porte de tests unifiée Vitest et pytest, 214 migrations versionnées.
-tagline: Porteur du projet · plateforme prédictive temps réel
+  - "Je conçois et exploite seul cette plateforme personnelle de recherche sur les séries temporelles en TypeScript, Node.js et Python."
+tagline: "Je conçois et exploite seul cette plateforme personnelle de recherche sur les séries temporelles en TypeScript, Node.js et Python."
 setting: Projet personnel
 codeAccess: Dépôt privé
-figures:
-  - value: '~30'
-    label: workers RabbitMQ
-  - value: '27'
-    label: outils de l'assistant
-  - value: '169'
-    label: décisions d'architecture
-  - value: '~3 000'
-    label: tests automatisés
 journey:
   title: Le parcours d'une hypothèse
   summary: "Des agents proposent de nouvelles features, horizons ou architectures. Chaque idée passe par un contradicteur, un budget GPU et une évaluation, puis un humain décide de sa mise en paper trading."

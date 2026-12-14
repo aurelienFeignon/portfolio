@@ -4,9 +4,11 @@
 
 [Visit the portfolio](https://aurelienfeignon.com/en) · [Explore the projects](https://aurelienfeignon.com/en/projects)
 
-My full-stack developer portfolio connects work experience, projects and skills. You can follow those connections through an interactive 3D motherboard or browse the same content in English and French using standard links.
+**Software Engineer — Full Stack & Applied AI**
 
-Next.js generates the pages from Markdown and MDX at build time. Each entry has its own URL and remains readable without WebGL. The 3D scene uses React Three Fiber and Three.js.
+I build software for complex business processes. The [ASKOR case studies](https://aurelienfeignon.com/en/experiences/askor) cover my work on industrial process modelling and configurable questionnaires at EVEA. My personal projects explore distributed systems and applied AI. You can follow those connections through an interactive 3D motherboard or browse the same content in English and French using standard links.
+
+Next.js builds experience and project pages from Markdown and MDX. Each has a dedicated URL and works without WebGL. The skills page links four areas of practice to examples and keeps the five technical categories used by the 3D map. The homepage offers a direct PDF download. The contact page renders on demand and can send the résumé by email. The 3D scene uses React Three Fiber and Three.js.
 
 ## Run locally
 
@@ -29,7 +31,7 @@ Open [localhost:3000](http://localhost:3000). The root URL redirects according t
 
 ## Edit the portfolio
 
-1. Edit the matching files in [`content/en/`](content/en/) and [`content/fr/`](content/fr/). Each language has three directories, `experiences/`, `projects/` and `skills/`. The filename determines the URL slug.
+1. Edit the matching files in [`content/en/`](content/en/) and [`content/fr/`](content/fr/). Each language has three directories, `experiences/`, `projects/` and `skills/`. The filename determines the slug. Skills share one page. Set `featured: true` on an experience to place it first in the list and the next-entry navigation.
 2. Run `make check-content` to validate the entries and `make board` to regenerate the motherboard layout.
 3. Check both languages in the browser. The production build also validates the content and regenerates the layout.
 

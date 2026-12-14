@@ -50,55 +50,14 @@ export const fr = {
      * domaine, et celui qui deviendra le suffixe du gabarit de titre en P4-08.
      *
      * Sert au libellé de la marque dans l'en-tête, au `h1` de l'accueil et au
-     * titre de la page. **Nom propre, donc identique en anglais** — c'est
-     * l'unique égalité que le test de non-régression des dictionnaires tolère.
+     * titre de la page. **Nom propre, donc identique en anglais**.
      */
     name: 'Aurélien Feignon',
     description:
-      'Portfolio de développeur Full-Stack : expériences professionnelles, projets et compétences.',
-    /**
-     * ⭐⭐ **L'accroche de l'accueil — décision D7, tranchée le 2026-08-16.**
-     *
-     * P4-03 avait refusé d'en écrire une, et c'était juste : une prose sur le
-     * parcours d'Aurélien rédigée par une session est une **affirmation sur
-     * quelqu'un** que personne ne tient de lui. L'accueil affichait donc
-     * `site.description`, qui est une méta-description — exact, et insuffisant.
-     *
-     * Ce texte-ci ne vient pas d'une session : c'est le **profil du CV**, mot
-     * pour mot, dans le document que le site distribue déjà en PDF depuis la
-     * Phase 2. Il n'y a donc rien d'inventé, et les deux canaux disent la même
-     * chose.
-     *
-     * ⚠️ **Pourquoi une clé de dictionnaire et non un fichier de `content/`.**
-     * La règle opérationnelle de ce fichier est écrite plus haut : « si une
-     * phrase parle d'une expérience ou d'un projet **en particulier**, elle est
-     * du contenu ». Celle-ci ne nomme ni l'un ni l'autre — elle décrit la
-     * personne. Un type de contenu « personne » coûterait un schéma, un gate,
-     * des fixtures et une route pour un texte unique.
-     * **Déclencheur de réouverture** : le jour où ce texte doit porter du
-     * balisage — un lien, une emphase, un second paragraphe —, sa place devient
-     * `content/`, et le type manquant devra exister.
-     */
+      'Aurélien Feignon, ingénieur logiciel full stack. Applications métier, systèmes distribués et IA appliquée.',
     intro:
-      'Développeur Full Stack orienté IA appliquée, 5 ans d’expérience. Je mets des LLM en production avec les garde-fous qui vont avec : tool-calling, multi-fournisseurs, évaluation, budget et validation humaine. Chez EVEA Conseil depuis 2021 (Symfony, React, 100 % télétravail) et porteur d’Augure, plateforme prédictive multi-agents.',
-    /**
-     * Intitulé de poste, émis par le `Person` des données structurées (P4-09).
-     *
-     * ⚠️ **Ce n'est pas une affirmation neuve** — et c'est ce qui autorise à
-     * l'écrire ici. « développeur Full-Stack » est déjà publié dans
-     * `description` ci-dessus, sur chaque page du site, depuis P3-06. Cette clé
-     * ne fait que le rendre **lisible par une machine** au lieu de le laisser
-     * enfoui dans une phrase.
-     *
-     * Un intitulé de poste déduit du contenu aurait été le mauvais chemin : deux
-     * expériences sont en cours, et rien ne dit laquelle décrit le métier.
-     *
-     * ⛔ **Jamais « Senior »** (D15, 2026-12-04, décision de l'utilisateur) : le
-     * mot est retiré de cette clé et de `intro`, et le CV mis à jour par
-     * l'utilisateur ne le porte plus. L'alignement sur le CV (2026-08-16) tient
-     * toujours : c'est le CV qui a changé.
-     */
-    jobTitle: 'Développeur Full Stack',
+      'Je transforme des problèmes métier complexes en logiciels fiables. Depuis cinq ans, je développe des fonctionnalités pour un SaaS scientifique et industriel, du modèle de données à l’interface et à la mise en production. Mes projets personnels prolongent ce travail sur les architectures distribuées et l’IA appliquée.',
+    jobTitle: 'Software Engineer — Full Stack & Applied AI',
     /**
      * Gabarit de titre (P4-08). `%s` est l'emplacement que Next remplit avec le
      * titre de la page — la convention vient de lui, pas de nous.
@@ -120,10 +79,10 @@ export const fr = {
    * la locale). Sans gabarit, le nombre seul.
    */
   home: {
-    eyebrow: 'Développeur Full Stack · Agents LLM',
+    download: 'Télécharger le CV (PDF)',
     figures: {
       years: { label: 'en production', template: '{n} ans' },
-      askorUsers: { label: 'utilisateurs Askor', template: '+{n}' },
+      askorUsers: { label: 'utilisateurs ASKOR', template: '+{n}' },
       agentTools: { label: 'outils agentiques' },
       tests: { label: 'tests automatisés' },
     },
@@ -132,17 +91,17 @@ export const fr = {
   sections: {
     experiences: {
       name: 'Expériences',
-      description: 'EVEA Conseil, Augure : postes et réalisations.',
+      description: 'Du modèle de données à l’interface d’un SaaS industriel.',
       tagline: 'Postes et missions',
     },
     projects: {
       name: 'Projets',
-      description: 'Augure, Dedale, outils open source.',
+      description: 'Services distribués et agents en TypeScript et Node.js.',
       tagline: 'Applications et open source',
     },
     skills: {
       name: 'Compétences',
-      description: 'Stack, IA, infrastructure, pratiques.',
+      description: 'IA appliquée, recherche hybride et réponses sourcées.',
       tagline: 'Stack et architecture',
     },
   },
@@ -212,6 +171,28 @@ export const fr = {
 
   /** Titres des groupes de la page Compétences (P4-06). */
   skills: {
+    domains: {
+      software: {
+        title: 'Ingénierie logicielle',
+        description:
+          'Modélisation métier, API, interfaces React et tests de bout en bout avec Next.js et Three.js.',
+      },
+      backend: {
+        title: 'Backend et architecture',
+        description:
+          'Graphes et calculs en PHP et Symfony. Services TypeScript et Node.js, PostgreSQL, RabbitMQ et Redis.',
+      },
+      ai: {
+        title: 'IA appliquée',
+        description:
+          'Agents et appels d’outils, recherche hybride et RAG, entraînement, évaluation et inférence en Python.',
+      },
+      operations: {
+        title: 'Infrastructure et fiabilité',
+        description:
+          'Déploiement Linux et Docker, automatisation CI/CD, supervision et contrôles de sécurité.',
+      },
+    },
     categories: {
       language: 'Langages',
       /**

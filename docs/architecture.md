@@ -256,6 +256,7 @@ interface Project {
 interface Experience {
   slug: string
   company: string
+  featured?: boolean         // priorité de lecture avant le tri chronologique
   role: string
   location?: string
   startedAt: string

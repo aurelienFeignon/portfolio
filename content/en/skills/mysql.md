@@ -6,4 +6,4 @@ level: 3
 featured: false
 ---
 
-Result persistence and impact-factor versioning in Askor.
+Result persistence and impact-factor versioning in ASKOR.

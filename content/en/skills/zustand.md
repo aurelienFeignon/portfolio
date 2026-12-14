@@ -6,4 +6,4 @@ level: 4
 featured: false
 ---
 
-Advanced state management for Askor's interactive modelling.
+Advanced state management for ASKOR's interactive modelling.

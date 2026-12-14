@@ -6,4 +6,4 @@ level: 4
 featured: false
 ---
 
-Structuration et évolution de l'API d'Askor, et moteur de calcul asynchrone bâti sur Symfony Messenger avec gestion des files de messages.
+Structuration et évolution de l'API d'ASKOR, et moteur de calcul asynchrone bâti sur Symfony Messenger avec gestion des files de messages.

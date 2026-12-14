@@ -1,5 +1,5 @@
 {
-  "experiences": { "augure": "Augure", "askor": "EVEA Conseil" },
+  "experiences": { "askor": "EVEA Conseil", "augure": "Augure" },
   "projects": {
     "debian-host-audit": "debian-host-audit",
     "dedale": "Dedale",
@@ -8,7 +8,7 @@
     "portfolio": "Ce portfolio",
     "augure": "Augure",
     "infrastructure": "Infrastructure auto-hébergée",
-    "askor": "Askor"
+    "askor": "ASKOR"
   },
   "skills": {
     "typescript": "TypeScript",

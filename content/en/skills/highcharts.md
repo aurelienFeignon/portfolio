@@ -6,4 +6,4 @@ level: 3
 featured: false
 ---
 
-Visualisation of life-cycle assessment results in Askor.
+Visualisation of life-cycle assessment results in ASKOR.
