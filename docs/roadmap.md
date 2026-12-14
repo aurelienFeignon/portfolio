@@ -1,5 +1,8 @@
 # Roadmap
 
+> **14 décembre 2026 · Refonte éditoriale FR/EN** — [plan](REFONTE-EDITORIALE-PLAN.md) et
+> [qualification](REFONTE-EDITORIALE-VALIDATION.md). La révision de D7 remplace la reprise verbatim du profil du CV par une accroche validée et un métier commun aux deux langues. L’action principale D15 télécharge le PDF, tandis que l’en-tête garde l’envoi par e-mail. D14 et D16 restent en vigueur. Les mesures terrain P8-24 restent ouvertes.
+
 > Statut global : **Phases 0 à 4 terminées et validées. PHASE 4 CLOSE — 17 tâches sur 17, jalon T1
 > atteint** : le portfolio documentaire est en production, supervisé, avec une checklist de mise en
 > ligne, un rollback rejoué et une vérification **depuis l'extérieur** (14 URL, `canonical`,

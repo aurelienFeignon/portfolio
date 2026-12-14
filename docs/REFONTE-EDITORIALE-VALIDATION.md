@@ -42,3 +42,23 @@ D’après le [budget](performance-budget.md), reprendre les lignes en vigueur e
 Le budget cible total de 120 Ko est inférieur au socle historique mesuré. Signaler cette tension sans modifier les seuils. Relever chaque mesure selon le périmètre de son script. Vérifier l’isolation de la scène et le rendu statique hors exceptions nommées. Comparer plusieurs passages Lighthouse sur l’image de production locale, surveiller TBT, polices et tâches longues. Mesurer séparément les interactions et le GPU sur appareil réel. Lighthouse seul ne valide pas l’INP terrain.
 
 Pour chaque contrôle, enregistrer base, candidat, écart, trace et verdict (réussi, échec, non mesuré). Bloquer la livraison en cas de dépassement bloquant, perte de fonctionnalité, affirmation non autorisée ou régression significative inexpliquée. Reporter explicitement les contrôles terrain manquants. Aucune modification de déploiement pour cette qualification.
+
+## Bilan du 14 décembre 2026
+
+Cadrage approuvé, base de033aa, candidat applicatif dfbfc2d. Voir la [PR 179](https://github.com/aurelienFeignon/portfolio/pull/179) et le [premier passage de qualification](https://github.com/aurelienFeignon/portfolio/actions/runs/49260259576). Le dernier commit documentaire doit repasser les contrôles obligatoires avant fusion.
+
+- **R1** — trois accès directs depuis les cartes, PDF bilingue, envoi par Contact et accès LinkedIn. Comparaison de l’accueil, des index et du détail ASKOR en FR/EN à 320, 390 et 1 440 px. Aucun débordement horizontal sur ces 30 vues par révision.
+- **R2** — le titre du profil et celui de Person sont communs aux deux langues. Les réalisations de l’équipe sont distinguées de la contribution individuelle. Process et Questionnaire apparaissent dans les thèmes visibles. Le gain d’import reste un exemple secondaire. Pas de nouveau chiffre ni d’attribution de responsabilité principale.
+- **R3** — sept projets révisés en complément du produit ASKOR, quatre domaines de lecture, 51 compétences et cinq familles. Validation des 122 fichiers. Les deux plans de carte générés conservent leurs 88 pistes sans liaison perdue. Les étiquettes suivent la graphie ASKOR et l’ordre des fiches.
+- **R4** — priorité éditoriale facultative des expériences dans le dépôt de contenu, appliquée à la liste et à la navigation suivante. Aucun changement de route, de moteur 3D, de dépendance ou de configuration de déploiement.
+- **R5** — CI verte sur les 111 fichiers Vitest (1 592 tests, couverture de lignes 98,66 %), les 203 parcours Playwright et les 5 scénarios sans JS du formulaire avec expéditeur local. Les délais dépassés en exécution locale concurrente ont été respectés après séparation des suites, sans changer leurs limites. Le test de permissions ignoré localement sous rootless passe en CI. Avertissement ESLint préexistant sur TONES dans src/ui/mdx/components.tsx.
+- **R6** — README bilingue, schéma d’expérience, roadmap et notes de reprise mis à jour. Les PDF sont inchangés. Revoir les compteurs et le profil lors de leur prochaine mise à jour. L’architecture n’a pas changé, aucun nouvel ADR.
+
+### Mesures et réserves
+
+- Socle partagé de 130,9 Ko, pages de contenu à 22,3 Ko et 3D différée de 252,9 Ko. Isolation de la scène vérifiée.
+- Le contrôle Docker de référence passe à 97 Mo sur GitHub. Le stockage local containerd indique 406,30 Mo pour le candidat et 406,23 Mo pour la base, au-dessus des 400 Mo si le même plafond est appliqué localement. Les métriques des deux environnements ne sont pas interchangeables. Aucun seuil relevé.
+- Lighthouse CI relève 100 en accessibilité et SEO sur /fr et /fr/experiences/askor en mobile et ordinateur. Performances respectives de 100 et 100 sur mobile, 80 et 93 sur ordinateur.
+- Sur le banc Docker local, scores avant et après identiques (99 sur mobile, 69 et 70 sur ordinateur), CLS nul et LCP inférieur à une seconde. Un seul passage par version et par configuration. Le TBT sur ordinateur reste élevé, de 16,28 à 18,17 s sur l’accueil et de 14,77 à 14,48 s sur ASKOR. Cette variation demande une série de mesures pour être interprétée. Ne pas en déduire un INP réel. Les mesures terrain et GPU de P8-24 restent ouvertes.
+
+Après fusion, vérifier la révision de l’origine publique dans le workflow de main. En cas de régression, suivre la procédure de retour arrière du [guide de déploiement](../deploy/README.md) et rétablir ensemble les contenus et les étiquettes de carte de la version retenue.

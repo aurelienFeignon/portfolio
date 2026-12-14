@@ -1,4 +1,4 @@
-# Spécification proposée · validation requise
+# Spécification proposée · cadrage validé le 14 décembre 2026
 
 Le lecteur doit pouvoir nommer le métier, la durée d’expérience et un problème résolu, puis vérifier la contribution et accéder au CV sans interaction avec la scène.
 
@@ -30,4 +30,4 @@ Appliquer les [ADR](adr/README.md) 0001, 0005 et 0009 pour les sources et la com
 - Peut-on conserver l’ordre de grandeur du gain d’import et les chiffres produit du CV ? Quelles sources datées peut-on citer ?
 - Pour Augure et Dedale, quels protocoles, extraits anonymisés ou résultats peuvent être montrés ? Quels essais utilisent des modèles réels ? Les états déclarés des autres projets sont-ils toujours actuels ?
 
-Sans réponse sur un point factuel, omettre la précision concernée. La validation du cadrage reste explicitement nécessaire. Voir [organisation](REFONTE-EDITORIALE-ARCHITECTURE-INFORMATION.md) et [textes](REFONTE-EDITORIALE-CONTENUS-FR-EN.md).
+Sans réponse sur un point factuel, omettre la précision concernée. La validation du cadrage ne vaut pas confirmation de faits métier supplémentaires. Voir [organisation](REFONTE-EDITORIALE-ARCHITECTURE-INFORMATION.md) et [textes](REFONTE-EDITORIALE-CONTENUS-FR-EN.md).

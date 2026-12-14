@@ -1,8 +1,8 @@
 # Plan de réalisation proposé
 
-**Seule R0 est engagée.** Les identifiants R0–R6 désignent ce chantier éditorial, indépendamment des phases de la [roadmap](roadmap.md). Documents de travail dans docs/ pour conserver les six noms demandés. Aucun changement des statuts historiques.
+**Cadrage approuvé le 14 décembre 2026.** Voir le [bilan de réalisation](REFONTE-EDITORIALE-VALIDATION.md) pour le suivi des étapes. Les identifiants R0–R6 désignent ce chantier éditorial, indépendamment des phases de la [roadmap](roadmap.md). Documents de travail dans docs/ pour conserver les six noms demandés. Aucun changement des statuts historiques.
 
-Après validation explicite, récupérer main depuis origin et partir de FETCH_HEAD conformément à AGENTS.md. En cas de refus SSH, signaler le blocage et vérifier la même source en HTTPS avant toute création. Préférer un répertoire de travail Git distinct pour laisser intacts feat/bloc-formation et ses cinq modifications locales. Vérifier les différences avec de033aa et les éventuels travaux concurrents sur Contact et la scène. Ne pas rejouer Formation, déjà fusionnée. Livrer par lots bilingues révisables. Garder R2–R4 ensemble avant publication pour éviter un affichage partiel. Aucune mise en production automatique demandée dans ce plan.
+Après validation explicite, récupérer main depuis origin et partir de FETCH_HEAD conformément à AGENTS.md. En cas de refus SSH, signaler le blocage et vérifier la même source en HTTPS avant toute création. Préférer un répertoire de travail Git distinct pour laisser intacts feat/bloc-formation et ses cinq modifications locales. Vérifier les différences avec de033aa et les éventuels travaux concurrents sur Contact et la scène. Ne pas rejouer Formation, déjà fusionnée. Livrer par lots bilingues révisables. Garder R2–R4 ensemble avant publication pour éviter un affichage partiel. La consigne de livraison du 14 décembre autorise la fusion sur main après qualification par la PR obligatoire et le déploiement associé.
 
 ## R0 · Cadrer
 

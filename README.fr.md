@@ -4,9 +4,11 @@
 
 [Voir le portfolio](https://aurelienfeignon.com/fr) · [Découvrir les projets](https://aurelienfeignon.com/fr/projects)
 
-Mon portfolio de développeur full-stack relie expériences professionnelles, projets et compétences. On peut explorer ces liens sur une carte mère interactive en 3D ou parcourir les mêmes contenus en français et en anglais avec des liens classiques.
+**Software Engineer — Full Stack & Applied AI**
 
-Next.js génère les pages à partir de fichiers Markdown et MDX lors de la construction du site. Chaque fiche possède sa propre URL et reste lisible sans WebGL. La scène 3D utilise React Three Fiber et Three.js.
+Je développe des logiciels pour des métiers complexes. Les [études de cas ASKOR](https://aurelienfeignon.com/fr/experiences/askor) présentent ma participation chez EVEA à la modélisation de procédés industriels et aux questionnaires paramétrables. Mes projets personnels explorent les systèmes distribués et l’IA appliquée. On peut explorer ces liens sur une carte mère interactive en 3D ou parcourir les mêmes contenus en français et en anglais avec des liens classiques.
+
+Next.js génère les fiches d’expérience et de projet à partir de fichiers Markdown et MDX. Chacune possède sa propre URL et reste lisible sans WebGL. La page Compétences illustre quatre domaines et conserve les cinq familles techniques de la carte. Le PDF du CV est disponible dès l’accueil. La page Contact est rendue à la demande et permet de recevoir le CV par e-mail. La scène 3D utilise React Three Fiber et Three.js.
 
 ## Démarrage local
 
@@ -29,7 +31,7 @@ Ouvrez [localhost:3000](http://localhost:3000). La racine redirige selon les pr�
 
 ## Modifier le portfolio
 
-1. Modifiez les fichiers correspondants dans [`content/fr/`](content/fr/) et [`content/en/`](content/en/). Chaque langue possède trois dossiers, `experiences/`, `projects/` et `skills/`. Le nom du fichier détermine le dernier segment de l’URL.
+1. Modifiez les fichiers correspondants dans [`content/fr/`](content/fr/) et [`content/en/`](content/en/). Chaque langue possède trois dossiers, `experiences/`, `projects/` et `skills/`. Le nom du fichier détermine le slug. Les compétences partagent une page. Sur une expérience, `featured: true` donne la priorité dans la liste et la navigation entre fiches.
 2. Lancez `make check-content` pour valider les fiches et `make board` pour régénérer le plan de la carte mère.
 3. Vérifiez les deux langues dans le navigateur. La construction de l’image de production valide aussi les fiches et régénère le plan.
 
