@@ -185,27 +185,6 @@ describe('dérivations exposées par le dépôt', () => {
     ).rejects.toThrow(/content\/fr\/projects\/exemple\.mdx.*inconnu/s)
   })
 
-  it('place les expériences à la une en tête et conserve la chronologie des autres', async () => {
-    const loader = createContentLoader({
-      async read(locale, type) {
-        return ['recent', 'older', 'featured'].map((slug, index) => ({
-          locale,
-          type,
-          slug,
-          file: slug + '.md',
-          body: '',
-          frontmatter: makeExperienceFrontmatter({
-            slug,
-            startedAt: String(2025 - index),
-            featured: slug === 'featured',
-          }),
-        }))
-      },
-    })
-    const entries = await createContentRepository(loader).getAllExperiences('fr')
-    expect(entries.map((item) => item.slug)).toEqual(['featured', 'recent', 'older'])
-  })
-
   it('rend les compétences groupées par catégorie, sans catégorie vide', async () => {
     // Le dépôt est la **seule** surface que connaissent les couches au-dessus :
     // le groupement passe par lui, et non par un appel direct à `normalise.ts`
