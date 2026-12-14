@@ -6,4 +6,4 @@ level: 4
 featured: false
 ---
 
-Flux temps réel d'Askor, du serveur vers les clients.
+Flux temps réel d'ASKOR, du serveur vers les clients.

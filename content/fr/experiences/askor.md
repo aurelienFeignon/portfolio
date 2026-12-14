@@ -17,21 +17,13 @@ technologies:
   - microservices
   - automated-testing
 highlights:
-  - "Mise à jour des facteurs d'impact, en développeur principal : import ramené de plusieurs heures à quelques secondes (profilage, cache, index SQL)."
-  - "Module Questionnaire d'éco-conception, en développeur principal : arbre de questions conditionnelles, scoring par formules (rendu LaTeX), comparaison multi-recettes et export."
-  - "Module Process/Flow, en développeur principal : éditeur graphique de procédés — produits finis, matières, procédés de transformation ou lignes de production — (React Flow, Zustand), calcul d'impacts à règles d'allocation multi-produits (BOM, fin de vie, KPI) et publication des sorties en produits réutilisables."
-  - "Montées de version : React 18 → 19, PHP 8.3 → 8.5 ; Symfony 6.4 → 7.4 et API Platform 3 → 4 à venir ; tests unitaires et fonctionnels pour réduire la recette."
-  - Versionnage des facteurs d'impact et sauvegarde des résultats, pour accéder aux anciens scores et modélisations ; compression des résultats de calcul.
-  - "Moteur de calcul d'ACV asynchrone : Symfony Messenger et un microservice dédié, files de messages, résultats poussés en temps réel via Mercure."
-  - Groupes d'utilisateurs et droits fins ; « formules de formules » pour les calculs complexes.
-tagline: Développeur Full Stack · logiciel d'ACV, +1 000 utilisateurs
+  - "Depuis octobre 2021, je développe des fonctionnalités d’ASKOR, de la modélisation des données aux API et à l’interface de calcul d’impact environnemental."
+tagline: "Depuis octobre 2021, je développe ASKOR, un SaaS d’analyse du cycle de vie (ACV) et d’éco-conception."
 setting: Poste salarié · 100 % télétravail
 codeAccess: Code propriétaire
 figures:
   - value: '+1 000'
     label: utilisateurs
-  - value: 'h → s'
-    label: import des facteurs d'impact
   - value: '5 ans'
     label: sur le produit
   - value: 'React 19'
@@ -40,56 +32,28 @@ journey:
   title: Le parcours d'une analyse
   summary: "L'utilisateur modélise son produit ; le calcul part en file, s'exécute hors de l'interface, et le résultat revient en direct, prêt à être comparé à d'autres scénarios."
   steps:
-    - Modélisation Process/Flow
+    - Modélisation ASKOR Process
     - API Platform
     - File Symfony Messenger
     - Microservice de calcul
     - Résultat poussé par Mercure
     - Comparaison d'éco-conception
 achievements:
-  - theme: Performance & données
+  - theme: "Mon rôle chez EVEA"
     items:
-      - "Mise à jour des facteurs d'impact, en développeur principal : import de plusieurs heures à quelques secondes — profilage, cache, index SQL"
-      - "Facteurs d'impact versionnés et résultats sauvegardés : anciens scores et modélisations accessibles ; résultats compressés"
-  - theme: Calcul & temps réel
+      - "Au sein de l’équipe EVEA, je traduis les règles métier en modèles de données, en traitements backend et en interfaces. J’intègre ces fonctionnalités au produit et les fais évoluer après leur mise en service."
+  - theme: "Process · Modéliser les procédés industriels"
     items:
-      - "Moteur d'ACV asynchrone : Symfony Messenger et microservice dédié, résultats poussés par Mercure"
-      - "« Formules de formules » pour les calculs complexes"
-  - theme: Modules produit
+      - "Un procédé peut dépendre des sorties d’autres procédés. Quand une valeur change, les résultats doivent se propager dans le graphe en tenant compte des rendements, des pertes et des coproduits."
+      - "J’ai participé au développement du module de bout en bout, de l’éditeur graphique interactif à l’intégration au moteur de calcul d’ASKOR. Deux enjeux de cohérence traversent ce travail. Il faut repérer les dépendances circulaires et convertir les unités pour relier des quantités comparables."
+  - theme: "Questionnaire · Faire évoluer les règles"
     items:
-      - "Questionnaire d'éco-conception (développeur principal) : questions conditionnelles, scoring par formules rendu en LaTeX, comparaison multi-recettes, export"
-      - "Process/Flow (développeur principal) : éditeur graphique de procédés (produits finis, matières, transformations), allocation multi-produits (BOM, fin de vie, KPI), sorties publiées en produits réutilisables"
-      - "Groupes d'utilisateurs et droits fins ; échanges directs avec le métier et le Data Manager"
-  - theme: Maintenance & qualité
+      - "La réponse à une question peut déterminer quelles questions apparaissent ensuite et quelles validations s’appliquent. Les règles de notation varient aussi selon le questionnaire."
+      - "J’ai participé au développement de ce module, du paramétrage des formulaires dynamiques à l’intégration des réponses dans les calculs d’ACV. Le moteur interprète les conditions d’affichage et de validation ainsi que les règles de scoring. Le versionnement permet de distinguer les définitions successives d’un questionnaire."
+  - theme: "Qualité et maintenance"
     items:
-      - "React 18 → 19, PHP 8.3 → 8.5 ; Symfony 7.4 et API Platform 4 à venir"
-      - "Tests unitaires et fonctionnels pour réduire la recette"
+      - "Je participe aux montées de version de React et PHP et aux tests unitaires et fonctionnels."
+      - "Je maintiens les fonctionnalités au fil des évolutions du produit. Lors d’une optimisation ponctuelle, j’ai contribué à ramener certains imports de plusieurs heures à quelques secondes."
 ---
 
-Askor est un logiciel d'analyse de cycle de vie (ACV) et d'éco-conception, développé chez
-EVEA Conseil. Il est distribué en SaaS, en cloud privé et sur site, et compte plus de
-1 000 utilisateurs.
-
-Le cœur du produit est un **moteur de calcul** : une analyse de cycle de vie mobilise beaucoup de
-données et beaucoup de règles, et la difficulté n'est pas de la calculer une fois mais de la
-recalculer quand un paramètre change, sans bloquer l'interface. D'où le calcul asynchrone :
-Symfony Messenger confie le travail à un microservice dédié, et Mercure renvoie le résultat
-à l'écran dès qu'il est prêt.
-
-Le second point structurant est le **versionnage des facteurs d'impact**. Un résultat d'analyse
-n'a de sens qu'accompagné des facteurs qui l'ont produit : les faire évoluer sans versionner
-rendrait incomparables deux analyses menées à six mois d'intervalle. Sur le projet de mise à jour
-de ces facteurs, dont j'étais le développeur principal, l'import est passé de plusieurs heures à
-quelques secondes, après profilage, mise en cache et ajout d'index SQL.
-
-## Mon périmètre
-
-J'interviens entre interface et backend : bibliothèque de composants, workflows de modélisation,
-API métier et chaîne de calcul. React Flow porte l'édition interactive, Zustand l'état de
-l'interface, et PHP avec Symfony et API Platform la structuration du backend.
-
-Je travaille directement avec le métier et le Data Manager, et je suis le développeur principal de
-plusieurs modules : le questionnaire d'éco-conception, qui note et compare des recettes par des
-formules, et Process/Flow, où l'on modélise des produits finis, des matières ou des procédés pour en
-calculer les impacts et en publier les sorties comme produits réutilisables. Je mène aussi les montées de version du
-produit, avec les tests qui permettent de les livrer sans alourdir la recette.
+Depuis octobre 2021, je développe des fonctionnalités d’ASKOR, de la modélisation des données aux API et à l’interface de calcul d’impact environnemental.

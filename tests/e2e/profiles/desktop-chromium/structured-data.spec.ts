@@ -61,7 +61,7 @@ test.describe('données structurées', () => {
     expect(person?.['name']).toBe('Aurélien Feignon')
     // Aligné sur le CV (D7, 2026-08-16 ; « Senior » retiré des deux par D15) : deux documents
     // publiés par le même site ne peuvent pas s'intituler différemment.
-    expect(person?.['jobTitle']).toBe('Développeur Full Stack')
+    expect(person?.['jobTitle']).toBe('Software Engineer — Full Stack & Applied AI')
 
     const site = nodeOfType(graph, 'WebSite')
     expect(site).toBeDefined()

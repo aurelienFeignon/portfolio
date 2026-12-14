@@ -6,4 +6,4 @@ level: 3
 featured: false
 ---
 
-Visualisation des résultats d'analyse de cycle de vie sur Askor.
+Visualisation des résultats d'analyse de cycle de vie sur ASKOR.

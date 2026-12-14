@@ -6,4 +6,4 @@ level: 4
 featured: false
 ---
 
-Askor backend development with Symfony and API Platform: domain APIs, services and asynchronous processing through Symfony Messenger.
+ASKOR backend development with Symfony and API Platform: domain APIs, services and asynchronous processing through Symfony Messenger.

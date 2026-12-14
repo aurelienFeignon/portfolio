@@ -57,9 +57,10 @@ describe('dictionnaires', () => {
       // blocs dans `en.ts`, qu'un simple réagencement casserait.
       .sort()
 
-    // Deux exceptions, et **seulement** deux, chacune pour une raison écrite à
+    // Trois exceptions, chacune pour une raison écrite à
     // la source :
     //
+    // - `site.jobTitle` est le positionnement commun aux deux langues.
     // - `site.name` est un **nom propre** — depuis P4-02, l'exception est
     //   structurelle et non plus fortuite comme elle l'était pour « Portfolio » ;
     // - `skills.categories.infrastructure` est le mot juste dans les deux
@@ -70,7 +71,7 @@ describe('dictionnaires', () => {
     //   seul moyen de satisfaire ce test.
     //
     // Toute autre égalité est un oubli de traduction.
-    expect(untranslated).toEqual(['site.name', 'skills.categories.infrastructure'])
+    expect(untranslated).toEqual(['site.jobTitle', 'site.name', 'skills.categories.infrastructure'])
   })
 
   it('aplatit correctement les dictionnaires imbriqués', () => {

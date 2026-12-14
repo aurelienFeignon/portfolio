@@ -1,21 +1,4 @@
-/**
- * Accueil d'une locale (P4-03).
- *
- * **Ce qu'elle dit, et d'où ça vient.** Elle porte l'identité, une accroche, et
- * l'accès aux trois sections.
- *
- * ⭐⭐ **L'accroche est le profil du CV, mot pour mot** — décision **D7**,
- * tranchée le 2026-08-16. P4-03 avait refusé d'en écrire une, et c'était juste :
- * une prose sur le parcours d'Aurélien rédigée par une session aurait été une
- * affirmation sur quelqu'un que personne ne tient de lui. La page affichait donc
- * `site.description`, une méta-description — exact, et insuffisant. Ce texte-ci
- * ne vient pas d'une session : il est déjà publié par le PDF que ce site
- * distribue depuis la Phase 2.
- *
- * `site.description` reste ce qu'elle est — la description **de page**, lue par
- * `generateMetadata` et par l'image de partage. Les deux ne disent plus la même
- * chose, et c'est précisément ce que D7 corrigeait.
- */
+/** Accueil bilingue. Le métier affiché est aussi celui de Person dans le JSON-LD. */
 import type { Metadata } from 'next'
 
 import { contentRepository } from '@/content/repository'
@@ -70,7 +53,7 @@ export default async function HomePage({ params }: LocaleParams) {
           les porte. */}
       <JsonLd data={structuredData} />
       <div className={home.intro}>
-        <p className={page.eyebrow}>{messages.home.eyebrow}</p>
+        <p className={page.eyebrow}>{messages.site.jobTitle}</p>
         <h1 className={page.display}>{messages.site.name}</h1>
         <p className={lead.lead}>{messages.site.intro}</p>
       </div>

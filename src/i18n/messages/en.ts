@@ -21,15 +21,11 @@ export const en: Messages = {
   site: {
     /** Nom propre : identique au français, et c'est voulu (P4-02). */
     name: 'Aurélien Feignon',
-    description: 'Full-Stack developer portfolio: professional experience, projects and skills.',
-    /** Le profil du CV anglais, mot pour mot — décision D7, voir `fr.ts`. */
+    description:
+      'Aurélien Feignon, full-stack software engineer working on business applications, distributed systems and applied AI.',
     intro:
-      'Full Stack Developer focused on applied AI, 5 years of experience. I ship LLMs to production with the guardrails they need: tool-calling, multi-provider, evaluation, budgets and human approval. At EVEA Conseil since 2021 (Symfony, React, fully remote) and lead of Augure, a multi-agent predictive platform.',
-    /**
-     * Voir `fr.ts` : ce n'est pas une affirmation neuve — elle est déjà publiée
-     * dans `description` ci-dessus. ⛔ Jamais « Senior » (D15, 2026-12-04).
-     */
-    jobTitle: 'Full Stack Developer',
+      'I build reliable software for complex business problems. For the past five years, I’ve built features for a SaaS platform used in science and industry, from data modelling and API design to user interfaces and production releases. My personal projects explore distributed systems and applied AI.',
+    jobTitle: 'Software Engineer — Full Stack & Applied AI',
     /**
      * La barre verticale est le séparateur usuel d'un titre de page en anglais,
      * là où le français emploie le tiret cadratin entouré d'espaces. Ce n'est
@@ -41,10 +37,9 @@ export const en: Messages = {
   },
 
   home: {
-    eyebrow: 'Full Stack Developer · LLM agents',
     figures: {
       years: { label: 'in production', template: '{n} years' },
-      askorUsers: { label: 'Askor users', template: '{n}+' },
+      askorUsers: { label: 'ASKOR users', template: '{n}+' },
       agentTools: { label: 'agentic tools' },
       tests: { label: 'automated tests' },
     },

@@ -6,4 +6,4 @@ level: 3
 featured: false
 ---
 
-Exposing and evolving the resources of the Askor API.
+Exposing and evolving the resources of the ASKOR API.
