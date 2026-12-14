@@ -32,6 +32,7 @@
 import { type Locale } from '../i18n/locales.ts'
 import { getMessages } from '../i18n/messages/index.ts'
 
+import link from './accent-link.module.css'
 import accents from './section-accent.module.css'
 import styles from './section-guide.module.css'
 import type { SectionLink } from './site-nav'
@@ -39,8 +40,12 @@ import type { SectionLink } from './site-nav'
 export function SectionGuide({
   locale,
   links,
+  examples,
 }: {
   readonly locale: Locale
+  readonly examples?: Partial<
+    Record<SectionLink['section'], { readonly href: string; readonly label: string } | undefined>
+  >
   readonly links: readonly SectionLink[]
 }) {
   const messages = getMessages(locale)
@@ -64,6 +69,11 @@ export function SectionGuide({
             </a>
           </h2>
           <p className={styles.description}>{messages.sections[section].description}</p>
+          {examples?.[section] && (
+            <a className={link.textLink} href={examples[section].href}>
+              {examples[section].label}
+            </a>
+          )}
         </li>
       ))}
     </ul>

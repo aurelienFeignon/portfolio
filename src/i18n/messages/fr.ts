@@ -50,8 +50,7 @@ export const fr = {
      * domaine, et celui qui deviendra le suffixe du gabarit de titre en P4-08.
      *
      * Sert au libellé de la marque dans l'en-tête, au `h1` de l'accueil et au
-     * titre de la page. **Nom propre, donc identique en anglais** — c'est
-     * l'unique égalité que le test de non-régression des dictionnaires tolère.
+     * titre de la page. **Nom propre, donc identique en anglais**.
      */
     name: 'Aurélien Feignon',
     description:
@@ -80,6 +79,7 @@ export const fr = {
    * la locale). Sans gabarit, le nombre seul.
    */
   home: {
+    download: 'Télécharger le CV (PDF)',
     figures: {
       years: { label: 'en production', template: '{n} ans' },
       askorUsers: { label: 'utilisateurs ASKOR', template: '+{n}' },
@@ -91,17 +91,17 @@ export const fr = {
   sections: {
     experiences: {
       name: 'Expériences',
-      description: 'EVEA Conseil, Augure : postes et réalisations.',
+      description: 'Du modèle de données à l’interface d’un SaaS industriel.',
       tagline: 'Postes et missions',
     },
     projects: {
       name: 'Projets',
-      description: 'Augure, Dedale, outils open source.',
+      description: 'Services distribués et agents en TypeScript et Node.js.',
       tagline: 'Applications et open source',
     },
     skills: {
       name: 'Compétences',
-      description: 'Stack, IA, infrastructure, pratiques.',
+      description: 'IA appliquée, recherche hybride et réponses sourcées.',
       tagline: 'Stack et architecture',
     },
   },

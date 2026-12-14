@@ -59,8 +59,7 @@ test.describe('données structurées', () => {
     const person = nodeOfType(graph, 'Person')
     expect(person).toBeDefined()
     expect(person?.['name']).toBe('Aurélien Feignon')
-    // Aligné sur le CV (D7, 2026-08-16 ; « Senior » retiré des deux par D15) : deux documents
-    // publiés par le même site ne peuvent pas s'intituler différemment.
+    // Le titre professionnel est commun aux deux langues.
     expect(person?.['jobTitle']).toBe('Software Engineer — Full Stack & Applied AI')
 
     const site = nodeOfType(graph, 'WebSite')
@@ -77,7 +76,7 @@ test.describe('données structurées', () => {
     const [french, english] = await Promise.all([graphOf(request, '/fr'), graphOf(request, '/en')])
 
     expect(nodeOfType(french, 'Person')?.['@id']).toBe(nodeOfType(english, 'Person')?.['@id'])
-    expect(nodeOfType(french, 'Person')?.['jobTitle']).not.toBe(
+    expect(nodeOfType(french, 'Person')?.['jobTitle']).toBe(
       nodeOfType(english, 'Person')?.['jobTitle'],
     )
   })

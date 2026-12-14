@@ -17,6 +17,7 @@ export const experienceFrontmatterSchema = z
   .strictObject({
     slug: slugSchema,
     company: nonEmptyTextSchema,
+    featured: z.boolean().optional(),
     role: nonEmptyTextSchema,
     location: nonEmptyTextSchema.optional(),
     startedAt: isoDateSchema,

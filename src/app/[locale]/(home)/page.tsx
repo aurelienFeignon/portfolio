@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { contentRepository } from '@/content/repository'
 import { LOCALES } from '@/i18n/locales'
 import { getMessages } from '@/i18n/messages'
-import { contactPath, type PageLocation } from '@/routing/paths'
+import { entityPath, resumeDownloadPath, type PageLocation } from '@/routing/paths'
 import { pageMetadata } from '@/seo/metadata'
 import { PROFILES } from '@/seo/profiles'
 import { externalLink } from '@/ui/external-link'
@@ -43,7 +43,22 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 export default async function HomePage({ params }: LocaleParams) {
   const locale = await readLocale(params)
   const messages = getMessages(locale)
-  const structuredData = await homeStructuredData(contentRepository, locale)
+  const [structuredData, projects, askor] = await Promise.all([
+    homeStructuredData(contentRepository, locale),
+    contentRepository.getAllProjects(locale),
+    contentRepository.getExperienceBySlug(locale, 'askor'),
+  ])
+  const example = (slug: string) => {
+    const item = projects.find((project) => project.slug === slug)
+    return item && { href: entityPath(locale, 'projects', slug), label: item.title }
+  }
+  const examples = {
+    experiences: askor
+      ? { href: entityPath(locale, 'experiences', askor.slug), label: askor.company }
+      : undefined,
+    projects: example('augure'),
+    skills: example('dedale'),
+  }
 
   return (
     <ReadingPanel variant="stage">
@@ -58,11 +73,16 @@ export default async function HomePage({ params }: LocaleParams) {
         <p className={lead.lead}>{messages.site.intro}</p>
       </div>
 
-      {/* Les liens principaux (D15) : le CV, que la page de contact envoie, puis les profils. */}
+      {/* Les liens principaux (D15) : le PDF direct, puis les profils. */}
       <ul className={home.actions} role="list">
         <li>
-          <a className={`${home.action} ${home.primary}`} href={contactPath(locale)}>
-            {messages.nav.resume.lead} {messages.nav.resume.short}
+          <a
+            className={`${home.action} ${home.primary}`}
+            href={resumeDownloadPath(locale)}
+            download
+            type="application/pdf"
+          >
+            {messages.home.download}
           </a>
         </li>
         <li>
@@ -101,7 +121,7 @@ export default async function HomePage({ params }: LocaleParams) {
         </dl>
       </div>
 
-      <SectionGuide locale={locale} links={sectionLinks(locale)} />
+      <SectionGuide locale={locale} links={sectionLinks(locale)} examples={examples} />
     </ReadingPanel>
   )
 }

@@ -55,7 +55,7 @@ export default async function ExperiencesPage({ params }: LocaleParams) {
           href: entityPath(locale, 'experiences', experience.slug),
           role: experience.role,
           company: experience.company,
-          location: experience.location,
+          location: experience.setting ?? experience.location,
           startedAt: experience.startedAt,
           endedAt: experience.endedAt,
         }))}

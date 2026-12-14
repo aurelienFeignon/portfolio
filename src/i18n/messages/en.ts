@@ -37,6 +37,7 @@ export const en: Messages = {
   },
 
   home: {
+    download: 'Download résumé (PDF)',
     figures: {
       years: { label: 'in production', template: '{n} years' },
       askorUsers: { label: 'ASKOR users', template: '{n}+' },
@@ -48,17 +49,17 @@ export const en: Messages = {
   sections: {
     experiences: {
       name: 'Experience',
-      description: 'EVEA Conseil, Augure: roles and achievements.',
+      description: 'From data models to the interface of an industrial SaaS platform.',
       tagline: 'Roles and assignments',
     },
     projects: {
       name: 'Projects',
-      description: 'Augure, Dedale, open-source tools.',
+      description: 'Distributed services and agents in TypeScript and Node.js.',
       tagline: 'Apps and open source',
     },
     skills: {
       name: 'Skills',
-      description: 'Stack, AI, infrastructure, practices.',
+      description: 'Applied AI, hybrid search and source citations.',
       tagline: 'Stack and architecture',
     },
   },

@@ -1,5 +1,6 @@
 ---
 slug: askor
+featured: true
 company: EVEA Conseil
 role: Développeur Full-Stack
 location: Tours · 100 % télétravail
